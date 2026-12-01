@@ -1,8 +1,6 @@
 # Naqsh Digital Studio
 
-Premium static landing page for Naqsh Digital Studio, a Kabul-born creative-tech studio serving local and global clients.
-
-The current design is a bright, mobile-first studio website with warm ivory backgrounds, refined typography, subtle pattern details, service cards, featured work placeholders, process steps, contact links, and SEO metadata for `naqsh.dev`.
+The bilingual studio homepage presents selected work, services, founders and project enquiries. English is the default. Open `/?lang=fa` for the Afghan Dari, right-to-left edition.
 
 ## Stack
 
@@ -22,7 +20,7 @@ The site includes:
 - JSON-LD for Organization, ProfessionalService, and WebSite
 - `robots.txt`
 - `sitemap.xml`
-- 1200x630 social preview image at `public/naqsh-social-preview.png`
+- 1200×630 homepage social preview at `public/studio/social.jpg`
 
 ## Local Development
 
@@ -52,7 +50,7 @@ npm run preview
 
 ## Deployment
 
-The repository includes `.github/workflows/deploy.yml`, which builds the Vite app and deploys the `dist` folder to GitHub Pages on every push to `main`.
+The source lives on `main`. The published site is the contents of the Vite production build on `gh-pages`, including the custom-domain file and existing static subpages.
 
 The Vite `base` option is set to `./` so the static assets work both on the default GitHub Pages project URL and on the custom domain.
 
