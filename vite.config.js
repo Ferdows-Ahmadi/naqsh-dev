@@ -1,9 +1,15 @@
 import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
+import { page } from './src/view.js'
 
-// https://vite.dev/config/
 export default defineConfig({
   base: './',
-  plugins: [react(), tailwindcss()],
+  plugins: [{
+    name: 'studio-homepage',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        return html.replace('<!--studio-homepage-->', () => page('en'))
+      },
+    },
+  }],
 })
