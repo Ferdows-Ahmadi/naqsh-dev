@@ -13,11 +13,6 @@ export const contact = {
   facebook: 'https://www.facebook.com/profile.php?id=61589005521585',
 }
 
-export const founders = [
-  { en: 'Ahmad Ferdows Ahmadi', fa: 'احمد فردوس احمدی', email: 'ferdowsahmadi@naqsh.dev' },
-  { en: 'Ahmad Rishad Haidari', fa: 'احمد رشاد حیدری', email: 'rishadhaidari@naqsh.dev' },
-]
-
 export const copy = {
   en: {
     title: 'Naqsh Digital Studio — Web, product & identity design',
@@ -25,7 +20,7 @@ export const copy = {
     lang: 'Switch to Dari', work: 'Work', services: 'Services', studio: 'Studio', start: 'Start a project',
     location: 'Independent digital studio in Kabul',
     hero: ['Design that', 'leaves a mark.'],
-    intro: 'We design identities, websites and apps. From a multilingual newsroom to a court booking platform, our work starts with the people who use it.',
+    intro: 'Brand identities, multilingual websites and digital products, designed and built in Kabul.',
     seeWork: 'Explore our work', meetStudio: 'Meet the studio',
     selected: 'Selected work', featured: 'Projects', filters: 'Filter projects', all: 'All work', client: 'Client work', product: 'Studio products',
     projects: [
@@ -46,9 +41,9 @@ export const copy = {
       ['Multilingual design', 'We design and test English and right-to-left interfaces together, from navigation and type to the small details of dates and forms.'],
     ],
     about: 'The studio', aboutTitle: ['Built in Kabul.', 'Open to the world.'],
-    aboutP: 'Naqsh is an independent design and software studio founded by Ahmad Ferdows Ahmadi and Ahmad Rishad Haidari. We work directly with organizations and build products of our own.',
+    aboutP: 'Naqsh is an independent design and software studio in Kabul. We work with organizations that have a story to tell, and build products for everyday tasks we know firsthand.',
     process: 'Our process', processText: 'We start by understanding the task, share a working prototype for feedback, then build, test and launch with your team.',
-    founders: 'Founders', contact: 'Contact', contactTitle: 'What are you working on?',
+    contact: 'Contact', contactTitle: 'What are you working on?',
     contactText: 'Tell us what you have in mind, who it’s for and where you’d like our help.', message: 'Chat on WhatsApp',
     journal: 'Blog', game: 'Code Rush', privacy: 'Privacy', terms: 'Terms', footerNav: 'Studio links', back: 'Back to top',
   },
@@ -58,7 +53,7 @@ export const copy = {
     lang: 'Switch to English', work: 'نمونه‌کارها', services: 'خدمات', studio: 'استودیو', start: 'آغاز یک پروژه',
     location: 'استودیوی مستقل دیجیتال در کابل',
     hero: ['طراحی‌ای که', 'نقش می‌گذارد.'],
-    intro: 'ما هویت بصری، وب‌سایت و اپلیکیشن طراحی می‌کنیم. از وب‌سایت خبری چندزبانه تا سیستم رزرو جمنازیوم، کار را با شناخت کسانی آغاز می‌کنیم که قرار است از آن استفاده کنند.',
+    intro: 'در کابل برای برندها هویت بصری طراحی می‌کنیم و وب‌سایت‌های چندزبانه و محصولات دیجیتال می‌سازیم.',
     seeWork: 'دیدن نمونه‌کارها', meetStudio: 'آشنایی با استودیو',
     selected: 'گزیده‌ای از کارهای ما', featured: 'پروژه‌ها', filters: 'انتخاب نوع پروژه', all: 'همهٔ کارها', client: 'پروژه‌های مشتریان', product: 'محصولات استودیو',
     projects: [
@@ -79,10 +74,69 @@ export const copy = {
       ['طراحی چندزبانه', 'رابط‌های انگلیسی و راست‌به‌چپ را هم‌زمان طراحی و آزمایش می‌کنیم. از فهرست و قلم گرفته تا نمایش تاریخ و خانه‌های فورم، به جزئیات هر زبان توجه می‌کنیم.'],
     ],
     about: 'دربارهٔ استودیو', aboutTitle: ['ساخته‌شده در کابل،', 'برای سراسر جهان.'],
-    aboutP: 'نقش استودیوی مستقل طراحی و نرم‌افزار است که احمد فردوس احمدی و احمد رشاد حیدری آن را در کابل بنیان گذاشتند. ما مستقیماً با سازمان‌ها کار می‌کنیم و محصولات خود را نیز می‌سازیم.',
+    aboutP: 'نقش استودیوی مستقل طراحی و نرم‌افزار در کابل است. با سازمان‌ها برای روایت داستان‌شان کار می‌کنیم و برای کارهای روزمره‌ای که خود از نزدیک می‌شناسیم، محصول می‌سازیم.',
     process: 'شیوهٔ کار ما', processText: 'نخست نیاز شما را می‌شناسیم و یک نمونهٔ قابل آزمایش می‌سازیم. پس از دریافت نظرهای شما، محصول را همراه با تیم‌تان توسعه می‌دهیم، آزمایش و راه‌اندازی می‌کنیم.',
-    founders: 'بنیان‌گذاران', contact: 'تماس', contactTitle: 'روی چه پروژه‌ای کار می‌کنید؟',
+    contact: 'تماس', contactTitle: 'روی چه پروژه‌ای کار می‌کنید؟',
     contactText: 'دربارهٔ مفکورهٔ خود، کسانی که از آن استفاده می‌کنند و بخشی که در آن به کمک ما نیاز دارید، بنویسید.', message: 'گفتگو در واتس‌اپ',
     journal: 'وبلاگ', game: 'کُد رَش', privacy: 'حریم خصوصی', terms: 'شرایط استفاده', footerNav: 'پیوندهای استودیو', back: 'بازگشت به بالا',
   },
+}
+
+export const galleryCopy = {
+  "en": {
+    "turn": "Rotate the mark",
+    "mark": "Naqsh’s initial in layers of pink metal and polished silver",
+    "notes": "Project notes",
+    "visit": "Visit website",
+    "close": "Close project notes",
+    "brief": "The brief",
+    "design": "The design",
+    "archive": "Project index",
+    "cases": {
+      "futsal": [
+        "Help players find a court and let venue managers handle the same booking.",
+        "The Dari interface brings venue details, open times and booking requests into one flow. Managers can review and respond from their own court schedule."
+      ],
+      "zhandark": [
+        "Create a readable home for independent reporting on Afghanistan across languages.",
+        "A strong masthead and clear section hierarchy give the publication its identity. Article lists, navigation and reading direction follow the reader’s chosen language."
+      ],
+      "darmalton": [
+        "Help customers find the right medicine and give the pharmacy the details it needs to fulfil an order.",
+        "The catalog groups related packs. Customers can review strength, size and price, upload a prescription when required and follow their order after checkout."
+      ],
+      "tickjot": [
+        "Give traders a way to review the reasoning behind each trade alongside its outcome.",
+        "Trade entries, notes and the performance overview share a desktop journal. The same review process supports both live and practice trades."
+      ]
+    }
+  },
+  "fa": {
+    "turn": "چرخاندن نشان",
+    "mark": "نشان نقش با لایه‌های فلزی گلابی و نقره‌ای",
+    "notes": "دربارهٔ پروژه",
+    "visit": "دیدن وب‌سایت",
+    "close": "بستن جزئیات پروژه",
+    "brief": "نیاز پروژه",
+    "design": "طراحی",
+    "archive": "فهرست پروژه‌ها",
+    "cases": {
+      "futsal": [
+        "بازیکن بتواند میدان مناسب را پیدا کند و مدیر جمنازیوم همان رزرو را به آسانی مدیریت کند.",
+        "مشخصات جمنازیوم، ساعت‌های خالی و درخواست رزرو در یک مسیر به زبان دری قرار دارند. مدیران درخواست‌ها را از روی برنامهٔ میدان خود بررسی می‌کنند."
+      ],
+      "zhandark": [
+        "برای گزارش‌های یک رسانهٔ مستقل دربارهٔ افغانستان، وب‌سایتی بسازیم که خواندن آن به چند زبان آسان باشد.",
+        "سرلوحه و ترتیب روشن بخش‌ها به روزنامه هویت می‌دهد. فهرست گزارش‌ها، دکمه‌های پیمایش و جهت خواندن با زبان انتخابی خواننده هماهنگ است."
+      ],
+      "darmalton": [
+        "مشتری دوای مورد نیاز را پیدا کند و دواخانه برای آماده‌کردن سفارش معلومات کافی داشته باشد.",
+        "بسته‌های مرتبط در فهرست دواها کنار هم قرار دارند. مشتری دوز، اندازه و قیمت را می‌بیند، در صورت نیاز نسخه می‌فرستد و وضعیت سفارش را پیگیری می‌کند."
+      ],
+      "tickjot": [
+        "معامله‌گر بتواند نتیجهٔ هر معامله را همراه با دلیل تصمیم خود بررسی کند.",
+        "معامله‌ها، یادداشت‌ها و خلاصهٔ عملکرد در یک دفترچهٔ دیجیتال کنار هم قرار دارند. هم معاملات واقعی و هم معاملات تمرینی را می‌توان با همین روش مرور کرد."
+      ]
+    }
+  }
 }
