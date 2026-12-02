@@ -19,10 +19,7 @@ export const copy = {
     studioName: 'Digital Studio', skip: 'Skip to content', nav: 'Main navigation', menu: 'Menu',
     lang: 'Switch to Dari', work: 'Work', services: 'Services', studio: 'Studio', start: 'Start a project',
     location: 'Independent digital studio in Kabul',
-    hero: ['Design that', 'leaves a mark.'],
-    intro: 'Brand identities, multilingual websites and digital products, designed and built in Kabul.',
-    seeWork: 'Explore our work', meetStudio: 'Meet the studio',
-    selected: 'Selected work', featured: 'Projects', filters: 'Filter projects', all: 'All work', client: 'Client work', product: 'Studio products',
+    selected: 'Project index', featured: 'Projects', filters: 'Filter projects', all: 'All work', client: 'Client work', product: 'Studio products',
     projects: [
       { id: 'futsal', name: 'Futsal', type: 'product', field: 'Sports technology', desc: 'A Dari-first booking platform where players find a court and venue managers handle the schedule.' },
       { id: 'zhandark', name: 'Zhandark Daily', type: 'client', field: 'Editorial design', desc: 'A multilingual newsroom for reporting on Afghanistan, with a reading experience shaped around each language.' },
@@ -52,10 +49,7 @@ export const copy = {
     studioName: 'استودیوی دیجیتال', skip: 'رفتن به محتوای اصلی', nav: 'فهرست اصلی', menu: 'فهرست',
     lang: 'Switch to English', work: 'نمونه‌کارها', services: 'خدمات', studio: 'استودیو', start: 'آغاز یک پروژه',
     location: 'استودیوی مستقل دیجیتال در کابل',
-    hero: ['طراحی‌ای که', 'نقش می‌گذارد.'],
-    intro: 'در کابل برای برندها هویت بصری طراحی می‌کنیم و وب‌سایت‌های چندزبانه و محصولات دیجیتال می‌سازیم.',
-    seeWork: 'دیدن نمونه‌کارها', meetStudio: 'آشنایی با استودیو',
-    selected: 'گزیده‌ای از کارهای ما', featured: 'پروژه‌ها', filters: 'انتخاب نوع پروژه', all: 'همهٔ کارها', client: 'پروژه‌های مشتریان', product: 'محصولات استودیو',
+    selected: 'فهرست پروژه‌ها', featured: 'پروژه‌ها', filters: 'انتخاب نوع پروژه', all: 'همهٔ کارها', client: 'پروژه‌های مشتریان', product: 'محصولات استودیو',
     projects: [
       { id: 'futsal', name: 'فوتسال', type: 'product', field: 'تکنالوژی ورزشی', desc: 'بازیکنان می‌توانند به زبان دری میدان پیدا و رزرو کنند. مدیران جمنازیوم هم ساعت‌های بازی و رزروها را تنظیم می‌کنند.' },
       { id: 'zhandark', name: 'روزنامهٔ ژاندارک', type: 'client', field: 'طراحی برای رسانه', desc: 'وب‌سایت خبری چندزبانه برای پوشش رویدادهای افغانستان، با صفحه‌آرایی متناسب با هر زبان.' },
@@ -84,8 +78,6 @@ export const copy = {
 
 export const galleryCopy = {
   "en": {
-    "turn": "Rotate the mark",
-    "mark": "Naqsh’s initial in layers of pink metal and polished silver",
     "notes": "Project notes",
     "visit": "Visit website",
     "close": "Close project notes",
@@ -112,8 +104,6 @@ export const galleryCopy = {
     }
   },
   "fa": {
-    "turn": "چرخاندن نشان",
-    "mark": "نشان نقش با لایه‌های فلزی گلابی و نقره‌ای",
     "notes": "دربارهٔ پروژه",
     "visit": "دیدن وب‌سایت",
     "close": "بستن جزئیات پروژه",
