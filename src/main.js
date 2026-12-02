@@ -1,86 +1,51 @@
-import { page, sections } from './view.js'
 import { bindArchitecture } from './architecture.js'
-import { copy } from './content.js'
+import { bindInquiry } from './inquiry.js'
+import { directory, legacyRoute, legacyAnchor, offerings } from './routes.js'
+import { measurePage } from './measurement.js'
 
-const root = document.getElementById('root')
-const doc = document.documentElement
-const aliases = { top: 'home', main: 'home', archive: 'work', products: 'work', process: 'about' }
-const capabilities = ['product', 'ai', 'design', 'cloud', 'data']
+const root=document.getElementById('root')
+const {route,language,base}=root.dataset
+const url=new URL(location.href)
+const siteBase=new URL(base,url)
+const service=url.searchParams.get('service')
+const localeParam=url.searchParams.get('lang')
+const oldHash=legacyRoute(url.hash)
+const oldProject=url.searchParams.get('project')
+const oldCase=oldProject && legacyRoute('work/'+oldProject)
 
-function readRoute() {
-  const url = new URL(location.href)
-  const lang = url.searchParams.get('lang') === 'fa' ? 'fa' : 'en'
-  const projects = copy[lang].projects
-  const legacy = url.searchParams.get('project')
-  let route = url.hash.slice(1)
-  if (legacy && (!route || route === 'work') && projects.some(p => p.id === legacy)) {
-    route = 'work/' + legacy
-    url.searchParams.delete('project')
-    url.hash = route
-    history.replaceState(history.state, '', url)
+function redirectLegacy() {
+  if(!oldHash&&!oldCase&&localeParam!=='fa'&&localeParam!=='en')return false
+  const lang=['fa','en'].includes(localeParam)?localeParam:language
+  const chosen=oldCase&&(!oldHash||oldHash==='work')?oldCase:oldHash||route
+  const dest=new URL(directory(chosen,lang)||'./',siteBase)
+  for(const [key,value] of url.searchParams)if(key!=='lang'&&key!=='project')dest.searchParams.append(key,value)
+  dest.hash=oldHash?legacyAnchor(url.hash):url.hash
+  if(dest.href===url.href)return false
+  location.replace(dest.href)
+  return true
+}
+
+function enhance() {
+  const doc=document.documentElement
+  if(doc.classList.contains('has-drafted'))root.querySelector('.sheet')?.classList.add('sheet-enter')
+  if(route==='home')bindArchitecture(root)
+  if(route==='contact')bindInquiry(root)
+  if(route==='contact'&&offerings.includes(service)){
+    const link=root.querySelector('[data-language-link]')
+    const target=new URL(link.href)
+    target.searchParams.set('service',service)
+    link.href=target.href
   }
-  route = Object.hasOwn(aliases, route) ? aliases[route] : route || 'home'
-  const [section, entry, extra] = route.split('/')
-  if (section === 'work' && projects.some(p => p.id === entry) && !extra) return { lang, route }
-  if (section === 'services' && capabilities.includes(entry) && !extra) return { lang, route }
-  return { lang, route: sections.includes(section) ? section : 'home' }
+  window.setTimeout(()=>doc.classList.add('has-drafted'),1450)
+  try{sessionStorage.setItem('naqsh-edition-seen','1')}catch{ /* Optional motion preference for this visit. */ }
+  measurePage(root)
 }
-
-function setTitle(lang, route) {
-  const t = copy[lang]
-  const [part, id] = route.split('/')
-  const title = { home: '', work: t.work, services: t.services, about: t.about, contact: t.contact }[part]
-  const projectName = part === 'work' && id && root.querySelector('h1')?.textContent
-  const studio = lang === 'en' ? 'Naqsh Digital Studio' : 'استودیوی دیجیتال نقش'
-  document.title = route === 'home' ? t.title : (projectName || title) + ' · ' + studio
-}
-
-let active = ''
-let introTimer
-function finishIntro() {
-  clearTimeout(introTimer)
-  doc.classList.add('has-drafted')
-  try { sessionStorage.setItem('naqsh-drawing-seen', '1') } catch { /* Storage is optional. */ }
-}
-let unbind
-function render() {
-  const { lang, route } = readRoute()
-  const key = lang + '/' + route
-  if (key === active) return
-  const moving = Boolean(active)
-  if (moving) finishIntro()
-  if (typeof unbind === 'function') unbind()
-  doc.lang = lang === 'fa' ? 'fa-AF' : 'en'
-  doc.dir = lang === 'fa' ? 'rtl' : 'ltr'
-  if (moving || root.dataset.language !== lang || route !== 'home') root.innerHTML = page(lang, route)
-  root.dataset.language = lang
-  root.dataset.route = route
-  setTitle(lang, route)
-  unbind = route === 'home' ? bindArchitecture(root) : null
-  if (moving) {
-    root.querySelector('.sheet').classList.add('sheet-enter')
-    const saved = history.state?.drawing
-    const returning = saved?.key === key
-    const origin = returning && [...root.querySelectorAll('a[href]')].find(link => link.getAttribute('href') === saved.link)
-    const focusTarget = origin || root.querySelector('main')
-    focusTarget.focus({ preventScroll: true })
-    window.scrollTo({ top: returning ? saved.top : 0, behavior: 'instant' })
-  }
-  active = key
-}
-render()
-introTimer = window.setTimeout(finishIntro, 2200)
-window.addEventListener('hashchange', render)
-root.addEventListener('click', event => {
-  if (event.target.closest('.skip-link')) {
-    event.preventDefault()
-    root.querySelector('main').focus()
-    return
-  }
-  const link = event.target.closest('a[href^="#"]')
-  if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-    history.replaceState({ ...history.state, drawing: {
-      key: active, link: link.getAttribute('href'), top: window.scrollY,
-    } }, '')
+if(!redirectLegacy())enhance()
+window.addEventListener('hashchange',()=>{
+  const target=legacyRoute(location.hash)
+  if(target){
+    const dest=new URL(directory(target,language)||'./',siteBase)
+    dest.hash=legacyAnchor(location.hash)
+    location.replace(dest.href)
   }
 })

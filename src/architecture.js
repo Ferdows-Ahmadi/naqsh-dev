@@ -20,41 +20,38 @@ function box(u, v, width, depth, style) {
 const plate = [[0, 0], [240, 0], [240, 128], [0, 128]]
 const configurations = [
   {
-    key: 'interface', offset: 0, thickness: 7, start: [379, 98], bend: [416, 68], end: 513,
-    en: ['UI / UX', 'Interface design', 'Screens & flows'],
+    key: 'interface', offset: 0, joined: 78, thickness: 8, start: [379, 98], bend: [416, 71], end: 531,
+    en: ['Interface', 'Interface', 'Screens & flows'],
     fa: ['رابط کاربری', 'طراحی رابط کاربری', 'صفحه‌ها و تعامل'],
   },
   {
-    key: 'logic', offset: 80, thickness: 8, start: [420, 208], bend: [447, 184], end: 550,
-    en: ['APP LOGIC', 'Application logic', 'Rules & requests'],
+    key: 'logic', offset: 80, joined: 94, thickness: 8, start: [420, 208], bend: [442, 184], end: 558,
+    en: ['Logic', 'Application logic', 'Rules & requests'],
     fa: ['منطق برنامه', 'منطق برنامه', 'قواعد و درخواست‌ها'],
   },
   {
-    key: 'infrastructure', offset: 160, thickness: 7, start: [427, 291], bend: [448, 269], end: 564,
-    en: ['INFRASTRUCTURE', 'Infrastructure', 'Compute & hosting'],
+    key: 'infrastructure', offset: 160, joined: 133, thickness: 8, start: [427, 291], bend: [446, 269], end: 565,
+    en: ['Infrastructure', 'Infrastructure', 'Compute & hosting'],
     fa: ['زیرساخت', 'زیرساخت', 'پردازش و میزبانی'],
   },
   {
-    key: 'data', offset: 229, thickness: 14, start: [417, 362], bend: [445, 338], end: 524,
-    en: ['DATA', 'Data', 'Storage & queries'],
+    key: 'data', offset: 229, joined: 148, thickness: 13, start: [417, 362], bend: [445, 349], end: 557,
+    en: ['Data', 'Data', 'Storage & queries'],
     fa: ['داده‌ها', 'داده‌ها', 'ذخیره و بازیابی'],
   },
 ]
 
 function patterns() {
   return `<defs>
-    <pattern id="arch-section" width="4.6" height="4.6" patternUnits="userSpaceOnUse">
-      <path d="M-1 1 1 -1M0 4.6 4.6 0M3.6 5.6 5.6 3.6" class="arch-section-line"/>
+    <linearGradient id="arch-top" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop class="arch-slate" offset="0"/><stop class="arch-steel" offset="1"/>
+    </linearGradient>
+    <linearGradient id="arch-face" x1="0" y1="1" x2="1" y2=".1" gradientUnits="objectBoundingBox">
+      <stop class="arch-shadow" offset="0"/><stop class="arch-slate" offset="1"/>
+    </linearGradient>
+    <pattern id="arch-section" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6 6 0" class="arch-section-line"/>
     </pattern>
-    <pattern id="arch-fine" width="3.2" height="3.2" patternUnits="userSpaceOnUse">
-      <path d="M-1 1 1 -1M0 3.2 3.2 0M2.2 4.2 4.2 2.2" class="arch-section-line"/>
-    </pattern>
-    <pattern id="arch-board-grid" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="matrix(1.04 -.304 1.1 .65 45 120)">
-      <path d="M0 10V0H10" fill="none" stroke="#abcae9" stroke-width=".34" opacity=".42"/>
-    </pattern>
-    <mask id="arch-datum-reveal" maskUnits="userSpaceOnUse" x="4" y="9" width="447" height="448">
-      <circle class="arch-ring-reveal" cx="227" cy="232" r="219" fill="none" stroke="white" stroke-width="4" pathLength="1"/>
-    </mask>
   </defs>`
 }
 
@@ -62,32 +59,25 @@ function slab(thickness) {
   const edge = (a, b) => [a, b, [...b, -thickness], [...a, -thickness]]
   const front = edge(plate[3], plate[2])
   const left = edge(plate[0], plate[3])
-  return shape(front, 'arch-wall arch-outline', true) + shape(left, 'arch-wall arch-outline', true)
-    + shape(front, 'arch-hatch', true) + shape(left, 'arch-hatch', true)
-    + shape(plate, 'arch-board arch-outline', true) + shape(plate, 'arch-grid-fill', true)
-    + box(3, 3, 234, 122, 'arch-fine arch-inset')
+  return shape(front, 'arch-front arch-outline', true) + shape(left, 'arch-wall arch-outline', true)
+    + shape(left, 'arch-hatch', true) + shape(plate, 'arch-board arch-outline', true)
 }
 
 function interfaceDrawing() {
-  const summit = [169, 42], near = [153, 85], far = [231, 85]
+  const peak = [166, 38], valley = [141, 82], far = [225, 82]
   const glyphs = [12, 22, 32].map(u =>
     `<ellipse cx="${u}" cy="10" rx="2.65" ry="3.5"/>`).join('')
   let details = `<g transform="matrix(1.04 -.304 1.1 .65 45 120)" class="arch-instrument">${glyphs}</g>`
-  details += shape([[4, 19], [235, 19]], 'arch-detail') + box(84, 27, 147, 58, 'arch-detail')
-    + shape([[84, 27], [127, 56], near, [84, 85]], 'arch-fine-hatch', true)
-    + shape([near, summit, [203, 65], [221, 51], far], 'arch-fine-hatch', true)
-    + shape([[84, 27], [127, 56], near, summit, [203, 65], [221, 51], far], 'arch-detail')
-    + shape([[127, 56], [150, 64], summit], 'arch-fine')
-    + shape([near, [177, 65], summit], 'arch-fine')
-    + shape([[177, 65], [188, 71], [203, 65]], 'arch-fine')
-    + shape([[221, 51], [218, 70], far], 'arch-fine')
-  for (const [v, length] of [[34, 58], [43, 46], [56, 66], [65, 54], [74, 61], [83, 36]]) {
-    details += shape([[10, v], [10 + length, v]], 'arch-detail')
+  details += shape([[0, 19], [240, 19]], 'arch-fine') + box(87, 26, 138, 56, 'arch-window')
+    + shape([[87, 69], [121, 46], valley, [87, 82]], 'arch-facet-light', true)
+    + shape([[121, 46], [142, 61], peak, valley], 'arch-facet-mid', true)
+    + shape([valley, peak, [196, 60], [207, 52], far], 'arch-facet-light', true)
+    + shape([peak, [179, 66], valley], 'arch-facet-dark', true)
+  for (const [v, length] of [[37, 52], [50, 62], [59, 47], [68, 54]]) {
+    details += shape([[11, v], [11 + length, v]], 'arch-detail')
   }
   for (const u of [13, 85, 158]) {
-    details += box(u, 93, 63, 24, 'arch-detail')
-      + shape([[u + 8, 101], [u + 49, 101]], 'arch-fine')
-      + shape([[u + 8, 108], [u + 33, 108]], 'arch-fine')
+    details += box(u, 93, 62, 22, 'arch-window') + shape([[u + 9, 104], [u + 43, 104]], 'arch-detail')
   }
   return details
 }
@@ -96,14 +86,11 @@ function logicDrawing() {
   let details = shape([[31, 36], [16, 46], [31, 56]], 'arch-bold')
     + shape([[48, 31], [38, 60]], 'arch-bold')
     + shape([[54, 36], [70, 46], [54, 56]], 'arch-bold')
-  const runs = [[14, 78, 95], [26, 87, 154], [26, 96, 124], [41, 105, 181], [41, 114, 100]]
+  const runs = [[16, 78, 95], [26, 90, 154], [26, 102, 113], [39, 114, 77]]
   for (const [u, v, width] of runs) {
     details += shape([[u, v], [u + width, v]], 'arch-detail')
-    if (u + width < 193) details += shape([[u + width + 5, v], [u + width + 15, v]], 'arch-fine')
   }
-  details += shape([[14, 68], [8, 68], [8, 114], [15, 114]], 'arch-fine')
-    + shape([[118, 45], [144, 45], [144, 58], [182, 58], [182, 73], [223, 73]], 'arch-detail')
-    + shape([[123, 38], [151, 38], [151, 51], [190, 51], [190, 66], [228, 66]], 'arch-fine')
+  details += shape([[118, 45], [145, 45], [145, 61], [187, 61], [187, 75], [219, 75]], 'arch-fine')
   return details
 }
 
@@ -111,32 +98,28 @@ function serverBlock(u, v, width, depth, height) {
   const a = [u, v], b = [u + width, v], c = [u + width, v + depth], d = [u, v + depth]
   const up = xy => [...xy, height]
   const left = [a, d, up(d), up(a)], front = [d, c, up(c), up(d)]
-  return shape(left, 'arch-cube arch-outline', true) + shape(front, 'arch-cube arch-outline', true)
-    + shape(left, 'arch-hatch', true) + shape(front, 'arch-cube-grid', true)
-    + shape([up(a), up(b), up(c), up(d)], 'arch-cube arch-outline', true)
-    + shape([up(a), up(b), up(c), up(d)], 'arch-cube-grid', true)
+  return shape(left, 'arch-wall arch-outline', true) + shape(front, 'arch-front arch-outline', true)
+    + shape([up(a), up(b), up(c), up(d)], 'arch-cube-top arch-outline', true)
     + shape([[u + width - 7, v + depth, height - 5], [u + width - 3, v + depth, height - 5]], 'arch-fine')
 }
 
 function infrastructureDrawing() {
   let details = shape([[9, 58], [24, 58], [24, 112], [220, 112], [220, 88]], 'arch-fine')
-    + shape([[8, 64], [18, 64], [18, 118], [227, 118], [227, 88]], 'arch-fine')
   for (const u of [32, 108, 184]) {
-    details += box(u - 4, 65, 46, 38, 'arch-fine') + serverBlock(u, 69, 37, 29, 32)
+    details += serverBlock(u, 69, 37, 29, 29)
   }
   return details
 }
 
 function dataDrawing() {
   let details = ''
-  for (const u of [15, 89, 163]) {
-    details += box(u, 18, 59, 75, 'arch-detail') + box(u + 5, 24, 49, 62, 'arch-fine-hatch')
-    for (let pin = 0; pin < 6; pin++) {
-      details += shape([[u + 8 + pin * 8, 94], [u + 8 + pin * 8, 101]], 'arch-fine')
+  for (const u of [24, 98, 172]) {
+    details += box(u, 26, 47, 65, 'arch-memory')
+    for (let pin = 0; pin < 4; pin++) {
+      details += shape([[u + 8 + pin * 10, 92], [u + 8 + pin * 10, 99]], 'arch-fine')
     }
   }
-  return details + shape([[9, 103], [9, 114], [225, 114]], 'arch-fine')
-    + shape([[20, 102], [20, 109], [219, 109], [219, 101]], 'arch-fine')
+  return details + shape([[9, 103], [9, 113], [221, 113]], 'arch-fine')
 }
 
 const illustrations = {
@@ -147,78 +130,99 @@ const illustrations = {
 }
 
 function datum() {
-  const ticks = [[227, 12], [227, 451], [8, 232], [446, 232], [45, 201], [185, 436]]
-  const registration = ticks.map(([x, y]) =>
-    `<path class="arch-datum-tick" d="M${x - 8} ${y}h16M${x} ${y - 8}v16" pathLength="1"/>`).join('')
-  const posts = plate.map(corner => {
-    const [x, y] = point(...corner)
-    return `<path d="M${x} ${y}v245"/>`
-  }).join('')
   return `<g class="arch-datum" aria-hidden="true">
-    <circle class="arch-datum-ring" cx="227" cy="232" r="219" mask="url(#arch-datum-reveal)"/>
-    <path d="M227 4V461M2 232H457" class="arch-axes"/>
-    <g class="arch-projection">${posts}<path d="M8 392 456 262M13 185 191 130"/></g>
-    ${registration}
+    <path class="arch-orbit" pathLength="1" d="M12 193A219 219 0 0 1 202 17M399 367A219 219 0 0 1 149 438"/>
+    <path class="arch-projection" d="M45 122v229M435 136v229M186 204v229"/>
+    <path class="arch-datum-tick" d="M31 349h18m-9-9v18M278 50h18m-9-9v18"/>
   </g>`
 }
 
 function renderLayer(layer, index) {
-  const rise = (1.5 - index) * 15
-  return `<g transform="translate(0 ${layer.offset})" aria-hidden="true">
-    <g class="arch-layer arch-part" data-arch-part="${layer.key}" style="--arch-rise:${rise}px;--arch-delay:${0.37 + index * 0.09}s">
-      ${slab(layer.thickness)}
-      <g class="arch-etch">${illustrations[layer.key]()}</g>
-      ${index === 1 ? '<path class="arch-signal" d="' + projected([[26, 87], [180, 87]]) + '"/>' : ''}
+  return `<g class="arch-position" data-arch-plane="${layer.key}" transform="translate(0 ${layer.offset})">
+    <g class="arch-depth" style="--depth:${(3 - index) / 3}">
+      <g class="arch-layer arch-part" data-arch-part="${layer.key}" aria-hidden="true" style="--rise:${(1.5 - index) * 14}px;--arch-delay:${.095 + index * .07}s">
+        ${slab(layer.thickness)}
+        <g class="arch-etch">${illustrations[layer.key]()}</g>
+        ${index === 1 ? '<path class="arch-signal" d="' + projected([[26, 90], [180, 90]]) + '"/>' : ''}
+      </g>
     </g>
   </g>`
 }
 
+function leaderPath(layer, displacement = 0) {
+  return `M${layer.start[0]} ${layer.start[1] + displacement}L${layer.bend.join(' ')}H${layer.end}`
+}
+
 function renderLabel(layer, index, lang) {
-  const [text, , detail] = layer[lang]
+  const [name, , note] = layer[lang]
   const [x, y] = layer.bend
-  const [anchorX, anchorY] = layer.start
-  const center = (x + layer.end) / 2
-  const textProps = lang === 'fa' ? 'direction="rtl" lang="fa-AF"' : ''
-  const connector = `<path class="arch-leader" d="M${anchorX} ${anchorY}L${x} ${y}H${layer.end}" pathLength="1"/>
-    <circle class="arch-terminal" cx="${anchorX}" cy="${anchorY}" r="1.7"/>`
-  return `<g class="arch-annotation arch-part" data-arch-part="${layer.key}"
-    style="--arch-delay:${0.74 + index * 0.085}s" role="button" tabindex="0" aria-pressed="false" aria-label="${text} — ${detail}">
-    <rect x="${x - 4}" y="${y - 27}" width="${layer.end - x + 8}" height="48" fill="transparent"/>
+  const textX = lang === 'fa' ? layer.end - 2 : x + 2
+  const props = lang === 'fa' ? 'direction="rtl" lang="fa-AF"' : ''
+  const connector = `<path class="arch-leader" d="${leaderPath(layer)}" pathLength="1"/>
+    <circle class="arch-terminal" cx="${layer.start[0]}" cy="${layer.start[1]}" r="2.1"/>`
+  return `<g class="arch-annotation arch-part" data-arch-part="${layer.key}" style="--arch-delay:${.46 + index * .07}s"
+     role="button" tabindex="0" aria-pressed="false" aria-label="${name} ${note}">
+    <rect x="${x - 3}" y="${y - 27}" width="${layer.end - x + 6}" height="48" fill="transparent"/>
     ${connector}
-    <text class="arch-label" x="${center}" y="${y - 6}" text-anchor="middle" ${textProps}>${text}</text>
-    <text class="arch-description" x="${center}" y="${y + 13}" text-anchor="middle" ${textProps}>${detail}</text>
-  </g><g class="arch-mobile-annotation arch-part" data-arch-part="${layer.key}" aria-hidden="true">
-    ${connector}
-    <text class="arch-mobile-mark" x="${center}" y="${y - 7}" text-anchor="middle">0${index + 1}</text>
+    <text class="arch-label" x="${textX}" y="${y - 6}" ${props}>${name}</text>
+    <text class="arch-description" x="${textX}" y="${y + 14}" ${props}>${note}</text>
+  </g>
+  <g class="arch-mobile-annotation arch-part" data-arch-part="${layer.key}" aria-hidden="true">
+    ${connector}<text class="arch-mobile-mark" x="${x + 5}" y="${y - 7}">0${index + 1}</text>
   </g>`
+}
+
+const messages = {
+  en: { title: 'Product architecture', assemble: 'Assemble layers', explode: 'Explode layers' },
+  fa: { title: 'معماری محصول', assemble: 'یک‌جا کردن لایه‌ها', explode: 'باز کردن لایه‌ها' },
 }
 
 export function architecture(lang = 'en') {
   const language = lang === 'fa' ? 'fa' : 'en'
-  const title = language === 'fa' ? 'معماری یک محصول دیجیتال' : 'Digital product architecture'
+  const t = messages[language]
   const layers = configurations.map(renderLayer).reverse().join('')
   const labels = configurations.map((config, i) => renderLabel(config, i, language)).join('')
   const controls = configurations.map((config, i) => {
     const [, name, detail] = config[language]
-    return `<button type="button" class="arch-key arch-part" data-arch-part="${config.key}" aria-pressed="false" aria-label="0${i + 1} ${name} — ${detail}">
-      <span class="arch-key-id" aria-hidden="true">0${i + 1}</span>
-      <span class="arch-key-copy"><span>${name}</span><span class="arch-key-detail">${detail}</span></span>
+    return `<button type="button" class="arch-key arch-part" data-arch-part="${config.key}" aria-pressed="false">
+      <span class="arch-key-id">0${i + 1}</span>
+      <span class="arch-key-copy"><span>${name}</span> <span class="arch-key-detail">${detail}</span></span>
     </button>`
   }).join('')
-  return `<figure class="arch-figure" dir="ltr">
-    <svg class="arch-svg" viewBox="0 0 574 464" role="group" aria-label="${title}" xmlns="http://www.w3.org/2000/svg">
+  return `<figure class="arch-figure" data-arch-language="${language}" dir="${language === 'fa' ? 'rtl' : 'ltr'}">
+    <svg class="arch-svg" viewBox="0 2 574 446" dir="ltr" role="group" aria-label="${t.title}" xmlns="http://www.w3.org/2000/svg">
       ${patterns()}${datum()}${layers}${labels}
-    </svg><div class="arch-keys" dir="${language === 'fa' ? 'rtl' : 'ltr'}">${controls}</div>
+    </svg><div class="arch-keys">${controls}</div>
+    <figcaption class="arch-caption"><span>${t.title}</span>
+      <button class="arch-mode" type="button" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m2 7 8-4 8 4-8 4ZM2 11l8 4 8-4M2 15l8 4 8-4"/></svg><span>${t.assemble}</span></button>
+    </figcaption>
   </figure>`
 }
 
 export function bindArchitecture(root) {
   const figure = root.querySelector('.arch-figure')
   if (!figure) return
+  const t = messages[figure.dataset.archLanguage]
+  const controller = new AbortController()
+  const on = (node, event, handler) => node.addEventListener(event, handler, { signal: controller.signal })
   const parts = Array.from(figure.querySelectorAll('[data-arch-part]'))
+  const toggle = figure.querySelector('.arch-mode')
+  const svg = figure.querySelector('.arch-svg')
+  const planes = configurations.map(config => ({
+    config,
+    surface: figure.querySelector(`[data-arch-plane="${config.key}"]`),
+    leaders: figure.querySelectorAll(`[data-arch-part="${config.key}"] .arch-leader`),
+    ends: figure.querySelectorAll(`[data-arch-part="${config.key}"] .arch-terminal`),
+  }))
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   let hovered = null
   let focused = null
-  let pinned = null
+  let pinned = 'interface'
+  let inView = false
+  let progress = 0
+  let assembled = false
+  let assemblyFrame = 0
+  let pointerFrame = 0
   const partAt = target => target.closest?.('[data-arch-part]')?.dataset.archPart || null
 
   function paint() {
@@ -226,44 +230,103 @@ export function bindArchitecture(root) {
     figure.classList.toggle('has-selection', Boolean(active))
     for (const part of parts) {
       part.classList.toggle('is-active', part.dataset.archPart === active)
-      if (part.hasAttribute('aria-pressed')) {
-        part.setAttribute('aria-pressed', String(part.dataset.archPart === pinned))
-      }
+      if (part.hasAttribute('aria-pressed')) part.setAttribute('aria-pressed', String(part.dataset.archPart === pinned))
     }
   }
 
-  figure.addEventListener('pointerover', event => {
+  function position(fraction) {
+    progress = fraction
+    for (const { config, surface, leaders, ends } of planes) {
+      const change = Math.round((config.joined - config.offset) * fraction * 10) / 10
+      surface.setAttribute('transform', `translate(0 ${config.offset + change})`)
+      for (const line of leaders) line.setAttribute('d', leaderPath(config, change))
+      for (const dot of ends) dot.setAttribute('cy', String(config.start[1] + change))
+    }
+  }
+
+  function clearDepth() {
+    cancelAnimationFrame(pointerFrame)
+    svg.style.removeProperty('--pointer-x')
+    svg.style.removeProperty('--pointer-y')
+  }
+
+  function syncMotion() {
+    const moving = inView && !document.hidden && !reduced.matches
+    figure.classList.toggle('arch-visible', moving)
+    if (!moving) {
+      cancelAnimationFrame(assemblyFrame)
+      clearDepth()
+      position(assembled ? 1 : 0)
+    }
+  }
+
+  toggle.hidden = false
+  on(toggle, 'click', () => {
+    assembled = !assembled
+    figure.classList.toggle('is-assembled', assembled)
+    toggle.querySelector('span').textContent = assembled ? t.explode : t.assemble
+    cancelAnimationFrame(assemblyFrame)
+    const goal = assembled ? 1 : 0
+    if (reduced.matches || document.hidden || !inView) { position(goal); return }
+    const start = progress
+    const began = performance.now()
+    const duration = Math.max(110, 420 * Math.abs(goal - start))
+    function step(time) {
+      const elapsed = Math.min(1, (time - began) / duration)
+      const eased = elapsed * elapsed * (3 - 2 * elapsed)
+      position(start + (goal - start) * eased)
+      if (elapsed < 1) assemblyFrame = requestAnimationFrame(step)
+    }
+    assemblyFrame = requestAnimationFrame(step)
+  })
+
+  on(svg, 'pointermove', event => {
+    if (!inView || reduced.matches || document.hidden || event.pointerType !== 'mouse') return
+    cancelAnimationFrame(pointerFrame)
+    pointerFrame = requestAnimationFrame(() => {
+      const rect = svg.getBoundingClientRect()
+      svg.style.setProperty('--pointer-x', `${(event.clientX - rect.left - rect.width / 2) / rect.width * 4}px`)
+      svg.style.setProperty('--pointer-y', `${(event.clientY - rect.top - rect.height / 2) / rect.height * 4}px`)
+    })
+  })
+  on(svg, 'pointerleave', clearDepth)
+  on(figure, 'pointerover', event => {
     if (event.pointerType === 'touch') return
     const next = partAt(event.target)
     if (next !== hovered) { hovered = next; paint() }
   })
-  figure.addEventListener('pointerleave', () => { hovered = null; paint() })
-  figure.addEventListener('focusin', event => {
+  on(figure, 'pointerleave', () => { hovered = null; paint() })
+  on(figure, 'focusin', event => {
     focused = event.target.matches(':focus-visible') ? partAt(event.target) : null
     if (focused) hovered = null
     paint()
   })
-  figure.addEventListener('focusout', () => { focused = null; paint() })
+  on(figure, 'focusout', () => { focused = null; paint() })
   function select(key) {
+    if (!key) return
     pinned = pinned === key ? null : key
     paint()
   }
-  figure.addEventListener('click', event => { select(partAt(event.target)) })
-  figure.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      pinned = null
-      paint()
-    } else if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('.arch-annotation')) {
+  on(figure, 'click', event => select(partAt(event.target)))
+  on(figure, 'keydown', event => {
+    if (event.key === 'Escape') { pinned = null; paint() }
+    else if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('.arch-annotation')) {
       event.preventDefault()
       select(partAt(event.target))
     }
   })
-  // Repeated motion is a pure CSS enhancement. Browsers without observers show the static bus.
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      figure.classList.toggle('arch-visible', entry.isIntersecting)
-    })
-    observer.observe(figure)
-    return () => observer.disconnect()
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting
+    syncMotion()
+  }) : null
+  observer?.observe(figure)
+  on(document, 'visibilitychange', syncMotion)
+  on(reduced, 'change', syncMotion)
+  paint()
+  return () => {
+    controller.abort()
+    observer?.disconnect()
+    cancelAnimationFrame(pointerFrame)
+    cancelAnimationFrame(assemblyFrame)
   }
 }

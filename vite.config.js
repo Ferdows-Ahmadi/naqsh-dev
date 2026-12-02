@@ -1,15 +1,32 @@
 import { defineConfig } from 'vite'
-import { page } from './src/view.js'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { join, resolve } from 'node:path'
+import { renderDocument, pageAt, sitemap } from './scripts/studio-pages.js'
+import { routes, directory } from './src/routes.js'
 
-export default defineConfig({
-  base: './',
-  plugins: [{
-    name: 'studio-homepage',
-    transformIndexHtml: {
-      order: 'pre',
-      handler(html) {
-        return html.replace('<!--studio-homepage-->', () => page('en'))
+export default defineConfig(({command})=>({
+  base:'./',
+  plugins:[{
+    name:'studio-static-pages',
+    transformIndexHtml:{
+      order:'post',
+      handler(html,context){
+        if(command!=='serve')return html
+        const path=new URL(context.originalUrl||context.path,'http://localhost').pathname
+        const entry=pageAt(path)
+        return entry?renderDocument(html,entry.route,entry.lang):html
       },
     },
+    async writeBundle(options){
+      const build=resolve(options.dir||'dist')
+      const template=await readFile(join(build,'index.html'),'utf8')
+      if(!template.includes('<!--studio-body-->'))throw new Error('Missing studio page template.')
+      for(const route of routes)for(const lang of ['en','fa']){
+        const folder=join(build,directory(route,lang))
+        await mkdir(folder,{recursive:true})
+        await writeFile(join(folder,'index.html'),renderDocument(template,route,lang),'utf8')
+      }
+      await writeFile(join(build,'sitemap.xml'),sitemap(await readFile('public/sitemap.xml','utf8')))
+    },
   }],
-})
+}))
