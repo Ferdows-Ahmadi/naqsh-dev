@@ -1,63 +1,17 @@
 # Naqsh Digital Studio
 
-The bilingual studio homepage presents selected work, interactive project notes, services and project enquiries. English is the default. Open `/?lang=fa` for the Afghan Dari, right-to-left edition.
+Naqsh.dev is a bilingual engineering drawing of the studio and its work. The home sheet contains a selectable four-layer product diagram, a three-project schedule and links to five capabilities. The Work index includes all seven portfolio entries.
 
-## Stack
+## Development
 
-- Vite
-- GitHub Pages deployment
+Use Node.js 22.13 LTS or 24 LTS and run `npm ci`. Start the local server with `npm run dev`. Use `npm test`, `npm run lint` and `npm run build` to verify the source. Run `npm run preview` to inspect the production build.
 
-## SEO
+## Drawing and interaction
 
-The site includes:
+Vite prerenders the English home sheet from the same template the browser uses for navigation. `src/view.js` composes the sheet, `src/drafting.js` draws the frame, symbols and mountains, and `src/architecture.js` projects four SVG plates from shared coordinates. The architecture drawing supports pointer, touch and keyboard selection. CSS traces real paths and offsets the layers during assembly. Reduced motion shows the assembled drawing immediately. The signal animation pauses outside the viewport.
 
-- Canonical URL for `https://naqsh.dev/`
-- Open Graph and Twitter/X card metadata
-- JSON-LD for Organization, ProfessionalService, and WebSite
-- `robots.txt`
-- `sitemap.xml`
-- 1200×630 homepage social preview at `public/studio/edition/social.png`
+Open `/?lang=fa` for Afghan Dari. Routes such as `/#work/futsal`, `/#services/ai` and `/?lang=fa#contact` can be shared directly. Earlier project query links remain supported. Product URLs and contact channels are maintained in `src/content.js`.
 
-## Local Development
+## GitHub Pages
 
-Install dependencies:
-
-```bash
-npm install
-```
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-Build the static site:
-
-```bash
-npm run build
-```
-
-Preview the production build:
-
-```bash
-npm run preview
-```
-
-## Deployment
-
-The source lives on `main`. GitHub Pages serves `gh-pages`, including the custom-domain file and static subpages. The homepage uses standard ES modules and can also be built with Vite.
-
-The Vite `base` option is set to `./` so the static assets work both on the default GitHub Pages project URL and on the custom domain.
-
-## Custom Domain
-
-The `public/CNAME` file contains:
-
-```txt
-naqsh.dev
-```
-
-After DNS is pointed to GitHub Pages, GitHub will serve the site from `https://naqsh.dev/`.
-
-Typical DNS records for an apex domain are GitHub Pages `A` records plus an optional `www` CNAME. Confirm the current values in GitHub's Pages documentation before changing DNS.
+The source branch is `main`. GitHub Pages serves the root of `gh-pages`. Publish the complete contents of a verified `dist/` build to that branch, retaining its history. Vite uses `base: './'` and copies `public/`, including `CNAME`, the blog, policy pages and standalone projects. The custom domain is `naqsh.dev`.

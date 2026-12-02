@@ -1,0 +1,137 @@
+@font-face {
+  font-family: DM Sans;
+  src: url('./fonts/dm-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: Plex Mono;
+  src: url('./fonts/ibm-plex-mono-latin-regular.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Vazirmatn;
+  src: url('./fonts/vazirmatn-arabic-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --ink: #edf3f7;
+  --secondary: #c8d9e7;
+  --rule: #a4bed3;
+  --mono: 'Plex Mono', 'Vazirmatn', monospace;
+  color: var(--ink);
+  background: #052c61;
+  font-family: 'DM Sans', 'Vazirmatn', sans-serif;
+  line-height: 1.65;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: clamp(1.3rem, 3vw, 3.2rem);
+  background-image: url('./paper-grain.png'),
+    linear-gradient(90deg, #a3c6e511 1px, transparent 1px),
+    linear-gradient(#a3c6e511 1px, transparent 1px),
+    linear-gradient(90deg, #a3c6e50b 1px, transparent 1px),
+    linear-gradient(#a3c6e50b 1px, transparent 1px);
+  background-size: 384px 384px, 60px 60px, 60px 60px, 12px 12px, 12px 12px;
+}
+[lang="en"] .fa-only,
+[lang="fa-AF"] .en-only { display: none; }
+.document-sheet {
+  position: relative;
+  max-width: 100rem;
+  min-height: calc(100svh - clamp(2.6rem, 6vw, 6.4rem));
+  margin: auto;
+  border: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+}
+.registration {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  background: linear-gradient(var(--rule),var(--rule)) center / 1px 100% no-repeat,
+    linear-gradient(var(--rule),var(--rule)) center / 100% 1px no-repeat;
+}
+.registration::after { content: ''; position: absolute; inset: 5px; border: 1px solid var(--rule); border-radius: 50%; }
+.registration.nw { top: -11px; left: -11px; }
+.registration.ne { top: -11px; right: -11px; }
+.registration.sw { bottom: -11px; left: -11px; }
+.registration.se { bottom: -11px; right: -11px; }
+header, footer { padding: 1rem clamp(1.25rem, 4vw, 4rem); }
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .65rem 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+a { color: inherit; text-underline-offset: .22em; }
+a:hover { color: white; text-decoration-color: #ff658f; }
+:focus-visible { outline: 2px solid #ff81a0; outline-offset: 4px; }
+header a, .visit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.wordmark { display: block; width: clamp(6.5rem, 12vw, 10rem); height: auto; }
+.document-nav { display: flex; align-items: center; gap: .8rem; font: .85rem/1.2 var(--mono); }
+.document-nav a { padding-inline: .2em; }
+.document-nav a:first-child { padding-inline-end: .65rem; border-inline-end: 1px solid var(--rule); }
+.document-nav .language { min-width: 44px; justify-content: center; }
+main {
+  width: min(100%, 58rem);
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 5rem) clamp(1.25rem, 4.6vw, 4.2rem);
+  flex: 1;
+}
+.eyebrow, .updated, footer { font: .85rem/1.6 var(--mono); color: var(--secondary); }
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: .28rem .85rem;
+  border-block: 1px solid var(--rule);
+  border-inline-start: 2px solid #fc215a;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 5.5vw, 4.5rem);
+  font-weight: 380;
+  line-height: 1.11;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.updated { margin-block: 1rem 2rem; }
+article > p:not([class]), article li { font-size: 1.05rem; }
+h2 {
+  margin: 1.85em 0 .4em;
+  border-top: 1px solid #8eafcc7a;
+  padding-top: .65em;
+  font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+  font-weight: 550;
+  line-height: 1.35;
+}
+article p { margin: .6rem 0 1rem; }
+article ul { padding-inline-start: 1.5rem; }
+article li + li { margin-top: .35em; }
+footer { border-top: 1px solid var(--rule); }
+article[dir="rtl"] { line-height: 1.95; }
+article[dir="rtl"] h1 { line-height: 1.45; letter-spacing: normal; }
+article[dir="rtl"] h2 { line-height: 1.65; }
+article[dir="rtl"] .eyebrow { letter-spacing: normal; }
+.error-page main { display: flex; flex-direction: column; justify-content: center; }
+.error-page h1 { margin-block-end: 1rem; }
+@media (max-width: 540px) {
+  header { gap: .2rem .6rem; padding-block: .65rem; }
+  .document-nav { gap: .35rem; }
+  header, footer { padding-inline: .95rem; }
+  main { padding-inline: 1rem; }
+  .wordmark { width: 6.1rem; }
+}

@@ -1,0 +1,240 @@
+.draft-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #dce8f5;
+  pointer-events: none;
+  user-select: none;
+}
+
+.draft-paper-edge,
+.draft-rule,
+.draft-target svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+}
+
+.draft-paper-edge {
+  position: absolute;
+  inset: 0;
+  color: rgb(191 213 230 / 33%);
+  stroke-width: 1.2;
+}
+
+.draft-paper-edge path,
+.draft-rule path,
+.draft-target :is(path, circle) {
+  vector-effect: non-scaling-stroke;
+}
+
+.draft-bounds {
+  position: absolute;
+  inset: 4.7% 3.65%;
+}
+
+.draft-rule {
+  position: absolute;
+  inset: 0;
+  stroke-width: 1;
+  opacity: .84;
+}
+
+.draft-axis {
+  position: absolute;
+  font: 400 clamp(.58rem, .78vw, .83rem)/1 ui-monospace, Consolas, monospace;
+  letter-spacing: .02em;
+  color: #d9e6f5;
+}
+
+.draft-axis i {
+  position: absolute;
+  font-style: normal;
+}
+
+.draft-axis i::after {
+  position: absolute;
+  display: block;
+  content: '';
+  background: currentColor;
+}
+
+.draft-axis--x {
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.draft-axis--x i {
+  bottom: 9px;
+  left: var(--pos);
+  transform: translateX(-50%);
+}
+
+.draft-axis--x i::after {
+  width: 1px;
+  height: 10px;
+  left: 50%;
+  top: calc(100% + 2px);
+}
+
+.draft-axis--y {
+  top: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.draft-axis--y i {
+  top: var(--pos);
+  right: 11px;
+  transform: translateY(-50%);
+}
+
+.draft-axis--y i::after {
+  width: 10px;
+  height: 1px;
+  top: 50%;
+  left: calc(100% + 4px);
+}
+
+.draft-target {
+  position: absolute;
+  width: clamp(21px, 2vw, 36px);
+  aspect-ratio: 1;
+}
+
+.draft-target--nw { top: 0; left: 0; transform: translate(-50%, -50%); }
+.draft-target--ne { top: 0; right: 0; transform: translate(50%, -50%); }
+.draft-target--sw { bottom: 0; left: 0; transform: translate(-50%, 50%); }
+.draft-target--se { bottom: 0; right: 0; transform: translate(50%, 50%); }
+
+.draft-brand {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mast-wordmark { position: relative; }
+
+.draft-icon {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.draft-icon .draft-fine { stroke-width: .9; opacity: .83; }
+.draft-icon .draft-etch { stroke-width: .65; opacity: .69; }
+
+.draft-mountains {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: #d8e7f9;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.draft-mountains path { vector-effect: non-scaling-stroke; }
+.terrain-shade { fill: rgb(173 201 239 / 5%); stroke: none; }
+.terrain-etch { stroke-width: .55; opacity: .58; }
+.terrain-seams { stroke-width: .72; opacity: .79; }
+.terrain-crest { stroke-width: .96; opacity: .94; }
+
+@keyframes draft-ink {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+@keyframes draft-wordmark {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes draft-register {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes draft-logo-guides {
+  0% { opacity: 0; transform: scaleX(.14); }
+  24% { opacity: .8; transform: scaleX(1); }
+  70% { opacity: .55; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.has-drafted) .draft-rule path {
+    animation: draft-ink .64s cubic-bezier(.33,.66,.36,1) .06s backwards;
+  }
+
+  html:not(.has-drafted) .draft-target :is(path, circle) {
+    animation: draft-ink .45s ease-out .17s backwards;
+  }
+
+  html:not(.has-drafted) .draft-axis {
+    animation: draft-register .35s ease-out .16s backwards;
+  }
+
+  html:not(.has-drafted) .home-link .draft-brand {
+    animation: draft-wordmark .56s cubic-bezier(.25,.73,.32,1) .17s backwards;
+  }
+
+  html:not(.has-drafted) .mast-wordmark::after {
+    position: absolute;
+    inset: -2px -5px;
+    content: '';
+    pointer-events: none;
+    opacity: 0;
+    background:
+      linear-gradient(currentColor,currentColor) left 2px top / 1px 100% no-repeat,
+      linear-gradient(currentColor,currentColor) right 2px top / 1px 100% no-repeat,
+      linear-gradient(currentColor,currentColor) left top 2px / 100% 1px no-repeat,
+      linear-gradient(currentColor,currentColor) left bottom 18% / 100% 1px no-repeat;
+    transform-origin: left;
+    animation: draft-logo-guides .85s ease-out .04s backwards;
+  }
+
+  html:not(.has-drafted) .draft-icon :is(path, circle) {
+    animation: draft-ink .58s ease-out .82s backwards;
+  }
+
+  html:not(.has-drafted) .draft-mountains :is(.terrain-etch,.terrain-seams,.terrain-crest) path {
+    animation: draft-ink .65s ease-out 1.05s backwards;
+  }
+
+  html.has-drafted :is(.project-link,.capability-link):is(:hover,:focus-visible) .draft-icon :is(path,circle) {
+    animation: draft-ink .48s ease-out both;
+  }
+}
+
+@media (max-width: 900px) {
+  .draft-bounds { inset: 18px 3%; }
+  .draft-axis--x i { bottom: 6px; }
+  .draft-axis--x i::after { top: calc(100% + 1px); height: 7px; }
+  .draft-axis--y i { right: 7px; }
+  .draft-axis--y i::after { width: 7px; left: calc(100% + 2px); }
+  .draft-target { width: 19px; }
+}
+
+@media (max-width: 600px) {
+  .draft-bounds { inset: 16px 14px; }
+  .draft-paper-edge { opacity: .7; }
+  .draft-target { width: 15px; }
+  .draft-axis { font-size: .5rem; }
+  .draft-axis--x i:nth-child(even) { visibility: hidden; }
+  .draft-axis--y i { right: 5px; }
+  .draft-axis--y i::after { left: calc(100% + 1px); width: 6px; }
+  .terrain-etch { opacity: .68; }
+}

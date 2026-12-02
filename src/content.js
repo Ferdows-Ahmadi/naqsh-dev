@@ -15,7 +15,7 @@ export const contact = {
 
 export const copy = {
   en: {
-    title: 'Naqsh Digital Studio — Web, product & identity design',
+    title: 'Naqsh Digital Studio — Digital Product Engineering',
     studioName: 'Digital Studio', skip: 'Skip to content', nav: 'Main navigation', menu: 'Menu',
     lang: 'Switch to Dari', work: 'Work', services: 'Services', studio: 'Studio', start: 'Start a project',
     location: 'Independent digital studio in Kabul',
@@ -45,7 +45,7 @@ export const copy = {
     journal: 'Blog', game: 'Code Rush', privacy: 'Privacy', terms: 'Terms', footerNav: 'Studio links', back: 'Back to top',
   },
   fa: {
-    title: 'استودیوی دیجیتال نقش — طراحی وب‌سایت، محصولات دیجیتال و هویت بصری',
+    title: 'استودیوی دیجیتال نقش — مهندسی محصولات دیجیتال',
     studioName: 'استودیوی دیجیتال', skip: 'رفتن به محتوای اصلی', nav: 'فهرست اصلی', menu: 'فهرست',
     lang: 'Switch to English', work: 'نمونه‌کارها', services: 'خدمات', studio: 'استودیو', start: 'آغاز یک پروژه',
     location: 'استودیوی مستقل دیجیتال در کابل',
