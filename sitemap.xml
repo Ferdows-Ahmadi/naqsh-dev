@@ -1,57 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://naqsh.dev/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://naqsh.dev/privacy.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://naqsh.dev/terms.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://naqsh.dev/code-rush/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://naqsh.dev/blog/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://naqsh.dev/blog/why-every-student-developer-needs-a-portfolio/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://naqsh.dev/blog/static-website-vs-wordpress-which-one-should-you-choose/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://naqsh.dev/blog/what-makes-a-business-website-feel-professional/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://naqsh.dev/zhandarkdaily/</loc>
-    <lastmod>2026-05-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://naqsh.dev/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/"/></url>
+<url><loc>https://naqsh.dev/fa/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/"/></url>
+<url><loc>https://naqsh.dev/work/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/work/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/work/"/></url>
+<url><loc>https://naqsh.dev/fa/work/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/work/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/work/"/></url>
+<url><loc>https://naqsh.dev/work/futsal/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/work/futsal/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/work/futsal/"/></url>
+<url><loc>https://naqsh.dev/fa/work/futsal/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/work/futsal/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/work/futsal/"/></url>
+<url><loc>https://naqsh.dev/work/zhandark/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/work/zhandark/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/work/zhandark/"/></url>
+<url><loc>https://naqsh.dev/fa/work/zhandark/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/work/zhandark/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/work/zhandark/"/></url>
+<url><loc>https://naqsh.dev/work/darmalton/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/work/darmalton/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/work/darmalton/"/></url>
+<url><loc>https://naqsh.dev/fa/work/darmalton/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/work/darmalton/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/work/darmalton/"/></url>
+<url><loc>https://naqsh.dev/work/tickjot/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/work/tickjot/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/work/tickjot/"/></url>
+<url><loc>https://naqsh.dev/fa/work/tickjot/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/work/tickjot/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/work/tickjot/"/></url>
+<url><loc>https://naqsh.dev/work/gold/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/work/gold/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/work/gold/"/></url>
+<url><loc>https://naqsh.dev/fa/work/gold/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/work/gold/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/work/gold/"/></url>
+<url><loc>https://naqsh.dev/work/journal/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/work/journal/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/work/journal/"/></url>
+<url><loc>https://naqsh.dev/fa/work/journal/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/work/journal/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/work/journal/"/></url>
+<url><loc>https://naqsh.dev/work/akhtari/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/work/akhtari/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/work/akhtari/"/></url>
+<url><loc>https://naqsh.dev/fa/work/akhtari/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/work/akhtari/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/work/akhtari/"/></url>
+<url><loc>https://naqsh.dev/services/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/services/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/services/"/></url>
+<url><loc>https://naqsh.dev/fa/services/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/services/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/services/"/></url>
+<url><loc>https://naqsh.dev/services/mvp-development/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/services/mvp-development/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/services/mvp-development/"/></url>
+<url><loc>https://naqsh.dev/fa/services/mvp-development/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/services/mvp-development/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/services/mvp-development/"/></url>
+<url><loc>https://naqsh.dev/services/business-software/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/services/business-software/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/services/business-software/"/></url>
+<url><loc>https://naqsh.dev/fa/services/business-software/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/services/business-software/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/services/business-software/"/></url>
+<url><loc>https://naqsh.dev/services/ai-automation/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/services/ai-automation/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/services/ai-automation/"/></url>
+<url><loc>https://naqsh.dev/fa/services/ai-automation/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/services/ai-automation/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/services/ai-automation/"/></url>
+<url><loc>https://naqsh.dev/services/web-mobile/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/services/web-mobile/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/services/web-mobile/"/></url>
+<url><loc>https://naqsh.dev/fa/services/web-mobile/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/services/web-mobile/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/services/web-mobile/"/></url>
+<url><loc>https://naqsh.dev/services/engineering-partnerships/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/services/engineering-partnerships/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/services/engineering-partnerships/"/></url>
+<url><loc>https://naqsh.dev/fa/services/engineering-partnerships/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/services/engineering-partnerships/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/services/engineering-partnerships/"/></url>
+<url><loc>https://naqsh.dev/about/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/about/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/about/"/></url>
+<url><loc>https://naqsh.dev/fa/about/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/about/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/about/"/></url>
+<url><loc>https://naqsh.dev/contact/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/contact/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/contact/"/></url>
+<url><loc>https://naqsh.dev/fa/contact/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/contact/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/contact/"/></url>
+<url><loc>https://naqsh.dev/for/startups/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/for/startups/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/for/startups/"/></url>
+<url><loc>https://naqsh.dev/fa/for/startups/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/for/startups/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/for/startups/"/></url>
+<url><loc>https://naqsh.dev/for/agency-partners/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/for/agency-partners/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/for/agency-partners/"/></url>
+<url><loc>https://naqsh.dev/fa/for/agency-partners/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/for/agency-partners/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/for/agency-partners/"/></url>
+<url><loc>https://naqsh.dev/for/organizations/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/for/organizations/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/for/organizations/"/></url>
+<url><loc>https://naqsh.dev/fa/for/organizations/</loc><xhtml:link rel="alternate" hreflang="en" href="https://naqsh.dev/for/organizations/"/><xhtml:link rel="alternate" hreflang="fa-AF" href="https://naqsh.dev/fa/for/organizations/"/></url>
+<url><loc>https://naqsh.dev/privacy.html</loc></url>
+<url><loc>https://naqsh.dev/privacy.html?lang=fa</loc></url>
+<url><loc>https://naqsh.dev/terms.html</loc></url>
+<url><loc>https://naqsh.dev/terms.html?lang=fa</loc></url>
+<url><loc>https://naqsh.dev/code-rush/</loc></url>
+<url><loc>https://naqsh.dev/blog/</loc></url>
+<url><loc>https://naqsh.dev/blog/?lang=fa</loc></url>
+<url><loc>https://naqsh.dev/blog/why-every-student-developer-needs-a-portfolio/</loc></url>
+<url><loc>https://naqsh.dev/blog/why-every-student-developer-needs-a-portfolio/?lang=fa</loc></url>
+<url><loc>https://naqsh.dev/blog/static-website-vs-wordpress-which-one-should-you-choose/</loc></url>
+<url><loc>https://naqsh.dev/blog/static-website-vs-wordpress-which-one-should-you-choose/?lang=fa</loc></url>
+<url><loc>https://naqsh.dev/blog/what-makes-a-business-website-feel-professional/</loc></url>
+<url><loc>https://naqsh.dev/blog/what-makes-a-business-website-feel-professional/?lang=fa</loc></url>
+<url><loc>https://naqsh.dev/zhandarkdaily/</loc></url>
 </urlset>
