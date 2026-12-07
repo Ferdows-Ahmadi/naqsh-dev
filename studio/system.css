@@ -12,3 +12,7 @@
 :root[dir=rtl]{--sans:Vazirmatn,'DM Sans',Tahoma,sans-serif;--mono:Vazirmatn,'Plex Mono',monospace}
 ::selection{background:#8e3054;color:#fff}
 :focus-visible{outline:2px solid var(--accent-ink);outline-offset:4px}
+
+@font-face{font-family:'Instrument Serif';src:url('./fonts/instrument-serif-latin-400-italic.woff2') format('woff2');font-style:italic;font-weight:400;font-display:swap}
+:root[data-theme=light] .draft-brand{content:url('./wordmark-light.webp')}
+@media(prefers-color-scheme:light){:root:not([data-theme]) .draft-brand{content:url('./wordmark-light.webp')}}

@@ -1,52 +1,24 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-dari-title="صفحه در دسترس نیست | استودیوی دیجیتال نقش">
+<html lang="en" dir="ltr" data-publishing-lang="en" data-error-page>
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#102636">
-    <title>Page unavailable · Naqsh Digital Studio</title>
-    <meta name="robots" content="noindex">
-    <base href="/">
-    <script>
-      if (location.hostname.endsWith('.github.io') && location.pathname.startsWith('/naqsh-dev/')) {
-        document.querySelector('base').href = '/naqsh-dev/'
-      }
-    </script>
+    <base href="/"><script>if(location.hostname.endsWith(".github.io")&&location.pathname.startsWith("/naqsh-dev/"))document.querySelector("base").href="/naqsh-dev/"</script>
+    <title>Page unavailable. · Naqsh Digital Studio</title><meta name="robots" content="noindex">
     <link rel="icon" href="./studio/icon.png" type="image/png">
     <script src="./studio/documents.js"></script>
     <link rel="stylesheet" href="./studio/documents.css">
-    <noscript><style>html .fa-only.document-content { display: block; margin-block-start: 3rem; }</style></noscript>
+    <link rel="stylesheet" href="./studio/documents.theme.css">
   </head>
-  <body class="error-page">
-    <div class="document-sheet">
-      <span class="registration nw" aria-hidden="true"></span><span class="registration ne" aria-hidden="true"></span>
-      <span class="registration sw" aria-hidden="true"></span><span class="registration se" aria-hidden="true"></span>
+  <body class="error-page" data-publishing-route="404.html">
+    <div class="document-sheet"><a class="document-skip" href="#main">Skip to content</a>
       <header>
-        <a class="en-only" href="./" aria-label="Naqsh Digital Studio home"><img class="wordmark" src="./studio/wordmark.png" alt="Naqsh" width="560" height="167"></a>
-        <a class="fa-only" href="./fa/" aria-label="صفحهٔ نخست استودیوی دیجیتال نقش"><img class="wordmark" src="./studio/wordmark.png" alt="نقش" width="560" height="167"></a>
-        <nav class="document-nav en-only" aria-label="Document navigation">
-          <a href="./">Back to site</a><a class="language" data-switch="fa" lang="fa-AF" dir="rtl" hreflang="fa-AF" href="404.html?lang=fa">دری</a>
-        </nav>
-        <nav class="document-nav fa-only" aria-label="راهنمای سند">
-          <a href="./fa/">صفحهٔ نخست</a><a class="language" data-switch="en" lang="en" dir="ltr" hreflang="en" href="404.html">English</a>
-        </nav>
+        <a href="./" aria-label="Studio home"><img class="wordmark" src="./studio/wordmark.png" alt="Naqsh Digital Studio" width="560" height="167"></a>
+        <nav class="document-nav" aria-label="Document navigation"><a href="./">Studio home</a><a class="lang-link" data-locale="en" href="./404.html" lang="en" hreflang="en" dir="ltr" aria-current="page">English</a><a class="lang-link" data-locale="fa" href="./fa/404.html" lang="fa-AF" hreflang="fa-AF" dir="rtl">دری</a><a class="lang-link" data-locale="ps" href="./ps/404.html" lang="ps-AF" hreflang="ps-AF" dir="rtl">پښتو</a><button class="publishing-theme" aria-label="Switch appearance" type="button" aria-pressed="false" data-publishing-theme hidden><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></nav>
       </header>
-      <main>
-        <article class="en-only document-content" lang="en" dir="ltr">
-          <p class="eyebrow">404</p>
-          <h1>Page unavailable.</h1>
-          <p><a class="visit" href="./">Visit Naqsh Digital Studio</a></p>
-        </article>
-        <article class="fa-only document-content" lang="fa-AF" dir="rtl">
-          <p class="eyebrow">۴۰۴</p>
-          <h1>این صفحه در دسترس نیست.</h1>
-          <p><a class="visit" href="./fa/">بازگشت به استودیوی دیجیتال نقش</a></p>
-        </article>
-      </main>
-      <footer>
-        <span class="en-only">&copy; 2026 Naqsh Digital Studio. All rights reserved.</span>
-        <span class="fa-only">© ۲۰۲۶ استودیوی دیجیتال نقش. تمام حقوق محفوظ است.</span>
-      </footer>
+      <main id="main" tabindex="-1"><article class="document-content" dir="ltr"><p class="eyebrow">404</p><h1>Page unavailable.</h1><p><a class="visit" href="./">Visit Naqsh Digital Studio</a></p></article></main>
+      <footer>© 2026 Naqsh Digital Studio. All rights reserved.</footer>
     </div>
   </body>
 </html>
