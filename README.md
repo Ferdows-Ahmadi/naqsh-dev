@@ -1,6 +1,6 @@
 # Naqsh Digital Studio
 
-Naqsh.dev presents studio products, client work and engineering services in English and Afghan Dari. The homepage links to the portfolio, five service offerings, audience-specific guides and a project inquiry.
+Naqsh.dev presents the Kabul technology studio, its own digital products, client work and engineering services in English, Afghan Dari and Pashto. Naqsh AI Studio has a dedicated page and link; the AI products in development are not presented as services available today.
 
 ## Development and build
 
@@ -8,9 +8,11 @@ Use Node.js 22.13 LTS or 24 LTS. Run `npm ci` to install dependencies and `npm r
 
 ## Pages and content
 
-Vite builds 20 studio destinations in each language. Each directory contains a complete HTML document with a title, description, canonical URL, language alternates, social preview and structured data. Pages work on direct requests, including installations under a GitHub project subdirectory. Open `/` for English and `/fa/` for Dari. Older hash URLs and the earlier project and language query links resolve to the corresponding document in browsers with JavaScript enabled.
+Vite pre-renders main pages in all three locales with canonical URLs, reciprocal hreflang and local content. The build also publishes localized blog posts and policy pages. English is unprefixed, Dari uses `/fa/` and `fa-AF`, Pashto uses `/ps/` and `ps-AF`. Existing case paths, source URLs, Code Rush and the standalone newsroom demo remain available. Legacy route/query links are resolved in the browser. Explicit localized URLs remain reliable entry points for readers, links and crawlers.
 
-The route list and metadata live in `src/routes.js`. The shared shell and overview are in `src/view.js`, case studies in `src/details.js`, and services, audiences and workflow in `src/practice.js`. The build generates the sitemap and localized pages through `scripts/studio-pages.js`. Existing blog, Code Rush, policy and newsroom demonstration files live under `public/`.
+The unprefixed home chooses a language on the client. A saved manual choice wins; device language and an Afghan locale region or the Kabul timezone guide the first visit. No request is made to infer IP location and no GPS permission is requested. This avoids VPN exit-location overrides, but a visitor whose device language, region and time zone all mask Afghan context may need the manual selector. With JavaScript disabled, all three static editions are still reachable. The visual theme follows the system until a visitor chooses light or dark manually.
+
+The route list and metadata live in `src/routes.js`. The shared shell and overview are in `src/view.js`, case studies in `src/details.js`, and services, audiences and workflow in `src/practice.js`. The build generates the sitemap and localized pages through `scripts/studio-pages.js`. Blog and policy editions are pre-rendered by `scripts/publishing.js` from existing content and translations. Code Rush and the newsroom demonstration remain separate public projects.
 
 The muted palette and local fonts live in `public/studio/system.css`. The SVG architecture drawing accepts keyboard, pointer and touch input. Its exploded and assembled views use the same geometry. Reduced motion settles the layers immediately. The signal and pointer effects stop outside the viewport and in a hidden tab.
 
@@ -28,4 +30,4 @@ The payload includes an event name, public route identifier and language. Page v
 
 ## GitHub Pages
 
-Source lives on `main`. GitHub Pages publishes the root of `gh-pages`. Build from the intended source commit and publish the complete contents of `dist/` on top of the existing Pages history. The build copies `public/CNAME` for the custom domain `naqsh.dev`. The previous blueprint release is recoverable at source commit `4e5d4d0` and Pages commit `d08aa81`.
+See [deployment and rollback](docs/RELEASE.md). The main site uses GitHub Pages; the AI Studio link is its only connection to the separately hosted service.

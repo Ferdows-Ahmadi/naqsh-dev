@@ -1,8 +1,10 @@
 import { copy, galleryCopy, projectLinks } from './content.js'
+import { psDetails } from './ps-content.js'
 
 const order = ['futsal', 'darmalton', 'tickjot', 'zhandark', 'gold', 'journal', 'akhtari']
 
 const labels = {
+  ps: psDetails.labels,
   en: {
     title: 'Work & products', intro: 'Explore the software we have built, from booking tools and a pharmacy storefront to multilingual publishing.',
     filter: 'Filter work', all: 'All work', product: 'Studio products', client: 'Client work', portfolio: 'Interface studies',
@@ -141,8 +143,8 @@ const arrow = '<svg class="portfolio-arrow" aria-hidden="true" viewBox="0 0 20 2
 const openFigure = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>'
 const media = './studio/projects/'
 const nameOf = (project, t) => t.names[project.id] || project.name
-const digits = (n, lang) => String(n).padStart(2,'0').replace(/\d/g, d => lang === 'fa' ? '۰۱۲۳۴۵۶۷۸۹'[d] : d)
-const technicalText = (text, lang) => lang === 'fa' ? text.replace(/[A-Za-z][A-Za-z.0-9]*/g, word => `<bdi dir="ltr">${word}</bdi>`) : text
+const digits = (n, lang) => String(n).padStart(2,'0').replace(/\d/g, d => lang !== 'en' ? '۰۱۲۳۴۵۶۷۸۹'[d] : d)
+const technicalText = (text, lang) => lang !== 'en' ? text.replace(/[A-Za-z][A-Za-z.0-9]*/g, word => `<bdi dir="ltr">${word}</bdi>`) : text
 
 function catalogue(lang, t) {
   const projects = copy[lang].projects
@@ -160,9 +162,10 @@ function catalogue(lang, t) {
 
 function visualRecord(id, lang, t) {
   const figures = cases[id].figures
-  const options = figures.length > 1 ? `<fieldset class="portfolio-view-select"><legend class="portfolio-sr">${t.gallery}</legend>${figures.map((fig,i)=>`<label><input type="radio" name="portfolio-view" value="${i}"${i === 0 ? ' checked' : ''}><span>${fig[lang === 'en' ? 3 : 4]}</span></label>`).join('')}</fieldset>` : ''
+  const localizedFigure = (fig, i) => lang === 'ps' ? psDetails.figures[id][i] : lang === 'fa' ? [fig[4], fig[6]] : [fig[3], fig[5]]
+  const options = figures.length > 1 ? `<fieldset class="portfolio-view-select"><legend class="portfolio-sr">${t.gallery}</legend>${figures.map((fig,i)=>`<label><input type="radio" name="portfolio-view" value="${i}"${i === 0 ? ' checked' : ''}><span>${localizedFigure(fig, i)[0]}</span></label>`).join('')}</fieldset>` : ''
   return `<div class="portfolio-figures">${options}${figures.map((fig,i)=>{
-    const [file,w,h] = fig, title = fig[lang === 'en' ? 3 : 4], desc = fig[lang === 'en' ? 5 : 6]
+    const [file,w,h] = fig, [title, desc] = localizedFigure(fig, i)
     return `<figure class="portfolio-figure view-${i}"><a href="${media}${file}" class="portfolio-screen" aria-label="${t.enlarge} · ${title}"><img src="${media}${file}" width="${w}" height="${h}" alt="${desc}" decoding="async"${i ? ' loading="lazy"' : ''}><span class="portfolio-enlarge">${openFigure}</span></a>
       <figcaption><span class="portfolio-figure-id">${t.fig} <bdi>${digits(i+1,lang)}</bdi></span><span>${desc}</span><bdi class="portfolio-size" dir="ltr">${w} × ${h}</bdi></figcaption></figure>`
   }).join('')}</div>`
@@ -173,7 +176,7 @@ function metadata(items) {
 }
 
 function projectSheet(p, lang, t) {
-  const id = p.id, record = cases[id], data = record?.[lang] || studies[id][lang]
+  const id = p.id, record = cases[id], data = lang === 'ps' ? psDetails.cases[id] || psDetails.studies[id] : record?.[lang] || studies[id][lang]
   const title = nameOf(p,t)
   const nextId = order[(order.indexOf(id)+1)%order.length], nextName = nameOf(copy[lang].projects.find(project=>project.id===nextId),t)
   const cta = `<a class="portfolio-contact" href="#contact">${t.discuss}${arrow}</a>`
@@ -184,7 +187,7 @@ function projectSheet(p, lang, t) {
   const next = `<a class="portfolio-next" href="#work/${nextId}"><span>${t.next}</span><bdi>${nextName}</bdi>${arrow}</a>`
   if (!record) return `<article class="dt dt-case">${header}${facts}<div class="portfolio-study"><h2>${t.discipline}</h2><p>${data.focus}</p></div>${links}${next}</article>`
   const problem = data.problem || galleryCopy[lang].cases[id][0]
-  const system = systems[id]?.[lang]
+  const system = lang === 'ps' ? psDetails.systems[id] : systems[id]?.[lang]
   const diagram = system ? `<figure class="portfolio-system"><figcaption>${t.structure}</figcaption><ol>${system.map(node=>`<li><span>${technicalText(node,lang)}</span></li>`).join('')}</ol></figure>` : ''
   return `<article class="dt dt-case">${header}${facts}<div class="portfolio-document"><div class="portfolio-evidence">${visualRecord(id,lang,t)}</div>
     <div class="portfolio-story"><section><h2>${t.problem}</h2><p>${problem}</p></section><section><h2>${t.approach}</h2><ol class="portfolio-workflow">

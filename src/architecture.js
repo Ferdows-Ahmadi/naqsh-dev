@@ -23,21 +23,25 @@ const configurations = [
     key: 'interface', offset: 0, joined: 78, thickness: 8, start: [379, 98], bend: [416, 71], end: 531,
     en: ['Interface', 'Interface', 'Screens & flows'],
     fa: ['رابط کاربری', 'طراحی رابط کاربری', 'صفحه‌ها و تعامل'],
+    ps: ['کارن‌مخ', 'د کارن‌مخ ډیزاین', 'پاڼې او تعامل'],
   },
   {
     key: 'logic', offset: 80, joined: 94, thickness: 8, start: [420, 208], bend: [442, 184], end: 558,
     en: ['Logic', 'Application logic', 'Rules & requests'],
     fa: ['منطق برنامه', 'منطق برنامه', 'قواعد و درخواست‌ها'],
+    ps: ['د پروګرام منطق', 'د پروګرام منطق', 'قواعد او غوښتنې'],
   },
   {
     key: 'infrastructure', offset: 160, joined: 133, thickness: 8, start: [427, 291], bend: [446, 269], end: 565,
     en: ['Infrastructure', 'Infrastructure', 'Compute & hosting'],
     fa: ['زیرساخت', 'زیرساخت', 'پردازش و میزبانی'],
+    ps: ['زېربنا', 'زېربنا', 'پروسس او کوربه‌توب'],
   },
   {
     key: 'data', offset: 229, joined: 148, thickness: 13, start: [417, 362], bend: [445, 349], end: 557,
     en: ['Data', 'Data', 'Storage & queries'],
     fa: ['داده‌ها', 'داده‌ها', 'ذخیره و بازیابی'],
+    ps: ['ډاټا', 'ډاټا', 'ساتنه او موندنه'],
   },
 ]
 
@@ -156,8 +160,8 @@ function leaderPath(layer, displacement = 0) {
 function renderLabel(layer, index, lang) {
   const [name, , note] = layer[lang]
   const [x, y] = layer.bend
-  const textX = lang === 'fa' ? layer.end - 2 : x + 2
-  const props = lang === 'fa' ? 'direction="rtl" lang="fa-AF"' : ''
+  const textX = lang !== 'en' ? layer.end - 2 : x + 2
+  const props = lang !== 'en' ? `direction="rtl" lang="${lang}-AF"` : ''
   const connector = `<path class="arch-leader" d="${leaderPath(layer)}" pathLength="1"/>
     <circle class="arch-terminal" cx="${layer.start[0]}" cy="${layer.start[1]}" r="2.1"/>`
   return `<g class="arch-annotation arch-part" data-arch-part="${layer.key}" style="--arch-delay:${.46 + index * .07}s"
@@ -173,12 +177,13 @@ function renderLabel(layer, index, lang) {
 }
 
 const messages = {
+  ps: { title: 'د محصول جوړښت', assemble: 'پوړونه سره یوځای کړئ', explode: 'پوړونه جلا کړئ' },
   en: { title: 'Product architecture', assemble: 'Assemble layers', explode: 'Explode layers' },
   fa: { title: 'معماری محصول', assemble: 'یک‌جا کردن لایه‌ها', explode: 'باز کردن لایه‌ها' },
 }
 
 export function architecture(lang = 'en') {
-  const language = lang === 'fa' ? 'fa' : 'en'
+  const language = Object.hasOwn(messages,lang) ? lang : 'en'
   const t = messages[language]
   const layers = configurations.map(renderLayer).reverse().join('')
   const labels = configurations.map((config, i) => renderLabel(config, i, language)).join('')
@@ -189,7 +194,7 @@ export function architecture(lang = 'en') {
       <span class="arch-key-copy"><span>${name}</span> <span class="arch-key-detail">${detail}</span></span>
     </button>`
   }).join('')
-  return `<figure class="arch-figure" data-arch-language="${language}" dir="${language === 'fa' ? 'rtl' : 'ltr'}">
+  return `<figure class="arch-figure" data-arch-language="${language}" dir="${language === 'en' ? 'ltr' : 'rtl'}">
     <svg class="arch-svg" viewBox="0 2 574 446" dir="ltr" role="group" aria-label="${t.title}" xmlns="http://www.w3.org/2000/svg">
       ${patterns()}${datum()}${layers}${labels}
     </svg><div class="arch-keys">${controls}</div>

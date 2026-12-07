@@ -1,5 +1,5 @@
 export function brandMark() {
-  return '<img class="draft-brand" src="./studio/wordmark.png" width="560" height="167" alt="Naqsh" decoding="async">'
+  return '<img class="draft-brand" src="./studio/wordmark.webp" width="560" height="167" alt="" decoding="async">'
 }
 
 export function mountains() {

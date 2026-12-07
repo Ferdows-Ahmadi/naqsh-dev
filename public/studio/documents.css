@@ -84,3 +84,9 @@ article[dir="rtl"] .eyebrow { letter-spacing: normal; }
   main { padding-inline: 0; }
   .wordmark { width: 6.1rem; }
 }
+
+.document-nav{flex-wrap:wrap;gap:.45rem}
+.document-nav a{min-inline-size:44px;justify-content:center}
+.document-nav .lang-link[aria-current=page]{text-decoration-color:var(--pink);font-weight:650}
+.document-skip{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.document-skip:focus{width:auto;height:auto;clip-path:none;inset-inline-start:1rem;inset-block-start:.5rem;padding:.55rem;background:var(--paper);z-index:1}

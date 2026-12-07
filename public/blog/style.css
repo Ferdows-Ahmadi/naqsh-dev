@@ -92,3 +92,15 @@ footer a{gap:.6rem;color:var(--ink)}
 }
 
 :lang(fa-AF) .reading section p { line-height:1.95; }
+
+/* Keep the grid and reading order logical in Dari and Pashto. */
+[dir=rtl] :is(h1,h2,.brand span,.kicker,.meta,.entry-meta,.nav,.share a,.share button){letter-spacing:normal}
+[dir=rtl] :is(h1,h2){line-height:1.48}
+[dir=rtl] .reading section p{line-height:1.95}
+[dir=rtl] .arrow{transform:scaleX(-1)}
+.nav .lang-link[aria-current=page]{border-block-end-color:var(--pink);font-weight:650}
+.skip:focus{inset-inline-start:1rem;left:auto}
+@media (max-width:490px){
+  .nav{margin-inline-start:0;flex-wrap:wrap;gap:.3rem}
+  .nav a{min-inline-size:44px}
+}

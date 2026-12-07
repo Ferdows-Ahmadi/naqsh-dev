@@ -1,0 +1,24 @@
+:root{
+  color-scheme:light;
+  --paper:#f6f4ef;--surface:#eeeae3;--raised:#fffdf9;--ink:#181f2d;--muted:#4e5260;
+  --line:#7b7d87;--fine:#cfcac2;--pink:#a91139;--accent-ink:#9b1236;
+  --publishing-wordmark:url('./wordmark-light.webp')
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){
+  color-scheme:dark;--paper:#101828;--surface:#172236;--raised:#1e2c42;--ink:#f5f3ed;
+  --muted:#bbc5d4;--line:#8191a9;--fine:#354357;--pink:#fc5280;--accent-ink:#ff89aa;
+  --publishing-wordmark:url('./wordmark.webp')
+}}
+:root[data-theme=dark]{
+  color-scheme:dark;--paper:#101828;--surface:#172236;--raised:#1e2c42;--ink:#f5f3ed;
+  --muted:#bbc5d4;--line:#8191a9;--fine:#354357;--pink:#fc5280;--accent-ink:#ff89aa;
+  --publishing-wordmark:url('./wordmark.webp')
+}
+.document-sheet .wordmark,.sheet .brand img{content:var(--publishing-wordmark)}
+.publishing-theme{
+  display:inline-grid;place-items:center;min-width:44px;min-height:44px;padding:.2rem;
+  appearance:none;border:0;background:transparent;color:var(--ink);cursor:pointer;
+}
+.publishing-theme[hidden]{display:none}
+.publishing-theme:hover,.publishing-theme:focus-visible{background:var(--surface)}
+.publishing-theme svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5}

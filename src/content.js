@@ -1,3 +1,5 @@
+import { psCopy } from './ps-content.js'
+
 export const projectLinks = {
   futsal: 'https://futsal.naqsh.dev/',
   zhandark: 'https://zhandarkdaily.com/',
@@ -14,6 +16,7 @@ export const contact = {
 }
 
 export const copy = {
+  ps: psCopy,
   en: {
     title: 'Naqsh Digital Studio — Digital Product Engineering',
     studioName: 'Digital Studio', skip: 'Skip to content', nav: 'Main navigation', menu: 'Menu',

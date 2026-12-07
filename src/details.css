@@ -163,8 +163,8 @@
 .dt .portfolio-next .portfolio-arrow { margin-inline-start:auto; }
 .dt .portfolio-next bdi { font-size:1.15rem; }
 .dt .portfolio-next:hover { background:var(--folio-surface); }
-:lang(fa-AF) .dt :is(h1,h2,h3) { letter-spacing:normal; line-height:1.45; }
-:lang(fa-AF) .dt .portfolio-figure-id { font-family:var(--sans,system-ui); }
+[dir=rtl] .dt :is(h1,h2,h3) { letter-spacing:normal; line-height:1.45; }
+[dir=rtl] .dt .portfolio-figure-id { font-family:var(--sans,system-ui); }
 @media(max-width:860px){
   .dt .portfolio-document{grid-template-columns:minmax(0,1fr);gap:2rem}
   .dt .portfolio-evidence{max-width:720px;width:100%}

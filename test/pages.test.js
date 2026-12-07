@@ -4,10 +4,10 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, before, test } from 'node:test'
 import { build } from 'vite'
+import { inferLanguage, languages as locales, languageTag, direction } from '../src/locale.js'
 import { contact, projectLinks } from '../src/content.js'
 import { legacyAnchor, legacyRoute, localizeLinks, offerings, routes } from '../src/routes.js'
 
-const locales = ['en', 'fa']
 const projects = ['futsal', 'darmalton', 'tickjot', 'zhandark', 'gold', 'journal', 'akhtari']
 const mount = new URL('https://example.test/naqsh-dev/')
 const domain = new URL('https://naqsh.dev/')
@@ -19,7 +19,7 @@ before(async () => {
 after(() => rmSync(release, { recursive: true, force: true }))
 
 function pathFor(route, lang) {
-  const edition = lang === 'fa' ? 'fa/' : ''
+  const edition = lang === 'en' ? '' : lang + '/'
   return route === 'home' ? edition : edition + route + '/'
 }
 
@@ -82,26 +82,24 @@ for (const lang of locales) {
   test(`${lang} static pages have distinct metadata, language alternatives, social assets and valid nested paths`, () => {
     const titles = new Set()
     const descriptions = new Set()
-    const languageTag = lang === 'fa' ? 'fa-AF' : 'en'
+    const tag = languageTag(lang)
     for (const route of routes) {
       const path = pathFor(route, lang)
       const canonical = new URL(path, domain).href
       const html = htmlFor(route, lang)
-      assert.ok(html.includes(`<html lang="${languageTag}" dir="${lang === 'fa' ? 'rtl' : 'ltr'}">`), path)
+      assert.ok(html.includes(`<html lang="${tag}" dir="${direction(lang)}">`), path)
       assert.equal([...html.matchAll(/<h1(?:>| )/g)].length, 1, path)
       assert.ok(html.includes(`rel="canonical" href="${canonical}"`), path)
       assert.ok(html.includes(`property="og:url" content="${canonical}"`), path)
-      const link = html.match(/data-language-link href="([^"]+)"/)[1]
-      const otherLanguage = lang === 'fa' ? 'en' : 'fa'
-      assert.equal(new URL(link, address(route)).href, new URL(pathFor(route, otherLanguage), mount).href)
+      const links=targets(html,route,lang)
+      for(const otherLanguage of locales)assert.ok(links.includes(new URL(pathFor(route,otherLanguage),mount).href))
       for (const locale of locales) {
-        const tag = locale === 'fa' ? 'fa-AF' : 'en'
-        assert.ok(html.includes(`hreflang="${tag}" href="${new URL(pathFor(route, locale), domain)}"`), path)
+        assert.ok(html.includes(`hreflang="${languageTag(locale)}" href="${new URL(pathFor(route, locale), domain)}"`), path)
       }
       titles.add(html.match(/<title>([^<]+)<\/title>/)[1])
       descriptions.add(html.match(/name="description" content="([^"]+)"/)[1])
       const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])
-      assert.ok(schema['@graph'].some(node => node.url === canonical && node.inLanguage === languageTag), path)
+      assert.ok(schema['@graph'].some(node => node.url === canonical && node.inLanguage === tag), path)
       const socialImage = new URL(html.match(/property="og:image" content="([^"]+)"/)[1])
       assert.equal(socialImage.origin, domain.origin)
       assert.ok(existsSync(join(release, socialImage.pathname)), socialImage.pathname)
@@ -143,7 +141,28 @@ test('the Pages build publishes the studio and established public destinations o
   for (const route of routes) {
     for (const lang of locales) assert.ok(urls.includes(new URL(pathFor(route, lang), domain).href))
   }
-  for (const path of ['blog/', 'blog/?lang=fa', 'privacy.html', 'terms.html', 'code-rush/', 'zhandarkdaily/']) {
+  for (const path of ['blog/', 'fa/blog/', 'ps/blog/', 'privacy.html', 'fa/privacy.html','ps/privacy.html','terms.html', 'fa/terms.html','ps/terms.html','code-rush/', 'zhandarkdaily/']) {
     assert.ok(urls.includes(new URL(path, domain).href), path)
+  }
+})
+
+
+test('locale precedence, cross-border preferences and VPN-independent Kabul signal',()=>{
+  assert.equal(inferLanguage({saved:'en',preferences:['ps-AF'],timeZone:'Asia/Kabul'}),'en')
+  assert.equal(inferLanguage({preferences:['en-GB'],timeZone:'Asia/Kabul'}),'fa')
+  assert.equal(inferLanguage({preferences:['en-GB','ps-AF'],timeZone:'Asia/Kabul'}),'ps')
+  assert.equal(inferLanguage({preferences:['ps-PK'],timeZone:'Europe/London'}),'ps')
+  assert.equal(inferLanguage({preferences:['prs-AF'],timeZone:'America/New_York'}),'fa')
+  assert.equal(inferLanguage({preferences:['en-US','fa-IR'],timeZone:'America/New_York'}),'en')
+  assert.equal(inferLanguage({saved:'fr',preferences:['de-DE'],timeZone:'Europe/Berlin'}),'en')
+  assert.equal(inferLanguage(),'en')
+})
+
+test('AI division keeps development status separate from the available engineering service',()=>{
+  for(const lang of locales){
+    const html=htmlFor('ai-studio',lang)
+    assert.ok(html.includes('https://ai.naqsh.dev/'))
+    assert.ok(targets(html,'ai-studio',lang).includes(new URL(pathFor('services/ai-automation',lang),mount).href))
+    assert.equal((html.match(/class="status-dot"/g)||[]).length,2)
   }
 })

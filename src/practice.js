@@ -1,3 +1,5 @@
+import { psPractice } from './ps-content.js'
+
 const offers = {
   'mvp-development': {
     figure: 'product', evidence: 'futsal',
@@ -106,6 +108,8 @@ const offers = {
   },
 }
 
+for (const [id, entry] of Object.entries(offers)) entry.ps = psPractice.offers[id]
+
 export function serviceOptions(lang = 'en') {
   return Object.entries(offers).map(([id, offer]) => ({ id, title: offer[lang].title }))
 }
@@ -137,6 +141,8 @@ const disciplines = {
   },
 }
 
+for (const [id, entry] of Object.entries(disciplines)) entry.ps = psPractice.disciplines[id]
+
 // The diagrams explain a decision or relationship within each discipline.
 // They are schematic examples. They do not depict measured product results.
 const plates = {
@@ -165,6 +171,7 @@ function plate(key) {
 }
 
 const stages = {
+  ps: psPractice.stages,
   en: [
     ['Discovery', 'Describe the work and the people doing it. Walk us through one real example.', 'A short problem brief naming the users, the decision to make and the open questions.'],
     ['Design', 'Help choose which tasks matter first and which constraints we must respect.', 'An agreed scope and a map of the main screens, roles and decisions.'],
@@ -237,6 +244,8 @@ const audiences = {
   },
 }
 
+for (const [id, entry] of Object.entries(audiences)) entry.ps = psPractice.audiences[id]
+
 const examples = {
   futsal: { image: 'futsal-venue.webp', width: 375, height: 1021,
     en: ['Futsal V16', 'Players look for a court while venue managers organize the schedule. The booking screen brings those two sides of the product together.', 'Futsal V16 venue booking interface'],
@@ -249,7 +258,10 @@ const examples = {
     fa: ['روزنامهٔ ژاندارک', 'در این رسانه، ترتیب خواندن و قلم برای گزارش‌های دری و انگلیسی جداگانه تنظیم شده است. صفحه‌های مقاله نشان می‌دهند که یک ساختار تحریری چگونه در دو جهت خوانده می‌شود.', 'رابط کاربری نسخهٔ دری روزنامهٔ ژاندارک'] },
 }
 
+for (const [id, entry] of Object.entries(examples)) entry.ps = psPractice.examples[id]
+
 const words = {
+  ps: psPractice.words,
   en: {
     services: 'Services', servicesTitle: 'What would you like to build?',
     servicesIntro: 'Choose an engagement around the problem in front of you. We agree on the scope, the people involved and what you should receive before development starts.',
@@ -330,7 +342,7 @@ function serviceDetail(id, lang, t) {
 
 function aboutPage(lang, t) {
   const steps = stages[lang].map(([name,input,output], i) => {
-    const number = new Intl.NumberFormat(lang === 'fa' ? 'fa-AF' : 'en', { minimumIntegerDigits: 2 }).format(i+1)
+    const number = new Intl.NumberFormat(lang === 'ps' ? 'ps-AF' : lang === 'fa' ? 'fa-AF' : 'en', { minimumIntegerDigits: 2 }).format(i+1)
     return `<li><div class="pr-stage-key"><span aria-hidden="true">${number}</span><h3>${name}</h3></div><dl><div><dt>${t.inputs}</dt><dd>${input}</dd></div><div><dt>${t.outputs}</dt><dd>${output}</dd></div></dl></li>`
   }).join('')
   return `<article class="pr pr-about"><div class="pr-about-top">${sectionLead(t.about,t.aboutTitle,t.aboutIntro)}

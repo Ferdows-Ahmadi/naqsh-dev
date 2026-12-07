@@ -3,12 +3,12 @@ import { copy } from './content.js'
 export const offerings = ['mvp-development', 'business-software', 'ai-automation', 'web-mobile', 'engineering-partnerships']
 export const audiences = ['startups', 'agency-partners', 'organizations']
 export const routes = [
-  'home', 'work', ...copy.en.projects.map(p => 'work/' + p.id),
-  'services', ...offerings.map(id => 'services/' + id), 'about', 'contact', ...audiences.map(id => 'for/' + id),
+  'home','work', 'work/futsal', 'work/zhandark', 'work/darmalton', 'work/tickjot', 'work/gold', 'work/journal', 'work/akhtari',
+  'services', ...offerings.map(id => 'services/' + id), 'about', 'contact', 'ai-studio', ...audiences.map(id => 'for/' + id),
 ]
 
 const aliases = {
-  top: 'home', archive: 'work', products: 'work', process: 'about',
+  top: 'home', 'ai-studio': 'ai-studio', archive: 'work', products: 'work', process: 'about',
   'services/product': 'services/mvp-development', 'services/ai': 'services/ai-automation',
   'services/design': 'services', 'services/cloud': 'services', 'services/data': 'services',
 }
@@ -24,7 +24,7 @@ export function legacyAnchor(hash) {
 }
 
 export function directory(route, lang) {
-  return (lang === 'fa' ? 'fa/' : '') + (route === 'home' ? '' : route + '/')
+  return (lang === 'en' ? '' : lang + '/') + (route === 'home' ? '' : route + '/')
 }
 
 export function rootPath(route, lang) {
@@ -36,6 +36,7 @@ export function rootPath(route, lang) {
 export function localizeLinks(html, route, lang) {
   const root = rootPath(route, lang)
   return html.replace(/(href|src)="\.\/([^"]*)"/g, (_, attr, path) => `${attr}="${root}${path}"`)
+    .replace(/srcset="([^"]+)"/g, (_, items) => `srcset="${items.replaceAll('./', root)}"`)
     .replace(/href="#([^"]+)"/g, (link, target) => {
       const [key, query] = target.split('?')
       const destination = legacyRoute(key)
@@ -43,9 +44,26 @@ export function localizeLinks(html, route, lang) {
     })
 }
 
+const pashtoCatalog={
+ home:['د ټکنالوژۍ سټوډیو','نقش په کابل کې خپل ډیجیټلي محصولات جوړوي او د ادارو او نويو کاروبارونو لپاره سافټویر، وېب، موبایل او هوښیار سیستمونه جوړوي.'],
+ work:['پروژې او محصولات','د نقش محصولات، د مشتریانو پروژې او د ډیزاین بېلګې له انځورونو او تفصیلي معلوماتو سره وګورئ.'],
+ services:['د سافټویر انجینري خدمتونه','د محصول لومړۍ نسخه، د کاروبار سافټویر، مصنوعي ځیرکتیا، وېب او موبایل، او تخنیکي همکاري.'],
+ about:['زموږ سټوډیو او د کار بڼه','په کابل کې زموږ خپلواکه سټوډیو وپېژنئ او وګورئ چې له اړتیا پېژندنې نه تر ډیزاین، ازموینې او خپرېدو پورې څنګه کار کوو.'],
+ contact:['د خپلې پروژې په اړه خبرې وکړئ','د خپلې پروژې اړتیا، موخه او وخت ولیکئ، او د برېښنالیک یا واټس‌اپ له لارې اړیکه ونیسئ.'],
+ 'ai-studio':['د نقش د مصنوعي ځیرکتیا سټوډیو','د نقش د مصنوعي ځیرکتیا څانګه د AI محصولات او څېړنیزې تجربې جوړوي. د څانګې او د موجودو خدمتونو توپیر وګورئ.'],
+ 'services/mvp-development':['د محصول لومړۍ نسخه','یو ریښتینی ضرورت وټاکئ، کاري نمونه وازمویئ او لومړۍ ګټوره نسخه کاروونکو ته ورسوئ.'],
+ 'services/business-software':['د کاروبار ځانګړی سافټویر','لاسي بکینګ، تایید یا راپور ورکول په داسې سیستم بدل کړئ چې ستاسو ټیم ته مناسب وي.'],
+ 'services/ai-automation':['مصنوعي ځیرکتیا او اتومات','یوه مشخصه دنده وټاکئ، نمونه جوړه کړئ او د ارزونې معیار او انساني کتنه له پیله روښانه کړئ.'],
+ 'services/web-mobile':['د وېب او موبایل انجینري','د وېب او موبایل لپاره څوژبنۍ او د ساتنې وړ اپلېکېشنونه له ډیزاین نه تر خپرېدو پورې جوړ کړئ.'],
+ 'services/engineering-partnerships':['تخنیکي همکاري','د پلي کولو، سیستمونو نښلولو، ازموینې او سپارلو لپاره له نقش سره تخنیکي همکاري وکړئ.'],
+ 'for/startups':['د نويو کاروبارونو لپاره محصولات','د یوه کاروونکي له اړتیا پیل کړئ، پخوانۍ بېلګې وګورئ او د محصول د لومړۍ نسخې طرحه جوړه کړئ.'],
+ 'for/agency-partners':['د ډیجیټلي اژانسونو لپاره همکاري','د مشتری په پروژه کې د ډیزاین سپارلو، تخنیکي جوړولو او ازموینې لپاره شریک ومومئ.'],
+ 'for/organizations':['د ادارو او مؤسسو لپاره ډیجیټلي سیستمونه','د څوژبني خپراوي او اداري چارو بېلګې وګورئ او د خپل ټیم اړتیاوې راسره شریکې کړئ.'],
+}
 const catalog = {
+  'ai-studio': [['Naqsh AI Studio','Explore the dedicated artificial intelligence division of Naqsh, its research direction, products in development, and AI engineering services available separately.'],['استودیوی هوش مصنوعی نقش','با بخش تخصصی هوش مصنوعی نقش، مسیر پژوهش و محصولات در حال توسعه آشنا شوید. خدمات مهندسی هوش مصنوعی جداگانه ارائه می‌شوند.']],
   home: [
-    ['Digital product engineering studio', 'Naqsh is an independent studio in Kabul designing and building custom software, startup MVPs and intelligent systems for organizations and international teams.'],
+    ['Technology studio and product engineering', 'Naqsh builds its own digital products and partners with organizations on software engineering, web and mobile applications, artificial intelligence, and automation.'],
     ['استودیوی مهندسی محصولات دیجیتال', 'نقش استودیوی مستقل در کابل است. برای کسب‌وکارها، نهادها و تیم‌های نوپا نرم‌افزار سفارشی، نسخهٔ نخست محصول و سیستم‌های هوشمند می‌سازیم.'],
   ],
   work: [
@@ -76,7 +94,7 @@ const catalog = {
 
 export function metadata(route, lang) {
   const project = route.startsWith('work/') && copy[lang].projects.find(p => route === 'work/' + p.id)
-  const [name, description] = project ? [project.id === 'futsal' ? (lang === 'fa' ? 'فوتسال V16' : 'Futsal V16') : project.name, project.desc] : catalog[route][lang === 'fa' ? 1 : 0]
-  const studio = lang === 'fa' ? 'استودیوی دیجیتال نقش' : 'Naqsh Digital Studio'
+  const [name, description] = project ? [project.id === 'futsal' ? (lang === 'en' ? 'Futsal V16' : 'فوټسال V16') : project.name, project.desc] : lang === 'ps' ? pashtoCatalog[route] : catalog[route][lang === 'fa' ? 1 : 0]
+  const studio = ({en:'Naqsh Digital Studio',fa:'استودیوی دیجیتال نقش',ps:'د نقش ډیجیټلي سټوډیو'})[lang]
   return { name, title: name + ' · ' + studio, description, canonical: 'https://naqsh.dev/' + directory(route,lang) }
 }
