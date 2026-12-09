@@ -1,5 +1,6 @@
-import { contact } from './content.js'
-import { serviceOptions } from './practice.js'
+import { channels as contact, services, localized } from './studio/content'
+const serviceKeys = ['business-software','web-mobile','mobile','ai-automation','automation','design','mvp-development','research']
+const serviceOptions = lang => services.map((service,index)=>({id:serviceKeys[index],title:localized(service.title,lang)}))
 
 const text = {
   en: {
@@ -24,17 +25,17 @@ const text = {
   fa: {
     label: 'درخواست پروژه', title: 'دربارهٔ پروژه‌تان بگویید.',
     introduction: 'چه چیزی می‌خواهید بسازید یا بهبود دهید؟ بگویید چه کسانی از آن استفاده می‌کنند و اکنون با چه مشکلی روبه‌رو اند.',
-    details: 'مشخصات پروژه', instructions: 'شرح پروژه را اینجا آماده کنید. پس از مرور، آن را از طریق ایمیل خود بفرستید.',
-    name: 'نام شما', email: 'آدرس ایمیل', type: 'نوع پروژه', undecided: 'برای انتخاب به راهنمایی نیاز دارم',
+    details: 'مشخصات پروژه', instructions: 'شرح کوتاه پروژه را اینجا بنویسید. سپس متن را مرور کنید و از برنامهٔ ایمیل خود بفرستید.',
+    name: 'نام شما', email: 'آدرس ایمیل', type: 'نوع پروژه', undecided: 'در انتخاب نوع پروژه کمک می‌خواهم',
     description: 'چه چیزی می‌خواهید بسازید یا بهبود دهید؟',
-    optional: 'اداره، بودجه و زمان‌بندی (اختیاری)', company: 'شرکت یا اداره',
+    optional: 'نام اداره، بودجه و زمان مورد نظر (اختیاری)', company: 'شرکت یا اداره',
     budget: 'بودجهٔ تخمینی (دالر امریکایی)', noBudget: 'هنوز مشخص نیست',
     budgets: ['کمتر از ۱٬۰۰۰ دالر', '۱٬۰۰۰ تا ۵٬۰۰۰ دالر', '۵٬۰۰۰ تا ۱۵٬۰۰۰ دالر', '۱۵٬۰۰۰ دالر یا بیشتر'],
     timeline: 'زمان مورد نظر', timelineHint: 'برای نمونه، آزمایش نسخهٔ نخست در ماه آینده',
     prepare: 'آماده‌کردن ایمیل', direct: 'راه‌های تماس', whatsapp: 'گفت‌وگو در واتس‌اپ',
-    review: 'ایمیل خود را مرور کنید', reviewHint: 'می‌توانید متن زیر را ویرایش کنید. برای فرستادن آن، پیش‌نویس را در برنامهٔ ایمیل خود باز کنید.',
+    review: 'پیش‌نویس ایمیل را مرور کنید', reviewHint: 'می‌توانید متن زیر را ویرایش کنید. برای فرستادن آن، پیش‌نویس را در برنامهٔ ایمیل خود باز کنید.',
     to: 'به', message: 'متن پیام', open: 'باز کردن در برنامهٔ ایمیل', copy: 'کاپی متن پیام', back: 'ویرایش مشخصات پروژه',
-    copied: 'متن پیام کاپی شد.', fallback: 'متن انتخاب شد. از فرمان کاپی در دستگاه خود استفاده کنید.',
+    copied: 'متن پیام کاپی شد.', fallback: 'متن انتخاب شده است. اکنون می‌توانید آن را کاپی کنید.',
     mailHint: 'اگر برنامهٔ ایمیل باز نشد، متن را کاپی کنید و به این آدرس ایمیل بفرستید',
     greeting: 'سلام تیم نقش،', from: 'نام', reply: 'ایمیل برای پاسخ',
     subject: 'درخواست پروژه', signoff: 'با سپاس،', required: 'لطفاً این بخش را خانه‌پری کنید.',
@@ -81,7 +82,6 @@ export function inquirySheet(lang = 'en') {
   const services = serviceOptions(lang).map(({ id, title }) => `<option value="${id}">${title}</option>`).join('')
   const budgets = budgetValues.map((id, i) => `<option value="${id}">${t.budgets[i]}</option>`).join('')
   return `<article class="inquiry" data-iq-language="${lang}">
-    <header class="iq-intro"><p class="iq-eyebrow">${t.label}</p><h1>${t.title}</h1><p class="iq-intro-copy">${t.introduction}</p></header>
     <div class="iq-panel" hidden>
       <form class="iq-form" aria-labelledby="iq-details" action="mailto:${contact.email}" method="post" enctype="text/plain">
         <h2 id="iq-details" tabindex="-1">${t.details}</h2><p class="iq-instructions">${t.instructions}</p>

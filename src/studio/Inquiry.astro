@@ -1,0 +1,84 @@
+---
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import { inquirySheet } from '~/inquiry.js';
+import type { Locale } from './content';
+interface Props {
+  lang: Locale;
+}
+---
+
+<WidgetWrapper containerClass="max-w-2xl mx-auto pt-4">
+  <naqsh-inquiry set:html={inquirySheet(Astro.props.lang)} />
+</WidgetWrapper>
+<script>
+  import { bindInquiry } from '~/inquiry.js';
+  class StudioInquiry extends HTMLElement {
+    connectedCallback() {
+      if (!this.hasAttribute('data-ready')) {
+        bindInquiry(this);
+        this.setAttribute('data-ready', '');
+      }
+    }
+  }
+  if (!customElements.get('naqsh-inquiry')) customElements.define('naqsh-inquiry', StudioInquiry);
+</script>
+<style is:global>
+  @reference "../assets/styles/tailwind.css";
+  .iq-panel {
+    @apply rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 shadow p-4 sm:p-6 lg:p-8;
+  }
+  .inquiry h2 {
+    @apply text-2xl font-bold mb-2;
+  }
+  .iq-field {
+    @apply mb-5 min-w-0;
+  }
+  .iq-field label {
+    @apply block text-sm font-medium mb-1;
+  }
+  .iq-field input,
+  .iq-field select,
+  .iq-field textarea {
+    @apply py-3 px-4 block w-full rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900;
+  }
+  .iq-instructions,
+  .iq-mail-hint,
+  .iq-recipient,
+  .iq-status {
+    @apply text-sm text-muted my-3;
+  }
+  .iq-pair {
+    @apply grid sm:grid-cols-2 gap-x-4;
+  }
+  .iq-options {
+    @apply mb-6;
+  }
+  .iq-options summary {
+    @apply cursor-pointer font-medium;
+  }
+  .iq-options-body {
+    @apply mt-4;
+  }
+  .iq-primary {
+    @apply btn-primary;
+  }
+  .iq-secondary {
+    @apply btn-secondary;
+  }
+  .iq-edit,
+  .iq-channels a,
+  .iq-mail-hint a,
+  .iq-address {
+    @apply text-link underline underline-offset-2 dark:text-blue-300;
+  }
+  .iq-direct {
+    @apply mt-10 text-center;
+  }
+  .iq-actions,
+  .iq-channels {
+    @apply flex flex-wrap gap-3 mt-4;
+  }
+  .iq-channels {
+    @apply justify-center;
+  }
+</style>

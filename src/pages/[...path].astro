@@ -1,0 +1,104 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import Header from '~/components/widgets/Header.astro';
+import Footer from '~/components/widgets/Footer.astro';
+import Announcement from '~/components/widgets/Announcement.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import Home from '~/studio/Home.astro';
+import Inside from '~/studio/Inside.astro';
+import { navigation } from '~/studio/navigation';
+import { labels, titles, descriptions, localized, locales, languageTags, link, ai, type Page } from '~/studio/content';
+export function getStaticPaths() {
+  return locales.flatMap((lang) =>
+    (Object.keys(labels) as Page[]).map((page) => ({
+      params: { path: link(page, lang).split('/').filter(Boolean).join('/') || undefined },
+      props: { lang, page },
+    }))
+  );
+}
+const { lang, page } = Astro.props;
+const fa = lang === 'fa';
+const ps = lang === 'ps';
+const { header, footer } = navigation(lang, page);
+const brand = ps ? 'نقش ډیجیټل سټوډیو' : fa ? 'استودیوی دیجیتال نقش' : 'Naqsh Digital Studio';
+const title = localized(titles[page], lang) + ' — ' + brand;
+const metadata = {
+  title,
+  ignoreTitleTemplate: true,
+  description: localized(descriptions[page], lang),
+  openGraph: {
+    locale: ps ? 'ps_AF' : fa ? 'fa_AF' : 'en_US',
+    siteName: brand,
+    images: [{ url: fa ? '~/assets/images/social-fa.jpg' : '~/assets/images/social.jpg' }],
+  },
+};
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': 'https://naqsh.dev/#organization',
+  name: 'Naqsh Digital Studio',
+  url: 'https://naqsh.dev/',
+  logo: 'https://naqsh.dev/studio/naqsh-wordmark.png',
+};
+---
+
+<Layout metadata={metadata}>
+  <Fragment slot="head">
+    {locales.map((l) => <link rel="alternate" hreflang={languageTags[l]} href={new URL(link(page, l), Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(link(page, 'en'), Astro.site)} />
+    {page === 'home' && <StructuredData schema={schema} />}
+    <noscript
+      ><style is:inline>
+        [class*='opacity-0'][class*='intersect'] {
+          opacity: 1 !important;
+        }
+        #header nav {
+          display: flex;
+          position: static;
+        }
+        #header nav ul {
+          flex-wrap: wrap;
+        }
+        #header .dropdown-menu {
+          display: block;
+        }
+      </style></noscript
+    >
+  </Fragment>
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-page focus:p-3"
+    >{ps ? 'اصلي منځپانګې ته لاړ شئ' : fa ? 'رفتن به محتوای اصلی' : 'Skip to content'}</a
+  >
+  <Announcement
+    badge={ps ? 'څېړنه' : fa ? 'پژوهش' : 'R&D'}
+    text={localized(ai.title, lang) + ' »'}
+    href={link('products', lang) + '#ai-studio'}
+    showStars={false}
+  />
+  <Header {...header} isSticky showToggleTheme />
+  <main id="main-content" class="flex-1" data-route={page} data-language={lang} tabindex="-1">
+    {page === 'home' ? <Home lang={lang} /> : <Inside lang={lang} page={page} />}
+  </main>
+  <Footer {...footer} />
+</Layout>
+<script>
+  import { measurePage } from '~/measurement.js';
+  import { resolveEntry } from '~/studio/entry';
+  resolveEntry();
+  document.addEventListener(
+    'click',
+    (event) => {
+      const anchor = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[hreflang]') : null;
+      if (anchor)
+        try {
+          localStorage.setItem('naqsh-language', anchor.hreflang.split('-')[0]);
+        } catch {
+          /* The URL carries the choice. */
+        }
+    },
+    true
+  );
+  document.addEventListener('astro:page-load', () => {
+    const main = document.querySelector('main[data-route]');
+    if (main) measurePage(main);
+  });
+</script>

@@ -1,0 +1,38 @@
+---
+import Projects from '~/components/widgets/Projects.astro';
+import { projects, localized, type Translation, type Locale } from './content';
+interface Props {
+  lang: Locale;
+  productsOnly?: boolean;
+  title?: string;
+}
+const { lang, productsOnly = false, title } = Astro.props;
+const t = (values: Translation) => localized(values, lang);
+const kinds = {
+  product: ['Studio product', 'محصول نقش', 'د نقش محصول'],
+  client: ['Client project', 'پروژهٔ سفارشی', 'د پېرودونکي پروژه'],
+  portfolio: ['Selected work', 'نمونه‌کار', 'غوره شوی کار'],
+} as const;
+const items = projects
+  .filter((p) => !productsOnly || p.kind === 'product')
+  .map((p) => ({
+    id: p.id,
+    title: t(p.name),
+    description:
+      t(p.description) +
+      (p.id === 'bazar'
+        ? ' ' +
+          t([
+            'Representative interface image.',
+            'این تصویر از روی نمای اصلی برنامه بازسازی شده است.',
+            'د پروګرام د کارن‌مخ بیا جوړ شوی انځور.',
+          ])
+        : ''),
+    image: { src: '~/assets/images/work/' + p.id + '.webp', alt: t(p.alt) },
+    tags: productsOnly ? [] : [t(kinds[p.kind])],
+    href: p.url,
+    linkText: t(['Visit website', 'دیدن وب‌سایت', 'وېبپاڼه وګورئ']),
+  }));
+---
+
+<Projects items={items} title={title} />

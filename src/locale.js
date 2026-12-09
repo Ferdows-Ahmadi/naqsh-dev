@@ -4,6 +4,7 @@ export const direction=lang=>lang==='en'?'ltr':'rtl'
 export const languageKey='naqsh-language'
 export const themeKey='naqsh-theme'
 
+/** @param {{ saved?: string, preferences?: string[], timeZone?: string }} options */
 export function inferLanguage({ saved, preferences=[], timeZone='' }={}) {
   if(languages.includes(saved)) return saved
   const tags=preferences.map(tag=>String(tag).toLowerCase().replaceAll('_','-'))

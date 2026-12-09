@@ -1,0 +1,174 @@
+---
+import HeroText from '~/components/widgets/HeroText.astro';
+import Features from '~/components/widgets/Features.astro';
+import Content from '~/components/widgets/Content.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import Team from '~/components/widgets/Team.astro';
+import ProjectList from './ProjectList.astro';
+import Inquiry from './Inquiry.astro';
+import {
+  titles,
+  descriptions,
+  labels,
+  localized,
+  services,
+  link,
+  channels,
+  ai,
+  type Translation,
+  type Page,
+  type Locale,
+} from './content';
+interface Props {
+  lang: Locale;
+  page: Page;
+}
+const { lang, page } = Astro.props;
+const t = (p: Translation) => localized(p, lang);
+const contact = { text: t(labels.contact), href: link('contact', lang) };
+const founder = t(['Co-founder', 'هم‌بنیان‌گذار', 'ګډ بنسټګر']);
+const interests = [
+  {
+    icon: 'tabler:user-search',
+    title: t(['Understand the work', 'شناخت کار از نزدیک', 'د کار پېژندنه']),
+    description: t([
+      'A conversation with the people doing the job helps us decide which problem is worth solving first.',
+      'با کسانی گفتگو می‌کنیم که کار را انجام می‌دهند تا روشن شود حل کدام مشکل در اولویت است.',
+      'له هغو کسانو سره خبرې کوو چې کار کوي، څو معلومه کړو لومړی باید کومه ستونزه حل شي.',
+    ]),
+  },
+  {
+    icon: 'tabler:pencil',
+    title: t(['Design in context', 'طراحی متناسب با شرایط کاربر', 'له چاپېریال سره سم ډیزاین']),
+    description: t([
+      'The language of a form, the size of a phone screen and the order of a daily task all shape the design.',
+      'زبان فورم، اندازهٔ صفحهٔ موبایل و ترتیب یک کار روزمره، همه در تصمیم‌های طراحی نقش دارند.',
+      'د فورم ژبه، د موبایل د پردې اندازه او د ورځني کار د ګامونو ترتیب زموږ پر ډیزاین اغېز کوي.',
+    ]),
+  },
+  {
+    icon: 'tabler:tool',
+    title: t(['Build for the next person', 'آمادگی برای نگهداری و تحویل', 'د راتلونکې ساتنې لپاره جوړول']),
+    description: t([
+      'We consider how the software will be tested, maintained and handed over as part of the engineering work.',
+      'از آغاز در نظر می‌گیریم که نرم‌افزار چگونه آزمایش می‌شود، چه کسی آن را نگهداری می‌کند و چگونه به تیم بعدی سپرده می‌شود.',
+      'له پیله په پام کې نیسو چې سافټویر به څنګه ازمویل کېږي، څوک به یې ساتي او بلې ډلې ته به څنګه سپارل کېږي.',
+    ]),
+  },
+];
+---
+
+<HeroText tagline={t(labels[page])} title={t(titles[page])} subtitle={t(descriptions[page])} />
+{
+  page === 'services' && (
+    <>
+      <Features
+        items={services.map((s) => ({ title: t(s.title), description: t(s.description), icon: 'tabler:' + s.icon }))}
+      />
+      <CallToAction
+        title={t(['Tell us about the task', 'دربارهٔ کارتان بگویید', 'د خپل کار په اړه راته ووایئ'])}
+        actions={[{ ...contact, variant: 'primary' }]}
+      />
+    </>
+  )
+}
+{page === 'portfolio' && <ProjectList lang={lang} />}
+{
+  page === 'products' && (
+    <>
+      <ProjectList lang={lang} productsOnly />
+      <CallToAction
+        id="ai-studio"
+        tagline={t(['Research and development', 'پژوهش و توسعه', 'څېړنه او پراختیا'])}
+        title={t(ai.title)}
+        subtitle={t(ai.description)}
+        actions={[
+          {
+            text: t(['Visit Naqsh AI Studio', 'دیدن استودیوی هوش مصنوعی نقش', 'د نقش د مصنوعي ځیرکتیا سټوډیو وګورئ']),
+            href: 'https://ai.naqsh.dev/',
+            variant: 'primary',
+          },
+        ]}
+      />
+    </>
+  )
+}
+{
+  page === 'about' && (
+    <>
+      <Content
+        isReversed
+        title={t(['Engineering begins with observation', 'مهندسی از مشاهده آغاز می‌شود', 'انجینري له مشاهدې پیلېږي'])}
+        items={interests}
+        image={{
+          src: '~/assets/images/work/futsal.webp',
+          alt: t([
+            'Public Futsal booking interface',
+            'رابط عمومی رزرو فوتسال',
+            'د فوټسال د لوبغالي د وخت نیولو عامه پاڼه',
+          ]),
+          aspect: 'auto',
+        }}
+      />
+      <CallToAction
+        title={t(['Meet the studio', 'با ما آشنا شوید', 'له سټوډیو سره وپېژنئ'])}
+        actions={[
+          { text: t(labels.team), href: link('team', lang), variant: 'primary' },
+          { text: t(labels.portfolio), href: link('portfolio', lang) },
+        ]}
+      />
+    </>
+  )
+}
+{
+  page === 'team' && (
+    <Team
+      columns={2}
+      title={t(['Studio founders', 'بنیان‌گذاران استودیو', 'د سټوډیو بنسټګر'])}
+      members={[
+        {
+          name: t(['Ahmad Ferdows Ahmadi', 'احمد فردوس احمدی', 'احمد فردوس احمدي']),
+          role: founder,
+          image: {
+            src: '~/assets/images/ferdows.webp',
+            alt: t(['Ahmad Ferdows Ahmadi', 'احمد فردوس احمدی', 'احمد فردوس احمدي']),
+          },
+          bio: t([
+            'Software engineer and applied AI researcher. His work spans product engineering and machine learning.',
+            'مهندس نرم‌افزار و پژوهشگر هوش مصنوعی کاربردی است. در زمینهٔ توسعهٔ محصول و یادگیری ماشین کار می‌کند.',
+            'د سافټویر انجنیر او د مصنوعي ځیرکتیا څېړونکی دی. د ډیجیټلي محصولاتو په جوړولو او ماشین زده‌کړه کې کار کوي.',
+          ]),
+        },
+        { name: t(['Ahmad Rishad Haidari', 'احمد رشاد حیدری', 'احمد رشاد حیدري']), role: founder },
+      ]}
+    />
+  )
+}
+{
+  page === 'careers' && (
+    <CallToAction
+      title={t([
+        'Send an expression of interest',
+        'برای همکاری خود را معرفی کنید',
+        'د همکارۍ لپاره خپله لېوالتیا څرګنده کړئ',
+      ])}
+      subtitle={t([
+        'Tell us which part of a project you worked on, what you learned and the kind of work you would like to do next. A portfolio link or a short write-up is welcome. We have no confirmed vacancies listed.',
+        'بگویید در کدام بخش یک پروژه کار کرده‌اید، چه آموخته‌اید و دوست دارید در آینده چه کاری انجام دهید. پیوند نمونه‌کار یا شرح کوتاهی از آن کافی است. در حال حاضر بست مشخصی اعلان نشده است.',
+        'راته ولیکئ چې د یوې پروژې پر کومه برخه مو کار کړی، څه مو زده کړي او بل ځل پر څه کار کول غواړئ. د خپل کار لینک یا لنډه پېژندنه راولېږئ. اوس مهال کوم مشخص بست نه دی اعلان شوی.',
+      ])}
+      actions={[
+        {
+          variant: 'primary',
+          text: t(['Introduce yourself by email', 'معرفی خود از طریق ایمیل', 'په برېښنالیک کې ځان راوپېژنئ']),
+          href:
+            'mailto:' +
+            channels.email +
+            '?subject=' +
+            encodeURIComponent(t(['Expression of interest', 'علاقه‌مندی به همکاری', 'له سټوډیو سره د کار لېوالتیا'])),
+        },
+      ]}
+    />
+  )
+}
+{page === 'contact' && <Inquiry lang={lang} />}
