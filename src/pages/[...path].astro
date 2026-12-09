@@ -7,9 +7,9 @@ import StructuredData from '~/components/common/StructuredData.astro';
 import Home from '~/studio/Home.astro';
 import Inside from '~/studio/Inside.astro';
 import { navigation } from '~/studio/navigation';
-import { labels, titles, descriptions, localized, link, ai, type Page } from '~/studio/content';
+import { labels, titles, descriptions, localized, locales, languageTags, link, ai, type Page } from '~/studio/content';
 export function getStaticPaths() {
-  return (['en', 'fa'] as const).flatMap((lang) =>
+  return locales.flatMap((lang) =>
     (Object.keys(labels) as Page[]).map((page) => ({
       params: { path: link(page, lang).split('/').filter(Boolean).join('/') || undefined },
       props: { lang, page },
@@ -18,15 +18,16 @@ export function getStaticPaths() {
 }
 const { lang, page } = Astro.props;
 const fa = lang === 'fa';
+const ps = lang === 'ps';
 const { header, footer } = navigation(lang, page);
-const brand = fa ? 'استودیوی دیجیتال نقش' : 'Naqsh Digital Studio';
+const brand = ps ? 'نقش ډیجیټل سټوډیو' : fa ? 'استودیوی دیجیتال نقش' : 'Naqsh Digital Studio';
 const title = localized(titles[page], lang) + ' — ' + brand;
 const metadata = {
   title,
   ignoreTitleTemplate: true,
   description: localized(descriptions[page], lang),
   openGraph: {
-    locale: fa ? 'fa_AF' : 'en_US',
+    locale: ps ? 'ps_AF' : fa ? 'fa_AF' : 'en_US',
     siteName: brand,
     images: [{ url: fa ? '~/assets/images/social-fa.jpg' : '~/assets/images/social.jpg' }],
   },
@@ -43,11 +44,7 @@ const schema = {
 
 <Layout metadata={metadata}>
   <Fragment slot="head">
-    {
-      (['en', 'fa'] as const).map((l) => (
-        <link rel="alternate" hreflang={l === 'fa' ? 'fa-AF' : 'en'} href={new URL(link(page, l), Astro.site)} />
-      ))
-    }
+    {locales.map((l) => <link rel="alternate" hreflang={languageTags[l]} href={new URL(link(page, l), Astro.site)} />)}
     <link rel="alternate" hreflang="x-default" href={new URL(link(page, 'en'), Astro.site)} />
     {page === 'home' && <StructuredData schema={schema} />}
     <noscript
@@ -69,10 +66,10 @@ const schema = {
     >
   </Fragment>
   <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-page focus:p-3"
-    >{fa ? 'رفتن به محتوای اصلی' : 'Skip to content'}</a
+    >{ps ? 'اصلي منځپانګې ته لاړ شئ' : fa ? 'رفتن به محتوای اصلی' : 'Skip to content'}</a
   >
   <Announcement
-    badge={fa ? 'پژوهش' : 'R&D'}
+    badge={ps ? 'څېړنه' : fa ? 'پژوهش' : 'R&D'}
     text={localized(ai.title, lang) + ' »'}
     href={link('products', lang) + '#ai-studio'}
     showStars={false}
@@ -93,7 +90,7 @@ const schema = {
       const anchor = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[hreflang]') : null;
       if (anchor)
         try {
-          localStorage.setItem('naqsh-language', anchor.hreflang === 'fa-AF' ? 'fa' : 'en');
+          localStorage.setItem('naqsh-language', anchor.hreflang.split('-')[0]);
         } catch {
           /* The URL carries the choice. */
         }

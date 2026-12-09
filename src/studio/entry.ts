@@ -1,5 +1,5 @@
 import { inferLanguage } from '~/locale.js';
-import { projects } from './content';
+import { projects, pageLocale } from './content';
 
 const oldSections: Record<string, string> = {
   work: 'portfolio/',
@@ -18,7 +18,7 @@ export function resolveEntry() {
   const url = new URL(location.href);
   const requested = url.searchParams.get('lang');
   const explicit = requested && ['en', 'fa', 'ps'].includes(requested) ? requested : null;
-  const home = ['/', '/fa/'].includes(url.pathname);
+  const home = ['/', '/fa/', '/ps/'].includes(url.pathname);
   if (!home && !explicit) return;
   let saved = '';
   try {
@@ -35,37 +35,22 @@ export function resolveEntry() {
           preferences: Array.from(navigator.languages),
           timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
         })
-      : url.pathname.startsWith('/fa/')
-        ? 'fa'
-        : 'en');
+      : pageLocale(url.pathname));
   const prefix = locale === 'en' ? '/' : '/' + locale + '/';
-  let route = url.pathname.replace(/^\/(?:fa\/)?/, '');
+  let route = url.pathname.replace(/^\/(?:(?:fa|ps)\/)?/, '');
   let hash = url.hash;
   if (home) {
     const key = hash.slice(1);
     const project = url.searchParams.get('project') || (key.startsWith('work/') ? key.slice(5) : '');
     const id = project === 'akhtari' ? 'daycare' : project;
     if (project && (projects.some((p) => p.id === id) || id === 'journal')) {
-      route = locale === 'ps' ? 'work/' + project + '/' : 'portfolio/';
-      hash = locale === 'ps' || id === 'journal' ? '' : '#' + id;
+      route = 'portfolio/';
+      hash = id === 'journal' ? '' : '#' + id;
     } else if (Object.hasOwn(oldSections, key) || key.startsWith('services/')) {
       const dest = oldSections[key] ?? 'services/';
       [route, hash = ''] = dest.split('#');
       if (hash) hash = '#' + hash;
-      if (locale === 'ps' && ['portfolio/', 'products/'].includes(route)) {
-        route = key === 'ai-studio' ? 'ai-studio/' : 'work/';
-        hash = '';
-      }
     }
-  }
-  if (locale === 'ps' && !home) {
-    const archivedRoutes: Record<string, string> = {
-      'products/': 'work/',
-      'portfolio/': 'work/',
-      'team/': 'about/',
-      'careers/': 'contact/',
-    };
-    route = archivedRoutes[route] || route;
   }
   url.searchParams.delete('lang');
   url.searchParams.delete('project');

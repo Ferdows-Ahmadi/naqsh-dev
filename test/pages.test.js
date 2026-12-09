@@ -13,16 +13,23 @@ function output(url) {
   return existsSync(target) && statSync(target).isDirectory() ? path.join(target, 'index.html') : target;
 }
 
-for (const lang of ['en', 'fa']) {
-  const prefix = lang === 'en' ? '/' : '/fa/';
+for (const lang of ['en', 'fa', 'ps']) {
+  const prefix = lang === 'en' ? '/' : '/' + lang + '/';
   for (const page of pages) {
     test(prefix + page + ' renders a localized document with working destinations', () => {
       const url = new URL(prefix + page, site);
       const html = readFileSync(output(url), 'utf8');
-      assert.match(html, new RegExp('lang="' + (lang === 'fa' ? 'fa-AF' : 'en') + '"'));
-      assert.match(html, new RegExp('dir="' + (lang === 'fa' ? 'rtl' : 'ltr') + '"'));
+      assert.match(html, new RegExp('lang="' + (lang === 'en' ? 'en' : lang + '-AF') + '"'));
+      assert.match(html, new RegExp('dir="' + (lang === 'en' ? 'ltr' : 'rtl') + '"'));
       assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
-      assert.ok(html.includes('hreflang="fa-AF"'));
+      for (const code of ['en', 'fa-AF', 'ps-AF']) assert.ok(html.includes('hreflang="' + code + '"'));
+      assert.ok(html.includes('/studio/naqsh-wordmark-dark.png'));
+      if (lang === 'en' && !page)
+        assert.ok(
+          html.includes(
+            'We bring technology, engineering and creativity together to build innovative digital products, intelligent systems and meaningful experiences.'
+          )
+        );
       assert.ok(html.includes('rel="canonical"'));
       assert.ok(html.includes('property="og:image"'));
       assert.ok(!html.includes('Get template'));

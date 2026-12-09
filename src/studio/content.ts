@@ -1,245 +1,291 @@
-export type Locale = 'en' | 'fa';
-export type Pair = readonly [string, string];
+export const locales = ['en', 'fa', 'ps'] as const;
+export type Locale = (typeof locales)[number];
+export const languageNames = { en: 'English', fa: 'دری', ps: 'پښتو' };
+export const languageTags = { en: 'en', fa: 'fa-AF', ps: 'ps-AF' } as const;
+export function pageLocale(path: string): Locale {
+  const segment = path.split('/')[1];
+  return segment === 'fa' || segment === 'ps' ? segment : 'en';
+}
+export type Translation = readonly [string, string, string];
 export const labels = {
-  home: ['Home', 'خانه'],
-  services: ['Services', 'خدمات'],
-  products: ['Products', 'محصولات'],
-  portfolio: ['Portfolio', 'نمونه‌کارها'],
-  about: ['About', 'دربارهٔ نقش'],
-  team: ['Team', 'تیم'],
-  careers: ['Careers', 'همکاری با ما'],
-  contact: ['Contact', 'تماس'],
+  home: ['Home', 'خانه', 'کور'],
+  services: ['Services', 'خدمات', 'خدمتونه'],
+  products: ['Products', 'محصولات', 'محصولات'],
+  portfolio: ['Portfolio', 'نمونه‌کارها', 'زموږ کارونه'],
+  about: ['About', 'دربارهٔ نقش', 'د نقش په اړه'],
+  team: ['Team', 'تیم', 'ډله'],
+  careers: ['Careers', 'همکاری با ما', 'له موږ سره کار'],
+  contact: ['Contact', 'تماس', 'اړیکه'],
 } as const;
 export type Page = keyof typeof labels;
-export const titles: Record<Page, Pair> = {
-  home: ['Engineering ideas. Building possibilities.', 'مفکوره‌های شما، محصولات فردا.'],
-  services: ['What can we build together?', 'با هم چه بسازیم؟'],
-  products: ['Products from the studio', 'محصولات استودیو'],
-  portfolio: ['Our work', 'نمونه‌کارهای نقش'],
-  about: ['An independent technology studio in Kabul', 'یک استودیوی مستقل تکنالوژی در کابل'],
-  team: ['The people behind Naqsh', 'با تیم نقش آشنا شوید'],
-  careers: ['Work with Naqsh', 'با نقش کار کنید'],
-  contact: ['Discuss your project', 'دربارهٔ پروژه‌تان بگویید'],
+export const titles: Record<Page, Translation> = {
+  home: ['Engineering ideas. Building possibilities.', 'مفکوره‌های شما، محصولات فردا.', 'ستاسې نظرونه، د سبا محصولات.'],
+  services: ['What can we build together?', 'با هم چه می‌توانیم بسازیم؟', 'په ګډه څه جوړولی شو؟'],
+  products: ['Products from the studio', 'محصولات استودیو', 'د سټوډیو محصولات'],
+  portfolio: ['Our work', 'نمونه‌کارهای نقش', 'زموږ کارونه'],
+  about: [
+    'An independent technology studio in Kabul',
+    'یک استودیوی مستقل تکنالوژی در کابل',
+    'په کابل کې د ټکنالوژۍ یوه خپلواکه سټوډیو',
+  ],
+  team: ['The people behind Naqsh', 'با تیم نقش آشنا شوید', 'د نقش له ډلې سره وپېژنئ'],
+  careers: ['Work with Naqsh', 'با نقش کار کنید', 'له نقش سره کار وکړئ'],
+  contact: ['Discuss your project', 'دربارهٔ پروژه‌تان بگویید', 'د خپلې پروژې په اړه راته ووایئ'],
 };
-export const descriptions: Record<Page, Pair> = {
+export const descriptions: Record<Page, Translation> = {
   home: [
-    'Naqsh Digital Studio brings engineering and design together to build software for everyday work, from booking a futsal court to running a shop.',
-    'در استودیوی دیجیتال نقش، طراحی و مهندسی را کنار هم می‌آوریم تا برای کارهای روزمره نرم‌افزار بسازیم؛ از رزرو میدان فوتسال تا ادارهٔ یک فروشگاه.',
+    'We bring technology, engineering and creativity together to build innovative digital products, intelligent systems and meaningful experiences.',
+    'ما تکنالوژی، مهندسی و خلاقیت را به هم پیوند می‌دهیم تا محصولات نوآورانهٔ دیجیتال و سیستم‌های هوشمند بسازیم و برای کاربران تجربه‌هایی ارزشمند پدید آوریم.',
+    'موږ ټکنالوژي، انجینري او نوښتګر فکر سره یوځای کوو، څو نوي ډیجیټلي محصولات او هوښیار سیسټمونه جوړ کړو او خلکو ته داسې تجربې برابرې کړو چې ارزښت ورته ولري.',
   ],
   services: [
     'Bring us the task you want to make easier. We work on the interfaces people see and the systems that keep the work moving.',
-    'بگویید کدام کار را می‌خواهید آسان‌تر کنید. هم رابطی را طراحی می‌کنیم که کاربر می‌بیند و هم سیستمی را می‌سازیم که کار را پیش می‌برد.',
+    'بگویید کدام کار را می‌خواهید آسان‌تر کنید. از صفحه‌ای که کاربر می‌بیند تا سیستمی که در پشت آن کار می‌کند، هر دو را با توجه به همان نیاز می‌سازیم.',
+    'راته ووایئ کوم کار اسانه کول غواړئ. موږ هم هغه برخه طرحه کوو چې خلک یې کاروي او هم هغه سیسټم جوړوو چې کار پرې پرمخ ځي.',
   ],
   products: [
     'Our own products grew out of specific needs in sport, pharmacy and trade journaling. Each has a different place in someone’s working day.',
-    'محصولات خود نقش از نیازهای مشخص در ورزش، دواخانه و ثبت معاملات شکل گرفته‌اند. هر کدام بخشی از کار روزمرهٔ کاربران را آسان‌تر می‌کند.',
+    'محصولات نقش از نیازهای روزمره شکل گرفته‌اند؛ از گرفتن وقت میدان فوتسال و سفارش دوا تا ثبت و بررسی معاملات.',
+    'زموږ محصولات د لوبغالي د وخت نیولو، د درملو د پېرلو او د سوداګریزو معاملو د ثبتولو له اړتیاوو راټوکېدلي دي.',
   ],
   portfolio: [
     'Explore the interfaces behind our studio products, client commissions and other selected projects.',
-    'رابط‌های کاربری محصولات نقش، پروژه‌های سفارشی و دیگر کارهای منتخب ما را ببینید.',
+    'محصولات نقش، پروژه‌های سفارشی و دیگر نمونه‌کارهای ما را از نزدیک ببینید.',
+    'د نقش خپل محصولات، د پېرودونکو په غوښتنه جوړې شوې پروژې او زموږ نور غوره شوي کارونه وګورئ.',
   ],
   about: [
     'We build products of our own and develop software for organizations. Working in Afghanistan shapes the questions we ask about language, access and how people use technology.',
-    'هم محصولات خود را می‌سازیم و هم برای نهادها نرم‌افزار توسعه می‌دهیم. کار در افغانستان نگاه ما را به زبان، دسترسی و شیوهٔ استفادهٔ مردم از تکنالوژی شکل داده است.',
+    'در نقش، هم محصولات خود را می‌سازیم و هم برای نهادها نرم‌افزار توسعه می‌دهیم. کار در افغانستان به ما آموخته است که زبان کاربران، امکانات دسترسی و عادت‌های روزمرهٔ آنان را در طراحی در نظر بگیریم.',
+    'موږ خپل محصولات جوړوو او د ادارو لپاره سافټویر هم پراختیا ورکوو. په افغانستان کې کار کول موږ ته راښيي چې ژبه، لاسرسی او د خلکو ورځني عادتونه څنګه د محصول پر طرحه اغېز کوي.',
   ],
   team: [
     'Our work brings software engineering, design and applied research together in Kabul.',
-    'در کابل، مهندسی نرم‌افزار، طراحی و پژوهش کاربردی را در پروژه‌های مشترک به هم پیوند می‌دهیم.',
+    'تیم ما در کابل روی پروژه‌هایی کار می‌کند که مهندسی نرم‌افزار، طراحی و پژوهش کاربردی را به هم پیوند می‌دهند.',
+    'په کابل کې د سافټویر انجینري، ډیزاین او عملي څېړنه په ګډو پروژو کې سره یوځای کوو.',
   ],
   careers: [
     'If you would like to work with the studio, introduce yourself and share a piece of work that shows how you think.',
-    'اگر به همکاری با استودیو علاقه دارید، خود را معرفی کنید و نمونه‌ای از کارتان بفرستید که شیوهٔ حل مسئلهٔ شما را نشان دهد.',
+    'اگر می‌خواهید با ما کار کنید، خودتان را معرفی کنید و نمونه‌ای از کارتان بفرستید که نشان دهد چگونه یک مشکل را حل کرده‌اید.',
+    'که له سټوډیو سره کار کول غواړئ، ځان راوپېژنئ او د خپل کار یوه بېلګه راولېږئ چې د ستونزو د حل لاره مو وښيي.',
   ],
   contact: [
     'Tell us what you want to build, who will use it and where you need a hand. Prepare an email brief or reach us directly.',
-    'بگویید چه می‌خواهید بسازید، چه کسانی از آن استفاده می‌کنند و در کدام بخش به کمک نیاز دارید. می‌توانید شرح پروژه را برای ایمیل آماده کنید یا مستقیم تماس بگیرید.',
+    'بگویید چه می‌خواهید بسازید، چه کسانی از آن استفاده می‌کنند و در کجا به کمک نیاز دارید. می‌توانید شرح کوتاه پروژه را برای ایمیل آماده کنید یا مستقیم با ما تماس بگیرید.',
+    'راته ووایئ څه جوړوئ، څوک به یې کاروي او په کومه برخه کې مرستې ته اړتیا لرئ. د خپلې پروژې لنډیز د برېښنالیک لپاره چمتو کړئ یا مستقیمه اړیکه ونیسئ.',
   ],
 };
-export const localized = (pair: Pair, lang: Locale) => pair[lang === 'fa' ? 1 : 0];
-export const link = (page: Page, lang: Locale) => (lang === 'fa' ? '/fa/' : '/') + (page === 'home' ? '' : page + '/');
+export const localized = (pair: Translation, lang: Locale) => pair[locales.indexOf(lang)];
+export const link = (page: Page, lang: Locale) =>
+  (lang === 'en' ? '/' : '/' + lang + '/') + (page === 'home' ? '' : page + '/');
 export const channels = {
   email: 'hello@naqsh.dev',
   whatsapp: 'https://wa.me/93749290370',
   instagram: 'https://www.instagram.com/naqshdev/',
   facebook: 'https://www.facebook.com/profile.php?id=61589005521585',
 };
-type Service = { icon: string; title: Pair; description: Pair };
+type Service = { icon: string; title: Translation; description: Translation };
 export const services: Service[] = [
   {
     icon: 'code',
-    title: ['Software engineering', 'مهندسی نرم‌افزار'],
+    title: ['Software engineering', 'مهندسی نرم‌افزار', 'د سافټویر انجینري'],
     description: [
       'Custom systems for the records, decisions and permissions your organization works with.',
-      'سیستم‌های اختصاصی برای تنظیم سوابق، تصمیم‌ها و صلاحیت‌های دسترسی در ادارهٔ شما.',
+      'برای ادارهٔ شما سیستم‌هایی می‌سازیم که ثبت اسناد، پیگیری تصمیم‌ها و تعیین صلاحیت دسترسی را آسان می‌کنند.',
+      'ستاسې د ادارې لپاره داسې سیسټمونه جوړوو چې اسناد، پرېکړې او د لاسرسي واکونه پکې تنظیم کړئ.',
     ],
   },
   {
     icon: 'world',
-    title: ['Web development', 'توسعهٔ وب'],
+    title: ['Web development', 'توسعهٔ وب', 'د وېب پراختیا'],
     description: [
       'Websites, portals and web applications that help people find information and finish a task.',
       'وب‌سایت‌ها، پورتال‌ها و برنامه‌های تحت وب برای یافتن معلومات و انجام کار.',
+      'وېبپاڼې، پورټلونه او وېب اپلېکېشنونه چې خلک پکې معلومات ومومي او خپل کار بشپړ کړي.',
     ],
   },
   {
     icon: 'device-mobile',
-    title: ['Mobile application development', 'توسعهٔ اپلیکیشن موبایل'],
+    title: ['Mobile application development', 'توسعهٔ اپلیکیشن موبایل', 'د موبایل اپلېکېشنونو پراختیا'],
     description: [
       'Accessible mobile interfaces and cross-platform applications built around the way people use a phone.',
-      'اپلیکیشن‌های قابل دسترس برای سیستم‌عامل‌های گوناگون، متناسب با شیوهٔ استفاده از موبایل.',
+      'اپلیکیشن‌هایی برای سیستم‌عامل‌های مختلف موبایل می‌سازیم و نیازهای دسترسی کاربران را در طراحی در نظر می‌گیریم.',
+      'د بېلابېلو موبایلونو لپاره د لاسرسي وړ اپلېکېشنونه جوړوو او د خلکو د کارولو عادتونه په پام کې نیسو.',
     ],
   },
   {
     icon: 'brain',
-    title: ['Artificial intelligence', 'هوش مصنوعی'],
+    title: ['Artificial intelligence', 'هوش مصنوعی', 'مصنوعي ځیرکتیا'],
     description: [
       'Machine learning and AI integrations tested against examples from the task they need to perform.',
-      'یادگیری ماشین و ادغام ابزارهای هوش مصنوعی با ارزیابی روی نمونه‌های مرتبط با کار شما.',
+      'ابزارهای یادگیری ماشین و هوش مصنوعی را به سیستم شما وصل می‌کنیم و کارایی آن‌ها را با نمونه‌هایی از کار واقعی می‌سنجیم.',
+      'د ماشین زده‌کړې او مصنوعي ځیرکتیا وسیلې ستاسې له سیسټم سره نښلوو او د هماغه کار پر بېلګو یې ازمویو.',
     ],
   },
   {
     icon: 'settings-automation',
-    title: ['Business automation', 'خودکارسازی کارهای اداری'],
+    title: ['Business automation', 'خودکارسازی کارهای اداری', 'د اداري چارو اتومات کول'],
     description: [
       'Connect forms, approvals and reporting so staff can follow a task from start to finish.',
       'فورم‌ها، تأییدها و گزارش‌ها را به هم وصل می‌کنیم تا کارمندان هر درخواست را تا پایان پیگیری کنند.',
+      'فورمونه، منظورۍ او راپورونه سره نښلوو، څو کارکوونکي هره غوښتنه له پیله تر پایه تعقیب کړي.',
     ],
   },
   {
     icon: 'layout',
-    title: ['UI/UX design', 'طراحی رابط و تجربهٔ کاربر'],
+    title: ['UI/UX design', 'طراحی رابط و تجربهٔ کاربر', 'د کارن‌مخ او کارن تجربې ډیزاین'],
     description: [
       'Map a user journey, draw the interface and test a working prototype before development.',
-      'مسیر کاربر را مشخص می‌کنیم، رابط را طراحی می‌کنیم و پیش از توسعه، نمونهٔ قابل آزمایش می‌سازیم.',
+      'مراحل کار را از دید کاربر بررسی می‌کنیم، صفحه‌ها را طراحی می‌کنیم و پیش از توسعه، یک نمونهٔ قابل استفاده را می‌آزماییم.',
+      'د کارن ګامونه معلوموو، کارن‌مخ طرحه کوو او تر پراختیا مخکې لومړنۍ کاري بڼه ازمویو.',
     ],
   },
   {
     icon: 'package',
-    title: ['Digital product development', 'توسعهٔ محصولات دیجیتال'],
+    title: ['Digital product development', 'توسعهٔ محصولات دیجیتال', 'د ډیجیټلي محصولاتو پراختیا'],
     description: [
       'Shape a first release, build the essential workflow and plan for its maintenance.',
       'دامنهٔ نسخهٔ نخست را تعیین می‌کنیم، بخش‌های اساسی را می‌سازیم و برای نگهداری محصول برنامه می‌ریزیم.',
+      'د لومړۍ نسخې حدود ټاکو، اړینې برخې جوړوو او د ساتنې لپاره یې پلان برابروو.',
     ],
   },
   {
     icon: 'bulb',
-    title: ['Research and innovation', 'پژوهش و نوآوری'],
+    title: ['Research and innovation', 'پژوهش و نوآوری', 'څېړنه او نوښت'],
     description: [
       'Investigate an emerging technology with a focused question and a small, testable experiment.',
-      'یک تکنالوژی تازه را با پرسشی مشخص و آزمایشی کوچک و قابل ارزیابی بررسی می‌کنیم.',
+      'برای شناخت یک تکنالوژی تازه، پرسشی مشخص طرح می‌کنیم و پاسخ آن را با یک آزمایش محدود می‌سنجیم.',
+      'د نوې ټکنالوژۍ په اړه روښانه پوښتنه ټاکو او په یوه کوچنۍ ازموینې سره یې ځواب څېړو.',
     ],
   },
 ];
 export type Project = {
   id: string;
-  name: Pair;
+  name: Translation;
   kind: 'product' | 'client' | 'portfolio';
-  description: Pair;
-  alt: Pair;
+  description: Translation;
+  alt: Translation;
   url?: string;
 };
 export const projects: Project[] = [
   {
     id: 'futsal',
-    name: ['Futsal', 'فوتسال'],
+    name: ['Futsal', 'فوتسال', 'فوټسال'],
     kind: 'product',
     description: [
       'Players find a venue and reserve court time in Dari. Venue teams manage the booking schedule.',
-      'بازیکنان به زبان دری جمنازیوم پیدا می‌کنند و وقت میدان را رزرو می‌کنند. مسئولان جمنازیوم برنامهٔ رزروها را مدیریت می‌کنند.',
+      'بازیکنان می‌توانند به زبان دری جمنازیوم پیدا کنند و برای بازی وقت بگیرند. مسئولان جمنازیوم نیز برنامهٔ رزرو میدان را تنظیم می‌کنند.',
+      'لوبغاړي په دري ژبه لوبغالی موندلی او د لوبې وخت نیولی شي. د لوبغالي مسئولین د وختونو مهالوېش تنظیموي.',
     ],
-    alt: ['Futsal court booking interface', 'رابط رزرو میدان فوتسال'],
+    alt: ['Futsal court booking interface', 'رابط رزرو میدان فوتسال', 'د فوټسال د لوبغالي د وخت نیولو پاڼه'],
     url: 'https://futsal.naqsh.dev/',
   },
   {
     id: 'gold',
-    name: ['GOLD Website', 'وب‌سایت مؤسسهٔ گُلد'],
+    name: ['GOLD Website', 'وب‌سایت مؤسسهٔ گُلد', 'د ګولډ مؤسسې وېبپاڼه'],
     kind: 'client',
     description: [
       'The Great Organization for Learning and Development publishes its projects, opportunities and institutional information.',
-      'مؤسسهٔ بزرگ آموزش و انکشاف، پروژه‌ها، فرصت‌ها و معلومات مربوط به مؤسسه را نشر می‌کند.',
+      'مؤسسهٔ گُلد در این وب‌سایت پروژه‌های آموزشی و انکشافی، فرصت‌ها و معلومات مربوط به فعالیت‌هایش را نشر می‌کند.',
+      'د زده‌کړې او پراختیا لویه مؤسسه پر خپله وېبپاڼه پروژې، فرصتونه او د مؤسسې په اړه معلومات خپروي.',
     ],
-    alt: ['GOLD institutional website', 'وب‌سایت رسمی مؤسسهٔ گُلد'],
+    alt: ['GOLD institutional website', 'وب‌سایت رسمی مؤسسهٔ گُلد', 'د ګولډ مؤسسې رسمي وېبپاڼه'],
     url: 'https://www.gold.ngo/',
   },
   {
     id: 'darmalton',
-    name: ['Darmalton', 'درملتون'],
+    name: ['Darmalton', 'درملتون', 'درملتون'],
     kind: 'product',
     description: [
       'An online pharmacy storefront for browsing medicines, submitting prescriptions and following an order.',
       'دواخانهٔ آنلاین برای جست‌وجوی دوا، فرستادن نسخهٔ داکتر و پیگیری سفارش.',
+      'انلاین درملتون چې خلک پکې درمل لټوي، د ډاکټر نسخه لېږي او خپل فرمایش تعقیبوي.',
     ],
-    alt: ['Darmalton pharmacy storefront', 'فروشگاه آنلاین درملتون'],
+    alt: ['Darmalton pharmacy storefront', 'فروشگاه آنلاین درملتون', 'د درملتون انلاین پلورنځی'],
     url: 'https://darmalton.com/',
   },
   {
     id: 'school',
-    name: ['School Management System', 'سیستم مدیریت مکتب'],
+    name: ['School Management System', 'سیستم مدیریت مکتب', 'د ښوونځي د مدیریت سیسټم'],
     kind: 'portfolio',
     description: [
       'EduTrack brings student, teacher, class and attendance records into a school management interface.',
-      'در سیستم ادیوترک، مسئولان مکتب به بخش‌های شاگردان، آموزگاران، صنف‌ها و حاضری دسترسی دارند.',
+      'مسئولان مکتب در ادیوترک معلومات شاگردان، آموزگاران، صنف‌ها و حاضری را در یک‌جا می‌بینند.',
+      'د ښوونځي مسئولین په اېډیوټرېک کې د زده‌کوونکو، ښوونکو، ټولګیو او حاضرۍ معلومات په یوه ځای کې ګوري.',
     ],
-    alt: ['EduTrack school sign-in screen', 'صفحهٔ ورود به سیستم مدیریت مکتب'],
+    alt: ['EduTrack school dashboard overview', 'نمای عمومی سیستم مدیریت مکتب', 'د ښوونځي د مدیریت سیسټم عمومي پاڼه'],
   },
   {
     id: 'tickjot',
-    name: ['TickJot', 'تیک‌جوت'],
+    name: ['TickJot', 'تیک‌جوت', 'ټېک‌جاټ'],
     kind: 'product',
     description: [
       'A trading journal for recording trades and reviewing the decisions behind them.',
-      'دفترچهٔ دیجیتال برای ثبت معاملات و بازبینی تصمیم‌هایی که به هر معامله انجامیده است.',
+      'دفترچه‌ای دیجیتال برای ثبت معاملات و مرور دلایلی که پشت هر تصمیم بوده است.',
+      'د سوداګریزو معاملو د ثبت دفتر چې کارن پکې خپلې معاملې او د هرې پرېکړې دلیل بیا کتلی شي.',
     ],
-    alt: ['TickJot trading journal interface', 'رابط دفترچهٔ ثبت معاملات تیک‌جوت'],
+    alt: ['TickJot trading journal interface', 'رابط دفترچهٔ ثبت معاملات تیک‌جوت', 'د ټېک‌جاټ د معاملو دفتر'],
     url: 'https://tickjot.com/',
   },
   {
     id: 'bazar',
-    name: ['Bazar', 'بازار'],
+    name: ['Bazar', 'بازار', 'بازار'],
     kind: 'portfolio',
     description: [
       'A locally operated supermarket application for sales, stock, accounts and financial summaries.',
-      'برنامهٔ محلی مدیریت سوپرمارکیت برای ثبت فروش، موجودی، حساب‌ها و خلاصهٔ مالی.',
+      'برنامهٔ محلی مدیریت سوپرمارکیت برای ثبت فروش، بررسی موجودی، رسیدگی به حساب‌ها و مرور گزارش‌های مالی.',
+      'د سوپرمارکېټ لپاره محلي پروګرام چې پلور، موجودي، حسابونه او مالي لنډیزونه پکې تنظیمېږي.',
     ],
-    alt: ['Representative interface image of the Bazar dashboard', 'تصویر بازسازی‌شده از نمای عمومی سیستم بازار'],
+    alt: [
+      'Representative interface image of the Bazar dashboard',
+      'تصویر بازسازی‌شده از نمای عمومی سیستم بازار',
+      'د بازار د عمومي پاڼې بیا جوړ شوی انځور',
+    ],
   },
   {
     id: 'zhandark',
-    name: ['ZhandarkDaily', 'روزنامهٔ ژاندارک'],
+    name: ['ZhandarkDaily', 'روزنامهٔ ژاندارک', 'ژاندارک ورځپاڼه'],
     kind: 'client',
     description: [
       'A multilingual newsroom covering Afghanistan, with topic sections, investigative reporting and search.',
       'رسانه‌ای چندزبانه برای پوشش رویدادهای افغانستان، با بخش‌های موضوعی، گزارش‌های تحقیقی و جست‌وجوی خبر.',
+      'څوژبې رسنۍ چې د افغانستان پېښې پوښي او د موضوعاتو، څېړنیزو راپورونو او خبرونو د لټون برخې لري.',
     ],
-    alt: ['ZhandarkDaily front page', 'صفحهٔ نخست روزنامهٔ ژاندارک'],
+    alt: ['ZhandarkDaily front page', 'صفحهٔ نخست روزنامهٔ ژاندارک', 'د ژاندارک ورځپاڼې لومړۍ پاڼه'],
     url: 'https://www.zhandarkdaily.com/',
   },
   {
     id: 'kabul',
-    name: ['Kabul Times News', 'کابل تایمز نیوز'],
+    name: ['Kabul Times News', 'کابل تایمز نیوز', 'کابل ټایمز نیوز'],
     kind: 'portfolio',
     description: [
       'Readers can search reporting or browse politics, economy, society and other news sections in English and Persian.',
       'خوانندگان می‌توانند خبرها را جست‌وجو کنند یا گزارش‌های سیاسی، اقتصادی و اجتماعی را به فارسی و انگلیسی بخوانند.',
+      'لوستونکي په انګلیسي او فارسي خبرونه لټولی او د سیاست، اقتصاد او ټولنې راپورونه لوستلی شي.',
     ],
-    alt: ['Kabul Times News front page', 'صفحهٔ نخست کابل تایمز نیوز'],
+    alt: ['Kabul Times News front page', 'صفحهٔ نخست کابل تایمز نیوز', 'د کابل ټایمز نیوز لومړۍ پاڼه'],
     url: 'https://kabultimesnews.com/',
   },
   {
     id: 'daycare',
-    name: ['Akhtari Family Daycare', 'کودکستان خانوادگی اختری'],
+    name: ['Akhtari Family Daycare', 'کودکستان خانوادگی اختری', 'د اختري کورنی وړکتون'],
     kind: 'portfolio',
     description: [
       'A daycare management application with family records, schedules and monthly reports for the center.',
-      'برنامهٔ مدیریت کودکستان با بخش‌های ثبت خانواده‌ها، تقسیم اوقات و گزارش‌های ماهانهٔ مرکز.',
+      'برنامهٔ مدیریت کودکستان برای تنظیم معلومات خانواده‌ها، تقسیم اوقات و گزارش‌های ماهانه.',
+      'د وړکتون د چارو پروګرام چې د کورنیو معلومات، مهالوېشونه او میاشتني راپورونه پکې تنظیمېږي.',
     ],
-    alt: ['Akhtari daycare sign-in screen', 'صفحهٔ ورود به برنامهٔ کودکستان اختری'],
+    alt: [
+      'Akhtari daycare sign-in screen',
+      'صفحهٔ ورود به برنامهٔ کودکستان اختری',
+      'د اختري وړکتون پروګرام ته د ننوتلو پاڼه',
+    ],
   },
 ];
 export const ai = {
-  title: ['Naqsh AI Studio', 'استودیوی هوش مصنوعی نقش'] as Pair,
+  title: ['Naqsh AI Studio', 'استودیوی هوش مصنوعی نقش', 'د نقش د مصنوعي ځیرکتیا سټوډیو'] as Translation,
   description: [
     'A workspace in development for Afghan users to find AI tools in one place. The research version lets people try chat, translation and document workflows with prepared responses and a simulated AFN balance.',
-    'محیط کاری در حال توسعه برای دسترسی کاربران افغان به ابزارهای هوش مصنوعی در یک‌جا. در نسخهٔ پژوهشی، مسیرهای گفتگو، ترجمه و کار با اسناد با پاسخ‌های از پیش آماده و اعتبار آزمایشی به افغانی قابل بررسی است.',
-  ] as Pair,
+    'در نقش، محیط کاری تازه‌ای برای کاربران افغان می‌سازیم تا ابزارهای هوش مصنوعی را در یک‌جا بیابند. در نسخهٔ پژوهشی می‌توان مراحل گفتگو، ترجمه و بررسی اسناد را با پاسخ‌های از پیش آماده و اعتبار آزمایشی به افغانی امتحان کرد.',
+    'د افغان کاروونکو لپاره داسې کاري چاپېریال جوړوو چې د مصنوعي ځیرکتیا وسیلې په یوه ځای کې ومومي. په څېړنیزه نسخه کې د چټ، ژباړې او سندونو د کار لارې له مخکې چمتو شویو ځوابونو او په افغانیو د ازمایښتي اعتبار په مرسته ازمویل کېږي.',
+  ] as Translation,
 };

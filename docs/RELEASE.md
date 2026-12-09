@@ -6,7 +6,7 @@ The review branch is `codex/astrowind-rebuild`. Its starting point was `aa88a333
 
 1. Check out the review branch and run `npm ci` with Node.js 24 LTS.
 2. Run `npm run check`, `npm run build` and `npm test` in that order. The tests inspect the generated release.
-3. Run `npm run preview` and open the printed loopback address. Visit `/?lang=en` and `/fa/`, switch themes, open the mobile navigation and inspect the nine entries under Portfolio. On Contact, prepare and edit a draft. Open it in a mail application only if you intend to compose the message.
+3. Run `npm run preview` and open the printed loopback address. Visit `/?lang=en` and both RTL editions at `/fa/` and `/ps/`, switch themes, open the mobile navigation and inspect the nine entries under Portfolio. On Contact, prepare and edit a draft. Open it in a mail application only if you intend to compose the message.
 4. The built files are in `dist/`. Confirm that `CNAME` contains `naqsh.dev`, that the robots file points to `sitemap-index.xml` and that existing incoming links resolve.
 
 ## Publish after owner approval
@@ -15,7 +15,7 @@ The review branch is `codex/astrowind-rebuild`. Its starting point was `aa88a333
 2. Build and test the exact approved commit in a clean checkout. Use a separate checkout of the current `gh-pages` branch for the release.
 3. Replace the published files with the complete contents of `dist/`, retaining the checkout’s Git metadata. Include `.nojekyll` so GitHub Pages serves Astro’s underscored assets. Review the staged diff and the custom domain file.
 4. Commit the release on top of the current Pages head and push with a normal fast-forward. If the head moved, reconcile the intervening release before publishing.
-5. Verify HTTPS, both languages, CSS, images, contact, redirects and the sitemap on the live domain. Naqsh AI Studio and the portfolio applications have independent release processes.
+5. Verify HTTPS, all three languages, CSS, images, contact, redirects and the sitemap on the live domain. Naqsh AI Studio and the portfolio applications have independent release processes.
 
 ## Rollback
 

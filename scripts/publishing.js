@@ -87,7 +87,7 @@ function renderPolicy(route, lang, root, article, error = false) {
   const w = policyCopy[lang], home = root + langPrefix(lang)
   return `<div class="document-sheet"><a class="document-skip" href="#main">${w.skip}</a>
       <header>
-        <a href="${home}" aria-label="${w.home}"><img class="wordmark" src="${root}studio/wordmark.png" alt="${w.studio}" width="560" height="167"></a>
+        <a href="${home}" aria-label="${w.home}"><img class="wordmark" src="${root}studio/naqsh-wordmark.png" alt="${w.studio}" width="480" height="148"></a>
         <nav class="document-nav" aria-label="${w.nav}"><a href="${home}">${w.home}</a>${languageLinks(root, route, lang)}${themeControl(lang)}</nav>
       </header>
       <main id="main" tabindex="-1"><article class="document-content" dir="${direction(lang)}">${error ?

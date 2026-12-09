@@ -20,15 +20,15 @@ const destinations = {
   ),
   ...Object.fromEntries(['startups', 'agency-partners', 'organizations'].map((id) => ['for/' + id, 'services/'])),
 };
-for (const prefix of ['', 'fa/']) {
+for (const prefix of ['', 'fa/', 'ps/']) {
   for (const [old, target] of Object.entries(destinations)) {
     const href = '/' + prefix + target.replace(/#$/, '');
     const directory = join('dist', prefix, old);
     await mkdir(directory, { recursive: true });
-    const label = prefix ? 'رفتن به صفحهٔ جدید' : 'Continue to the new page';
+    const label = prefix === 'ps/' ? 'نوې پاڼې ته لاړ شئ' : prefix ? 'رفتن به صفحهٔ جدید' : 'Continue to the new page';
     await writeFile(
       join(directory, 'index.html'),
-      `<!doctype html><html lang="${prefix ? 'fa-AF' : 'en'}" dir="${prefix ? 'rtl' : 'ltr'}"><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${href}"><link rel="canonical" href="https://naqsh.dev${href}"><title>${label}</title><a href="${href}">${label}</a></html>`
+      `<!doctype html><html lang="${prefix === 'ps/' ? 'ps-AF' : prefix ? 'fa-AF' : 'en'}" dir="${prefix ? 'rtl' : 'ltr'}"><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${href}"><link rel="canonical" href="https://naqsh.dev${href}"><title>${label}</title><a href="${href}">${label}</a></html>`
     );
   }
 }

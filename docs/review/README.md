@@ -1,26 +1,26 @@
 # AstroWind rebuild review
 
-The eight studio pages are available at the site root and under `/fa/`. The established Pashto edition remains available under `/ps/` in its previous design.
+The eight studio pages are available in English at the site root, in Dari under `/fa/`, and in Pashto under `/ps/`, using the same AstroWind layout.
 
 ## Screenshots
 
-| View | English | Dari |
-| --- | --- | --- |
-| Desktop, light | [1440 px](en-1440-light.webp) | [1440 px](fa-1440-light.webp) |
-| Desktop, dark | [1440 px](en-1440-dark.webp) | [1440 px](fa-1440-dark.webp) |
-| Mobile, light | [390 px](en-390-light.webp) | [390 px](fa-390-light.webp) |
-| Mobile, dark | [390 px](en-390-dark.webp) | [390 px](fa-390-dark.webp) |
-| Portfolio, full page | [Desktop](en-1440-light-portfolio.webp) | [Desktop](fa-1440-light-portfolio.webp) |
-| Tablet | — | [Light](fa-820-light.webp) · [Dark](fa-820-dark.webp) |
+| View | English | Dari | Pashto |
+| --- | --- | --- | --- |
+| Desktop, light | [1440 px](en-1440-light.webp) | [1440 px](fa-1440-light.webp) | [1440 px](ps-1440-light.webp) |
+| Desktop, dark | [1440 px](en-1440-dark.webp) | [1440 px](fa-1440-dark.webp) | [1440 px](ps-1440-dark.webp) |
+| Mobile, light | [390 px](en-390-light.webp) | [390 px](fa-390-light.webp) | [390 px](ps-390-light.webp) |
+| Mobile, dark | [390 px](en-390-dark.webp) | [390 px](fa-390-dark.webp) | [390 px](ps-390-dark.webp) |
+| Portfolio, full page | [Desktop](en-1440-light-portfolio.webp) | [Desktop](fa-1440-light-portfolio.webp) | [Desktop](ps-1440-light-portfolio.webp) |
+| Tablet | — | [Light](fa-820-light.webp) · [Dark](fa-820-dark.webp) | — |
 
 ## Portfolio evidence
 
 | Project | Classification and evidence | Published image |
-| --- | --- | --- |
+| --- | --- | --- | --- |
 | Futsal | Studio product in Naqsh’s project register. The application README documents the Dari venue directory, reservations and venue administration. [Repository](https://github.com/Ferdows-Ahmadi/futsal-platform) | [Public booking directory](https://futsal.naqsh.dev/) |
 | GOLD | Client project in the studio register. Public site lists the organization’s programs and opportunities. [Institutional website](https://www.gold.ngo/) | Existing Naqsh capture of GOLD’s projects page. The live homepage was also inspected. |
 | Darmalton | Studio product in the register. The repository default branch was verified as `codex/milestone-1`. Its README documents the web, mobile and pharmacy order flow. [Repository](https://github.com/Ferdows-Ahmadi/Darmalton) | [Public storefront](https://darmalton.com/) |
-| School Management System | Selected work. EduTrack’s dashboard source contains student, teacher, class, attendance and fee sections. [Dashboard source](https://github.com/Ferdows-Ahmadi/School-Management-System/blob/main/frontend/dashbord/dashbord.html) | Browser capture of the repository’s sign-in HTML, original stylesheet and emblem. No school database was opened. |
+| School Management System | Selected work. EduTrack’s dashboard source contains student, teacher, class, attendance and fee sections. [Dashboard source](https://github.com/Ferdows-Ahmadi/School-Management-System/blob/main/frontend/dashbord/dashbord.html) | Browser capture of the original dashboard overview and summary cards. The crop excludes individual attendance and activity records. |
 | TickJot | Studio product in the register. Its public site describes trade logging and performance review. | [Public product site](https://tickjot.com/) |
 | Bazar | Selected work. The owner-supplied dashboard shows sales, inventory, accounts and financial summaries. | Approved reconstruction, identified as a representative interface image in the portfolio. |
 | ZhandarkDaily | Client project in the register. The live newsroom offers language editions, topic navigation and search. [Newsroom](https://www.zhandarkdaily.com/) | Existing Naqsh front-page capture. The live page was reachable, but some lead images loaded incompletely during recapture. |
@@ -39,8 +39,12 @@ Naqsh AI Studio appears separately under Products as research and development. T
 
 The implementation uses the upstream AstroWind source, including the original hero illustration, header, hero layout and CSS theme values. The desktop homepage was compared visually against the published reference. [AstroWind reference](https://astrowind.vercel.app/)
 
-## Verification
+## Initial bilingual verification
 
 The production build generated all 16 English and Dari routes. All 19 release tests passed, including internal link and image destinations, section anchors, language metadata, the nine portfolio entries, contact channels and publishing files. Astro diagnostics, ESLint and Prettier passed.
 
 Browser review used Microsoft Edge at widths of 320, 390, 820 and 1440 pixels. The 64 page and viewport combinations passed the horizontal overflow check, with no browser console errors or unhandled page errors. The mobile language control retained the current page and saved the selected language. The theme control persisted its selection. In both languages the inquiry flow prepared, edited and copied a draft with the correct recipient. Inbox delivery was outside the local test.
+
+## Final trilingual verification
+
+The release contains 24 studio pages. All 28 regression tests passed. Browser checks at 320, 390, 820 and 1440 pixels covered 96 page and viewport combinations, including contact draft preparation, editing, copying, mobile navigation, saved language and theme controls. The dark wordmark retains the original alpha channel and pink accent.

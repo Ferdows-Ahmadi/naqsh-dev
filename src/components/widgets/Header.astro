@@ -5,7 +5,9 @@ import ToggleTheme from '~/components/common/ToggleTheme.astro';
 import ToggleMenu from '~/components/common/ToggleMenu.astro';
 import Button from '~/components/ui/Button.astro';
 
-const dari = Astro.url.pathname.startsWith('/fa/');
+import { pageLocale, link } from '~/studio/content';
+const lang = pageLocale(Astro.url.pathname);
+const dari = lang === 'fa';
 import { trimSlash, getAsset } from '~/utils/permalinks';
 import type { CallToAction } from '~/types';
 
@@ -89,16 +91,16 @@ const persistKey = `header-${Array.from(
       ]}
     >
       <div class:list={[{ 'mr-auto rtl:mr-0 rtl:ml-auto': position === 'right' }, 'flex justify-between']}>
-        <a class="flex items-center" href={dari ? '/fa/' : '/'}>
+        <a class="flex items-center" href={link('home', lang)}>
           <Logo />
         </a>
         <div class="flex items-center lg:hidden">
-          <ToggleMenu label={dari ? 'فهرست' : 'Menu'} />
+          <ToggleMenu label={lang === 'ps' ? 'غورنۍ' : dari ? 'فهرست' : 'Menu'} />
         </div>
       </div>
       <nav
         class="items-center w-full lg:w-auto hidden lg:flex lg:mx-5 text-default overflow-y-auto overflow-x-hidden lg:overflow-visible lg:justify-self-center"
-        aria-label={dari ? 'فهرست اصلی' : 'Main navigation'}
+        aria-label={lang === 'ps' ? 'اصلي غورنۍ' : dari ? 'فهرست اصلی' : 'Main navigation'}
       >
         <ul
           class="flex flex-col lg:flex-row lg:self-center w-full lg:w-auto text-xl lg:text-[0.9375rem] tracking-[0.01rem] font-medium lg:justify-center"
@@ -119,7 +121,7 @@ const persistKey = `header-${Array.from(
                       />
                     </button>
                     <ul class="dropdown-menu lg:backdrop-blur-md dark:lg:bg-slate-900 dark:lg:border dark:lg:border-slate-700/50 rounded lg:absolute pl-4 lg:pl-0 lg:hidden font-medium lg:bg-white/90 lg:min-w-[200px] drop-shadow-xl">
-                      {links.map(({ text: text2, href: href2 }) => (
+                      {links.map(({ text: text2, href: href2, hreflang: localeTag }) => (
                         <li>
                           <a
                             class:list={[
@@ -127,6 +129,9 @@ const persistKey = `header-${Array.from(
                               { 'aw-link-active': isActive(href2) },
                             ]}
                             href={href2}
+                            hreflang={localeTag}
+                            lang={localeTag}
+                            data-astro-reload={localeTag ? true : undefined}
                           >
                             {text2}
                           </a>
@@ -164,7 +169,13 @@ const persistKey = `header-${Array.from(
             {
               showToggleTheme && (
                 <ToggleTheme
-                  label={dari ? 'تغییر حالت روشن و تاریک' : 'Toggle light and dark mode'}
+                  label={
+                    lang === 'ps'
+                      ? 'رڼا او تیاره بڼه بدلول'
+                      : dari
+                        ? 'تغییر حالت روشن و تاریک'
+                        : 'Toggle light and dark mode'
+                  }
                   iconClass="w-6 h-6 lg:w-5 lg:h-5 lg:inline-block"
                 />
               )

@@ -80,7 +80,7 @@ function story(post, lang, root, t) {
 export function renderBlog(slug, lang, root = slug ? '../../' : '../') {
   const t = ui[lang], prefix = root + langPrefix(lang), post = articleEdition(slug, lang)
   return `<div class="sheet"><a class="skip" href="#main">${t.skip}</a>
-    <header class="mast"><a class="brand" href="${prefix || './'}" aria-label="${t.home}"><img src="${root}studio/wordmark.png" width="560" height="167" alt=""><span>${t.studio}</span></a>
+    <header class="mast"><a class="brand" href="${prefix || './'}" aria-label="${t.home}"><img src="${root}studio/naqsh-wordmark.png" width="480" height="148" alt=""><span>${t.studio}</span></a>
     <nav class="nav" aria-label="${t.nav}"><a href="${slug ? prefix + 'blog/' : prefix}">${slug ? t.index : t.back}</a>
     ${languageLinks(root, blogRoute(slug), lang)}${themeControl(lang)}</nav></header>
     <main tabindex="-1" id="main">${post ? story(post, lang, root, t) : registry(lang, root, t)}</main>
