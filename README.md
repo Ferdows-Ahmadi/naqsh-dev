@@ -1,33 +1,30 @@
 # Naqsh Digital Studio
 
-Naqsh.dev presents the Kabul technology studio, its own digital products, client work and engineering services in English, Afghan Dari and Pashto. Naqsh AI Studio has a dedicated page and link; the AI products in development are not presented as services available today.
+The official studio website uses the MIT-licensed AstroWind template. Eight static pages are available in English and Afghan Dari. The Dari edition uses right-to-left layout and the repository’s Vazirmatn font. The homepage retains AstroWind’s astronaut illustration, Inter typography, hero, navigation, feature sections, buttons and theme controls.
 
-## Development and build
+## Local review
 
-Use Node.js 22.13 LTS or 24 LTS. Run `npm ci` to install dependencies and `npm run dev` to start development. Run `npm test`, `npm run lint` and `npm run build` before release. Use `npm run preview` to inspect the built site.
+Use Node.js 24 LTS. From the repository root, run:
 
-## Pages and content
+```sh
+npm ci
+npm run check
+npm run build
+npm test
+npm run preview
+```
 
-Vite pre-renders main pages in all three locales with canonical URLs, reciprocal hreflang and local content. The build also publishes localized blog posts and policy pages. English is unprefixed, Dari uses `/fa/` and `fa-AF`, Pashto uses `/ps/` and `ps-AF`. Existing case paths, source URLs, Code Rush and the standalone newsroom demo remain available. Legacy route/query links are resolved in the browser. Explicit localized URLs remain reliable entry points for readers, links and crawlers.
+Open the URL printed by Astro. Start at `/` or `/fa/`. The production preview includes the contact flow, compatibility redirects, blog, policies and retained Pashto edition. For live editing run `npm run dev`.
 
-The unprefixed home chooses a language on the client. A saved manual choice wins; device language and an Afghan locale region or the Kabul timezone guide the first visit. No request is made to infer IP location and no GPS permission is requested. This avoids VPN exit-location overrides, but a visitor whose device language, region and time zone all mask Afghan context may need the manual selector. With JavaScript disabled, all three static editions are still reachable. The visual theme follows the system until a visitor chooses light or dark manually.
+## Editing
 
-The route list and metadata live in `src/routes.js`. The shared shell and overview are in `src/view.js`, case studies in `src/details.js`, and services, audiences and workflow in `src/practice.js`. The build generates the sitemap and localized pages through `scripts/studio-pages.js`. Blog and policy editions are pre-rendered by `scripts/publishing.js` from existing content and translations. Code Rush and the newsroom demonstration remain separate public projects.
+- Studio copy, navigation and project classifications live in `src/studio/`. Each project has its own localized description and alternative text.
+- Store authentic project captures in `src/assets/images/work/`. Astro generates responsive WebP variants during the build.
+- The active routes use the original widgets in `src/components/widgets/`. Theme tokens are in `src/components/CustomStyles.astro`.
+- The inquiry form prepares an editable email to `hello@naqsh.dev`. Visitors can copy it or open their own mail application to send it. Email, WhatsApp and existing social links remain available directly.
+- Optional measurement is disabled by default. A studio-controlled HTTPS collector can be configured at build time with `PUBLIC_NAQSH_MEASUREMENT_URL`. It receives public route and event categories and honors browser privacy preferences.
+- The earlier Pashto site is preserved at `/ps/`. Publishing scripts retain existing blog and policy editions and route older English and Dari work URLs to their current destinations.
 
-The muted palette and local fonts live in `public/studio/system.css`. The SVG architecture drawing accepts keyboard, pointer and touch input. Its exploded and assembled views use the same geometry. Reduced motion settles the layers immediately. The signal and pointer effects stop outside the viewport and in a hidden tab.
+The rebuild uses upstream commit `14e1a691f80548dcc36370847b1a02c0d0b12821`. The template license is in [LICENSE.md](LICENSE.md). [Official AstroWind source](https://github.com/onwidget/astrowind)
 
-## Project inquiries
-
-The contact page prepares an editable email addressed to `hello@naqsh.dev`. The visitor can open their email application and send it there, or copy the brief into webmail. The direct email and WhatsApp links are available without JavaScript. A service link can preselect the project type with `?service=business-software`, for example.
-
-The form keeps its fields in the current document. Draft preparation and opening an email application cannot confirm receipt. Inbox delivery depends on the visitor sending the message. A future in-page submission flow would need a studio-controlled delivery backend that acknowledges acceptance before displaying a delivery result.
-
-## Optional measurement
-
-The published build has measurement disabled. To enable it, provision a studio-approved HTTPS event collector, then set the public build variable `VITE_NAQSH_MEASUREMENT_URL` to its ingestion URL and rebuild. Use a public write endpoint that requires no client secret. The receiver must accept cross-origin text/plain POST requests containing JSON from the studio domain. Set the receiver's retention and privacy disclosures before enabling it.
-
-The payload includes an event name, public route identifier and language. Page views add a coarse source category such as search, social, direct or referral. The event names are `page_view`, `product_visit`, `inquiry_click`, `contact_channel_click` and `inquiry_email_open`. Service and portfolio visits can be counted from the public routes. The client omits credentials and the referrer header, excludes form values and full URLs, and honors Do Not Track and Global Privacy Control. Confirmed leads and completed sales require separate evidence from the studio's inbox or customer records.
-
-## GitHub Pages
-
-See [deployment and rollback](docs/RELEASE.md). The main site uses GitHub Pages; the AI Studio link is its only connection to the separately hosted service.
+See the [asset register and screenshots](docs/review/README.md) and [release instructions](docs/RELEASE.md).

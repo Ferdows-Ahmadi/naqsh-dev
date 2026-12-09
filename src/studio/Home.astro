@@ -1,0 +1,99 @@
+---
+import Hero from '~/components/widgets/Hero.astro';
+import Features from '~/components/widgets/Features.astro';
+import Content from '~/components/widgets/Content.astro';
+import SocialProof from '~/components/widgets/SocialProof.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import Note from '~/components/widgets/Note.astro';
+import { descriptions, localized, link, services, projects, type Pair, type Locale } from './content';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = (p: Pair) => localized(p, lang);
+const selected = projects.filter((p) => p.kind === 'product');
+const heading = t(['Engineering ideas.', 'مفکوره‌های شما،']);
+const highlight = t(['Building possibilities.', 'محصولات فردا.']);
+---
+
+<Hero
+  tagline={t(['Naqsh Digital Studio', 'استودیوی دیجیتال نقش'])}
+  subtitle={t(descriptions.home)}
+  actions={[
+    {
+      variant: 'primary',
+      text: t(['Explore our work', 'دیدن نمونه‌کارها']),
+      href: link('portfolio', lang),
+      icon: 'tabler:arrow-up-right',
+    },
+    { text: t(['Our services', 'خدمات ما']), href: link('services', lang) },
+  ]}
+  image={{
+    src: '~/assets/images/hero-image.png',
+    alt: t(['An astronaut suspended in a cloud of color', 'فضانوردی در میان ابری از رنگ‌ها']),
+  }}
+>
+  <Fragment slot="title">{heading} <span class="text-accent dark:text-white">{' ' + highlight}</span></Fragment>
+</Hero>
+<SocialProof
+  classes={{ container: '!pb-14 md:!pb-20' }}
+  items={[
+    {
+      value: t(['Kabul', 'کابل']),
+      label: t(['Afghanistan', 'افغانستان']),
+      icon: 'tabler:map-pin',
+      color: 'text-amber-400',
+    },
+    {
+      value: t(['Product', 'محصول']),
+      label: t(['engineering', 'و مهندسی']),
+      icon: 'tabler:code',
+      color: 'text-emerald-500',
+    },
+    { value: t(['Applied', 'پژوهش']), label: t(['research', 'کاربردی']), icon: 'tabler:bulb', color: 'text-sky-500' },
+  ]}
+/>
+<Features
+  tagline={t(['Services', 'خدمات'])}
+  title={t(['What we build', 'چه می‌سازیم؟'])}
+  subtitle={t(descriptions.services)}
+  items={services
+    .slice(0, 6)
+    .map((s) => ({ title: t(s.title), description: t(s.description), icon: 'tabler:' + s.icon }))}
+/>
+{
+  selected.map((project, index) => (
+    <Content
+      isReversed={index % 2 === 0}
+      isAfterContent={index > 0}
+      tagline={index === 0 ? t(['Selected work', 'نمونه‌کارهای منتخب']) : undefined}
+      title={index === 0 ? t(['Products in everyday use', 'محصولات برای کارهای روزمره']) : undefined}
+      callToAction={{
+        text: t(['Explore this product', 'دربارهٔ این محصول']),
+        href: link('portfolio', lang) + '#' + project.id,
+      }}
+      image={{ src: '~/assets/images/work/' + project.id + '.webp', alt: t(project.alt), aspect: 'auto' }}
+    >
+      <Fragment slot="content">
+        <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">{t(project.name)}</h3>
+        {t(project.description)}
+      </Fragment>
+      <div slot="bg" class="absolute inset-0 bg-blue-50 dark:bg-transparent" />
+    </Content>
+  ))
+}
+<Note
+  title={t(['Our approach', 'روش کار ما'])}
+  description={t([
+    'Start with the people who do the work. Build around what they need.',
+    'از کسانی آغاز می‌کنیم که کار را انجام می‌دهند و محصول را مطابق نیاز آنان می‌سازیم.',
+  ])}
+/>
+<CallToAction
+  title={t(['What are you working on?', 'روی چه پروژه‌ای کار می‌کنید؟'])}
+  subtitle={t([
+    'Tell us about the people, the problem and the first thing you want to change.',
+    'از کاربران، مشکلی که دارند و نخستین تغییری که می‌خواهید بیاورید، برای ما بگویید.',
+  ])}
+  actions={[{ variant: 'primary', text: t(['Discuss a project', 'گفتگو دربارهٔ پروژه']), href: link('contact', lang) }]}
+/>

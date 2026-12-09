@@ -1,5 +1,5 @@
 // A configured receiver accepts only public route IDs and fixed event categories.
-const endpoint=import.meta.env.VITE_NAQSH_MEASUREMENT_URL
+const endpoint=import.meta.env.PUBLIC_NAQSH_MEASUREMENT_URL
 function sourceGroup() {
   if(!document.referrer)return 'direct'
   try{
@@ -29,6 +29,6 @@ export function measurePage(root) {
     if(a.matches('.iq-open')&&a.closest('.iq-review')?.querySelector('textarea')?.value.trim())record('inquiry_email_open')
     else if(target.protocol==='mailto:'||target.hostname==='wa.me')record('contact_channel_click')
     else if(target.origin===location.origin&&/\/contact\/$/.test(target.pathname))record('inquiry_click')
-    else if(route.startsWith('work/')&&target.protocol==='https:'&&target.origin!==location.origin)record('product_visit')
+    else if(['portfolio','products'].includes(route)&&target.protocol==='https:'&&target.origin!==location.origin)record('product_visit')
   })
 }

@@ -1,5 +1,6 @@
-import { contact } from './content.js'
-import { serviceOptions } from './practice.js'
+import { channels as contact, services, localized } from './studio/content'
+const serviceKeys = ['business-software','web-mobile','mobile','ai-automation','automation','design','mvp-development','research']
+const serviceOptions = lang => services.map((service,index)=>({id:serviceKeys[index],title:localized(service.title,lang)}))
 
 const text = {
   en: {
@@ -81,7 +82,6 @@ export function inquirySheet(lang = 'en') {
   const services = serviceOptions(lang).map(({ id, title }) => `<option value="${id}">${title}</option>`).join('')
   const budgets = budgetValues.map((id, i) => `<option value="${id}">${t.budgets[i]}</option>`).join('')
   return `<article class="inquiry" data-iq-language="${lang}">
-    <header class="iq-intro"><p class="iq-eyebrow">${t.label}</p><h1>${t.title}</h1><p class="iq-intro-copy">${t.introduction}</p></header>
     <div class="iq-panel" hidden>
       <form class="iq-form" aria-labelledby="iq-details" action="mailto:${contact.email}" method="post" enctype="text/plain">
         <h2 id="iq-details" tabindex="-1">${t.details}</h2><p class="iq-instructions">${t.instructions}</p>
