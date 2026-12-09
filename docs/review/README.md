@@ -31,7 +31,7 @@ All nine requested projects have images. The school and daycare repositories had
 
 ## People and products
 
-The studio’s historical project source names Ahmad Ferdows Ahmadi and Ahmad Rishad Haidari as co-founders. Ahmad Ferdows Ahmadi’s archived studio profile supplies his professional role and links to his authentic portrait. An approved photograph for Ahmad Rishad Haidari was unavailable, so his entry uses his name and verified role. [Founders](https://github.com/Ferdows-Ahmadi/naqsh-dev/blob/3c4464c/src/content.js) · [Archived profile](https://github.com/Ferdows-Ahmadi/naqsh-dev/blob/7e1513c/public/Ferdows-Ahmadi/index.html)
+The studio’s historical project source names Ahmad Ferdows Ahmadi and Ahmad Rishad Haidari as co-founders. Ahmad Ferdows Ahmadi’s archived studio profile supplies his professional role and links to his authentic portrait. Ahmad Rishad Haidari’s portrait is cropped from the photograph supplied by the site owner. [Founders](https://github.com/Ferdows-Ahmadi/naqsh-dev/blob/3c4464c/src/content.js) · [Archived profile](https://github.com/Ferdows-Ahmadi/naqsh-dev/blob/7e1513c/public/Ferdows-Ahmadi/index.html)
 
 Naqsh AI Studio appears separately under Products as research and development. The public workspace labels its AI and payments as simulated, and the repository describes prepared responses. The site links to the workspace. [Public workspace](https://ai.naqsh.dev/) · [Repository](https://github.com/Ferdows-Ahmadi/naqsh-ai)
 
