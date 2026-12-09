@@ -1,18 +1,1 @@
-@font-face{font-family:'DM Sans';src:url('./fonts/dm-sans-latin-wght-normal.woff2') format('woff2');font-weight:100 1000;font-display:swap}
-@font-face{font-family:'Plex Mono';src:url('./fonts/ibm-plex-mono-latin-regular.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:Vazirmatn;src:url('./fonts/vazirmatn-arabic-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
-:root{
-  color-scheme:dark;
-  --paper:#102636;--surface:#193447;--raised:#214053;--ink:#edf2f4;--muted:#aec1ce;--line:#688699;--fine:#3a5567;--pink:#fc215a;--accent-ink:#ff9db6;
-  --grid-minor:rgb(173 201 220 / .035);--grid-major:rgb(173 201 220 / .071);
-  --sans:'DM Sans',Vazirmatn,Arial,sans-serif;--mono:'Plex Mono',Vazirmatn,Consolas,monospace;
-  --ease:cubic-bezier(.22,.65,.32,1);
-  font:400 100%/1.55 var(--sans);color:var(--ink);background:var(--paper)
-}
-:root[dir=rtl]{--sans:Vazirmatn,'DM Sans',Tahoma,sans-serif;--mono:Vazirmatn,'Plex Mono',monospace}
-::selection{background:#8e3054;color:#fff}
-:focus-visible{outline:2px solid var(--accent-ink);outline-offset:4px}
-
-@font-face{font-family:'Instrument Serif';src:url('./fonts/instrument-serif-latin-400-italic.woff2') format('woff2');font-style:italic;font-weight:400;font-display:swap}
-:root[data-theme=light] .draft-brand{content:url('./wordmark-light.webp')}
-@media(prefers-color-scheme:light){:root:not([data-theme]) .draft-brand{content:url('./wordmark-light.webp')}}
+@font-face{font-family:DM Sans;src:url(./fonts/dm-sans-latin-wght-normal.woff2)format("woff2");font-weight:100 1000;font-display:swap}@font-face{font-family:Plex Mono;src:url(./fonts/ibm-plex-mono-latin-regular.woff2)format("woff2");font-weight:400;font-display:swap}@font-face{font-family:Vazirmatn;src:url(./fonts/vazirmatn-arabic-wght-normal.woff2)format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+6??,U+750-77F,U+8A0-8FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}:root{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;--paper:#102636;--surface:#193447;--raised:#214053;--ink:#edf2f4;--muted:#aec1ce;--line:#688699;--fine:#3a5567;--pink:#fc215a;--accent-ink:#ff9db6;--grid-minor:#adc9dc09;--grid-major:#adc9dc12;--sans:"DM Sans",Vazirmatn,Arial,sans-serif;--mono:"Plex Mono",Vazirmatn,Consolas,monospace;--ease:cubic-bezier(.22,.65,.32,1);font:400 100%/1.55 var(--sans);color:var(--ink);background:var(--paper)}:root[dir=rtl]{--sans:Vazirmatn,"DM Sans",Tahoma,sans-serif;--mono:Vazirmatn,"Plex Mono",monospace}::selection{color:#fff;background:#8e3054}:focus-visible{outline:2px solid var(--accent-ink);outline-offset:4px}@font-face{font-family:Instrument Serif;src:url(./fonts/instrument-serif-latin-400-italic.woff2)format("woff2");font-style:italic;font-weight:400;font-display:swap}:root[data-theme=light] .draft-brand{content:url(./wordmark-light.webp)}@media (prefers-color-scheme:light){:root:not([data-theme]) .draft-brand{content:url(./wordmark-light.webp)}}html[data-theme=dark] :is(.mast .brand img,.wordmark){content:url(/studio/naqsh-wordmark-dark.png);filter:none;background:0 0}@media (prefers-color-scheme:dark){html:not([data-theme=light]) :is(.mast .brand img,.wordmark){content:url(/studio/naqsh-wordmark-dark.png);filter:none;background:0 0}}
