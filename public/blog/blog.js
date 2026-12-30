@@ -67,7 +67,7 @@ function registry(lang, root, t) {
 function story(post, lang, root, t) {
   const url = 'https://naqsh.dev/' + langPrefix(lang) + blogRoute(post.slug)
   return `<article><header class="story-head"><div>${byline(post)}<h1>${post.title}</h1><p class="deck">${post.excerpt}</p></div>
-    <figure>${cover(post, root)}${post.imageCaption ? `<figcaption>${post.imageCaption}</figcaption>` : ''}</figure></header>
+    <figure>${cover(post, root)}${post.imageCaption && !post.hideImageCaption ? `<figcaption>${post.imageCaption}</figcaption>` : ''}</figure></header>
     <div class="story-detail"><nav class="contents" aria-label="${t.contents}"><h2 class="kicker">${t.contents}</h2><ol>${post.content.map((block,i) => `<li><a href="#section-${i+1}">${block.heading}</a></li>`).join('')}</ol></nav>
     <div class="reading">${post.takeaways?.length ? `<aside class="takeaways" aria-labelledby="takeaways-title"><h2 id="takeaways-title">${t.takeaways}</h2><ul>${post.takeaways.map(item=>`<li>${item}</li>`).join('')}</ul></aside>` : ''}${post.content.map((block,i) => `<section id="section-${i+1}"><h2>${block.heading}</h2>${block.body.split('\n\n').map(paragraph=>`<p>${paragraph}</p>`).join('')}</section>`).join('')}
     <div class="share"><h2 class="kicker">${t.share}</h2><div>

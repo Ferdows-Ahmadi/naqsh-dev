@@ -11,6 +11,7 @@ export const posts = [
     "socialImage": "/images/blog/custom-app-planning-editorial.jpg",
     "imageAlt": "An open notebook with a workflow sketch, a crimson checkmark note and a laptop calendar",
     "imageCaption": "Original conceptual illustration of software planning.",
+    "hideImageCaption": true,
     "takeaways": ["Observe the real workflow and find its bottleneck.", "Compare existing tools before choosing custom development.", "Define one complete first release with clear acceptance criteria.", "Set access rules, failure handling and recovery from the start.", "Measure a baseline, test with users and compare results."],
     "content": [
       {
