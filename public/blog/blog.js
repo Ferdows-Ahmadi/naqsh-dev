@@ -43,11 +43,11 @@ export const languageLinks = (root, route, lang) => Object.entries(languages).ma
 export function articleEdition(slug, lang) {
   const post = posts.find(item => item.slug === slug)
   if (!post || lang === 'en') return post
-  return { ...post, ...(lang === 'ps' ? pashto : dari)[slug], date: lang === 'ps' ? 'د ۲۰۲۶ د مې ۱۴مه' : '۱۴ می ۲۰۲۶' }
+  return { ...post, ...(lang === 'ps' ? pashto : dari)[slug] }
 }
 
 function byline(post) {
-  return `<p class="meta"><span>${post.category}</span><time datetime="2026-05-14">${post.date}</time><span>${post.readTime}</span></p>`
+  return `<p class="meta"><span>${post.category}</span><time datetime="${post.publishedAt}">${post.date}</time><span>${post.readTime}</span></p>`
 }
 
 function cover(post, root, lazy = false) {
@@ -60,7 +60,7 @@ function registry(lang, root, t) {
       const post = articleEdition(source.slug, lang)
       return `<article class="entry"><div class="thumbnail">${cover(post, root, true)}</div><div class="entry-text"><p class="kicker">${post.category}</p>
         <h2><a href="./${post.slug}/">${post.title}</a></h2><p>${post.excerpt}</p></div>
-        <div class="entry-meta"><time datetime="2026-05-14">${post.date}</time><span>${post.readTime}</span>${arrow}</div></article>`
+        <div class="entry-meta"><time datetime="${post.publishedAt}">${post.date}</time><span>${post.readTime}</span>${arrow}</div></article>`
     }).join('')}</section>`
 }
 

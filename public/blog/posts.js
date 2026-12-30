@@ -1,7 +1,46 @@
 export const posts = [
   {
+    "title": "Before You Build a Custom Business App: A Practical Checklist",
+    "slug": "before-you-build-a-custom-business-app",
+    "publishedAt": "2026-12-30",
+    "date": "December 30, 2026",
+    "category": "Business Software",
+    "excerpt": "Decide whether custom software is worth building, define the smallest useful release, and test it against a real business workflow before committing to more features.",
+    "readTime": "4 min read",
+    "image": "/images/blog/custom-app-checklist.svg",
+    "socialImage": "/images/blog/custom-app-checklist.png",
+    "imageAlt": "A workflow diagram showing a request, team approval, and confirmed completion",
+    "content": [
+      {
+        "heading": "1. Start with the work, not the app",
+        "body": "A business wants a booking app. Today, requests arrive through phone calls and messages, then someone checks a spreadsheet and confirms a time. The owner imagines an app with accounts, loyalty points, payments and dashboards. But what actually causes the delays? If two people can reserve the same time, the first problem is a shared, reliable schedule. Before commissioning software, watch a few people complete the existing task from beginning to end. Write down where information is entered twice, decisions wait, or errors happen. The <a href=\"https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works\">GOV.UK discovery guide</a> is a useful reference for identifying needs and constraints before committing to a solution."
+      },
+      {
+        "heading": "2. Decide what does not need to be built",
+        "body": "Compare three options: improving the current process, configuring an existing tool, or commissioning custom software. A shared calendar might solve simple scheduling. An existing inventory tool might be sufficient for ordinary stock tracking. Custom development is worth exploring when the workflow is distinctive, necessary integrations are unavailable, or an existing tool cannot meet important requirements. Compare the cost of operating and supporting each option, not just its initial price. Also ask whether you can export your records if you change providers."
+      },
+      {
+        "heading": "3. Describe one complete first release",
+        "body": "A first release is useful when it completes a real job, not merely when it shows beautiful screens. In the booking example, a customer requests a slot, a staff member confirms or rejects it, the schedule reflects the decision, and the customer sees the result. Decide what should happen if another customer requests the same slot, an employee makes a mistake, or a connection fails. Everything else can wait unless it is needed to complete this journey. Write the workflow as a short acceptance test that a non-technical team member could run."
+      },
+      {
+        "heading": "4. Protect access and plan for recovery",
+        "body": "Before development starts, identify who may view, create, change or approve each type of record. A customer should not be able to change another customer’s booking by guessing its identifier. Staff should have only the access their work requires. The <a href=\"https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html\">OWASP Authorization Cheat Sheet</a> recommends checking access on every request and refusing access unless it has been explicitly permitted. Decide how backups will be restored, who will handle failures, and which information you can avoid collecting altogether. Security and recovery belong in the first release."
+      },
+      {
+        "heading": "5. Set a measurable finish line",
+        "body": "Collect a baseline before introducing the software. How long does a booking take to confirm? How often do staff have to correct conflicting reservations? Set a realistic target, then run a small pilot with actual staff and customers. For example, reducing a typical confirmation from ten minutes to five is a proposed target, not an outcome until measured. The <a href=\"https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service\">GOV.UK performance metrics guide</a> explains how to choose measures that relate to a service’s goals. Treat continued use and staff feedback as evidence too."
+      },
+      {
+        "heading": "Your five-line project brief",
+        "body": "Before you approach a developer, write down: (1) the repeated task that needs improvement; (2) the people responsible for each step; (3) the minimum complete workflow; (4) how access, failures and records will be handled; and (5) the baseline and target you will measure. A small brief like this can lead to a better conversation than a long list of features. If you are unsure whether your business needs an existing tool or a custom build, <a href=\"/contact/\">tell Naqsh Digital Studio about the workflow</a>. We can discuss the problem before deciding on the software."
+      }
+    ]
+  },
+  {
     title: 'Why Every Student Developer Needs a Portfolio Website',
     slug: 'why-every-student-developer-needs-a-portfolio',
+    publishedAt: '2026-05-14',
     date: 'May 14, 2026',
     category: 'Student Developers',
     excerpt:
@@ -35,6 +74,7 @@ export const posts = [
   {
     title: 'Static Website vs WordPress: Which One Should You Choose?',
     slug: 'static-website-vs-wordpress-which-one-should-you-choose',
+    publishedAt: '2026-05-14',
     date: 'May 14, 2026',
     category: 'Web Strategy',
     excerpt:
@@ -68,6 +108,7 @@ export const posts = [
   {
     title: 'What Makes a Business Website Feel Professional?',
     slug: 'what-makes-a-business-website-feel-professional',
+    publishedAt: '2026-05-14',
     date: 'May 14, 2026',
     category: 'Business Websites',
     excerpt:

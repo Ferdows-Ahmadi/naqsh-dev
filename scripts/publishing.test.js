@@ -9,7 +9,7 @@ test('publishing generates crawlable, reciprocal English, Dari and Pashto editio
   const build = await mkdtemp(join(tmpdir(), 'naqsh-publishing-'))
   try {
     await renderPublishingPages(build)
-    assert.equal(publishingRoutes.length, 6)
+    assert.equal(publishingRoutes.length, 7)
     const locales = { en: 'en', fa: 'fa-AF', ps: 'ps-AF' }
     const origins = 'https://naqsh.dev/'
     for (const route of publishingRoutes) {
@@ -55,4 +55,45 @@ test('legacy publishing links preserve the destination, query, anchor and user l
   assert.equal(location.destination, 'https://example.test/naqsh-dev/ps/blog/article/?campaign=one#section-2')
   assert.equal(storage.get('naqsh-language'), 'ps')
   assert.equal(document.documentElement.dataset.theme, 'dark')
+})
+
+test('new original checklist has correctly dated and localized editions with source links', async () => {
+  const { articleEdition } = await import('../public/blog/blog.js')
+  const slug = 'before-you-build-a-custom-business-app'
+  const build = await mkdtemp(join(tmpdir(), 'naqsh-editorial-'))
+  const sourceLinks = [
+    'https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works',
+    'https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html',
+    'https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service',
+  ]
+  const dates = { en:'December 30, 2026', fa:'۳۰ دسمبر ۲۰۲۶', ps:'د ۲۰۲۶ د ډسمبر ۳۰مه' }
+  try {
+    await renderPublishingPages(build)
+    for (const [lang,date] of Object.entries(dates)) {
+      const prefix = lang === 'en' ? '' : lang + '/'
+      const article = articleEdition(slug, lang)
+      const html = await readFile(join(build,prefix,'blog',slug,'index.html'),'utf8')
+      const archive = await readFile(join(build,prefix,'blog','index.html'),'utf8')
+      assert.equal(article.content.length,6)
+      assert.equal(article.publishedAt,'2026-12-30')
+      assert.equal(article.date,date)
+      assert.ok(html.includes('<time datetime="2026-12-30">' + date + '</time>'))
+      assert.ok(archive.includes('<time datetime="2026-12-30">' + date + '</time>'))
+      assert.ok(html.includes('"datePublished":"2026-12-30"'))
+      assert.ok(html.includes('custom-app-checklist.svg'))
+      assert.ok(html.includes('property="og:image" content="https://naqsh.dev/images/blog/custom-app-checklist.png"'))
+      assert.ok(html.includes('href="/' + prefix + 'contact/"'))
+      for (const source of sourceLinks) assert.ok(html.includes('href="' + source + '"'))
+      if (lang !== 'en') {
+        assert.match(article.title, /[\u0600-\u06ff]/)
+        assert.ok(!html.includes('Start with the work, not the app'))
+        assert.match(html, /<bdi dir="ltr">OWASP<\/bdi>/)
+      }
+      assert.ok(archive.indexOf(slug) < archive.indexOf('why-every-student-developer-needs-a-portfolio'))
+      const previous = await readFile(join(build,prefix,'blog','why-every-student-developer-needs-a-portfolio','index.html'),'utf8')
+      assert.ok(previous.includes('"datePublished":"2026-05-14"'))
+    }
+  } finally {
+    await rm(build,{ recursive:true, force:true })
+  }
 })

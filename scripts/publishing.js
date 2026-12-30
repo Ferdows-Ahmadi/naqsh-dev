@@ -35,9 +35,9 @@ export const publishingRoutes = [blogRoute(''), ...posts.map(post => blogRoute(p
 
 function makeHead(route, lang, meta, article) {
   const canonical = domain + localizedPath(route, lang)
-  const image = domain + 'studio/projects/studio-cover.jpg'
+  const image = domain + (article?.socialImage?.slice(1) ?? 'studio/projects/studio-cover.jpg')
   const schema = { '@context': 'https://schema.org', '@type': article ? 'Article' : 'WebPage', name: meta.title, url: canonical,
-    description: meta.description, inLanguage: languages[lang], ...(article ? { headline: article.title, datePublished: '2026-05-14', image,
+    description: meta.description, inLanguage: languages[lang], ...(article ? { headline: article.title, datePublished: article.publishedAt, image,
       author: {'@type': 'Organization', name: 'Naqsh Digital Studio', url: domain} } : {}) }
   return `<title>${escape(meta.title)}</title>
     <meta name="description" content="${escape(meta.description)}">

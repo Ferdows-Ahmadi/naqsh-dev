@@ -1,8 +1,19 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { renderPublishingPages } from './publishing.js';
+import { publishingRoutes, renderPublishingPages } from './publishing.js';
 
 await renderPublishingPages('dist');
+// Publications are emitted after Astro's sitemap integration runs.
+const sitemapPath = 'dist/sitemap-0.xml';
+const sitemap = await readFile(sitemapPath, 'utf8');
+const pages = publishingRoutes.flatMap((route) => Object.values(route));
+const extra = pages
+  .map((route) => 'https://naqsh.dev/' + route)
+  .filter((url) => !sitemap.includes('<loc>' + url + '</loc>'));
+await writeFile(
+  sitemapPath,
+  sitemap.replace('</urlset>', extra.map((url) => '<url><loc>' + url + '</loc></url>').join('') + '</urlset>')
+);
 const destinations = {
   work: 'portfolio/',
   'ai-studio': 'products/#ai-studio',

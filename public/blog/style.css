@@ -56,6 +56,7 @@ h1{font-size:clamp(2.75rem,5.9vw,6.3rem);line-height:1.03;letter-spacing:-.055em
 .contents ol{padding:0;list-style:none;margin-top:.8rem;border-block-end:1px solid var(--faint)}
 .contents a{display:flex;align-items:center;min-height:44px;border-block-start:1px solid var(--faint);padding:.5rem .2rem;font-size:.89rem;line-height:1.55}
 .reading{max-width:68ch}
+.reading section p a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:.18em}.reading section p a:hover,.reading section p a:focus-visible{background:var(--surface)}
 .reading section{scroll-margin-top:1.75rem;margin-block-end:2.1rem}
 .reading section h2{font-size:clamp(1.45rem,2.3vw,2.5rem);line-height:1.16;letter-spacing:-.022em;font-weight:450;margin-block-end:.6rem}
 .share{border-block-start:1px solid var(--faint);padding-block-start:.7rem}
