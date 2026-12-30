@@ -1,0 +1,177 @@
+---
+import { Icon } from 'astro-icon/components';
+import { posts } from '../../public/blog/posts.js';
+import { articleEdition } from '../../public/blog/blog.js';
+import { localized, type Locale, type Translation } from './content';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = (value: Translation) => localized(value, lang);
+const latest = [...posts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))[0];
+const article = articleEdition(latest.slug, lang);
+const prefix = lang === 'en' ? '/' : '/' + lang + '/';
+const archive = prefix + 'blog/';
+---
+
+{
+  article && (
+    <section class="latest-insight" aria-labelledby="latest-insight-title">
+      <div class="latest-insight-heading">
+        <h2 id="latest-insight-title">
+          {t(['Latest from Naqsh Insights', 'تازه‌ترین نوشتهٔ نقش', 'د نقش تازه لیکنه'])}
+        </h2>
+        <a class="archive-link" href={archive}>
+          {t(['All articles', 'همهٔ مقاله‌ها', 'ټولې لیکنې'])}
+          <Icon name="tabler:arrow-up-right" aria-hidden="true" />
+        </a>
+      </div>
+      <a class="latest-insight-card" href={archive + article.slug + '/'}>
+        <img src={article.image} alt={article.imageAlt} width="1200" height="630" loading="lazy" decoding="async" />
+        <div class="latest-insight-copy">
+          <p class="latest-insight-meta">
+            {article.category} <span aria-hidden="true">·</span> {article.readTime}
+          </p>
+          <h3>{article.title}</h3>
+          <p class="latest-insight-excerpt">{article.excerpt}</p>
+          <span class="article-link">
+            {t(['Read article', 'خواندن مقاله', 'لیکنه ولولئ'])}
+            <Icon name="tabler:arrow-up-right" aria-hidden="true" />
+          </span>
+        </div>
+      </a>
+    </section>
+  )
+}
+
+<style>
+  .latest-insight {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 0 1.25rem 2rem;
+  }
+  .latest-insight-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    margin-block-end: 0.7rem;
+  }
+  .latest-insight-heading h2 {
+    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .archive-link,
+  .article-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.86rem;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+  .archive-link:hover,
+  .article-link {
+    text-decoration: underline;
+    text-decoration-color: #fc215a;
+    text-underline-offset: 3px;
+  }
+  .archive-link:focus-visible,
+  .latest-insight-card:focus-visible {
+    outline: 2px solid #fc215a;
+    outline-offset: 3px;
+  }
+  .archive-link svg,
+  .article-link svg {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+  }
+  :global([dir='rtl']) .archive-link svg,
+  :global([dir='rtl']) .article-link svg {
+    transform: scaleX(-1);
+  }
+  .latest-insight-card {
+    display: grid;
+    grid-template-columns: minmax(9rem, 24%) minmax(0, 1fr);
+    gap: clamp(0.75rem, 2vw, 1.4rem);
+    align-items: center;
+    border: 1px solid #a0a8b033;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    padding: 0.65rem;
+    transition: border-color 150ms ease;
+  }
+  .latest-insight-card:hover {
+    border-color: #fc215a;
+  }
+  .latest-insight-card img {
+    width: 100%;
+    height: 100%;
+    max-height: 8.4rem;
+    min-height: 6.75rem;
+    object-fit: cover;
+    border-radius: 0.4rem;
+  }
+  .latest-insight-copy {
+    min-width: 0;
+    padding-block: 0.15rem;
+    padding-inline-end: 0.5rem;
+  }
+  .latest-insight-meta {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #b91847;
+    margin-block-end: 0.25rem;
+  }
+  :global(.dark) .latest-insight-meta {
+    color: #ff7597;
+  }
+  .latest-insight-copy h3 {
+    font-size: clamp(1rem, 1.8vw, 1.4rem);
+    line-height: 1.35;
+    font-weight: 720;
+    margin-block-end: 0.3rem;
+  }
+  .latest-insight-excerpt {
+    font-size: 0.9rem;
+    opacity: 0.78;
+    line-height: 1.55;
+    margin-block-end: 0.45rem;
+  }
+  @media (max-width: 640px) {
+    .latest-insight {
+      padding-inline: 1rem;
+      padding-block-end: 1.5rem;
+    }
+    .latest-insight-card {
+      grid-template-columns: minmax(5.6rem, 30%) minmax(0, 1fr);
+      gap: 0.7rem;
+      padding: 0.5rem;
+    }
+    .latest-insight-card img {
+      min-height: 6rem;
+      max-height: 7.25rem;
+    }
+    .latest-insight-copy {
+      padding-inline-end: 0;
+    }
+    .latest-insight-excerpt {
+      display: none;
+    }
+    .latest-insight-meta {
+      font-size: 0.68rem;
+    }
+    .archive-link,
+    .article-link {
+      font-size: 0.78rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .latest-insight-card {
+      transition: none;
+    }
+  }
+</style>

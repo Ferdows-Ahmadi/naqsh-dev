@@ -105,3 +105,13 @@ footer a{gap:.6rem;color:var(--ink)}
   .nav{margin-inline-start:0;flex-wrap:wrap;gap:.3rem}
   .nav a{min-inline-size:44px}
 }
+
+/* Editorial reading rhythm and short, accessible summary. */
+.story-head figcaption{padding:.55rem .65rem;font-size:.77rem;line-height:1.5;color:var(--muted)}
+.reading section p+p{margin-block-start:1rem}
+.takeaways{border:1px solid var(--fine);border-inline-start:3px solid var(--pink);padding:clamp(1rem,2.4vw,1.6rem);margin-block-end:2.2rem;background:var(--surface)}
+.takeaways h2{font-size:1.25rem;line-height:1.4;margin-block-end:.65rem;font-weight:600}
+.takeaways ul{padding-inline-start:1.1rem;margin:0}
+.takeaways li{font-size:clamp(.95rem,1.12vw,1.07rem);line-height:1.7;margin-block:.38rem;color:var(--ink)}
+.takeaways li::marker{color:var(--pink)}
+[dir=rtl] .takeaways li{line-height:1.95}

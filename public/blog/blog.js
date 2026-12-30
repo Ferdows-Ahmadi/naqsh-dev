@@ -11,7 +11,7 @@ const ui = {
   en: {
     studio: 'Digital Studio', home: 'Naqsh Digital Studio home', blog: 'Naqsh Insights', index: 'All articles', skip: 'Skip to content',
     intro: 'Notes on web design, technology, digital products, and building a credible online presence.',
-    contents: 'In this article', share: 'Share this article', copy: 'Copy link', copied: 'Link copied', failed: 'Copy failed',
+    contents: 'In this article', takeaways: 'Key takeaways', share: 'Share this article', copy: 'Copy link', copied: 'Link copied', failed: 'Copy failed',
     contact: 'Start a project', credit: '© 2026 Naqsh Digital Studio. Kabul, Afghanistan.',
     nav: 'Insights navigation', back: 'Studio home', archive: 'Articles', facebook: 'Facebook', whatsapp: 'WhatsApp',
     title: 'Naqsh Insights | Web Design, Technology & Digital Products',
@@ -19,7 +19,7 @@ const ui = {
   fa: {
     studio: 'استودیوی دیجیتال', home: 'صفحهٔ نخست استودیوی دیجیتال نقش', blog: 'یادداشت‌های نقش', index: 'همهٔ مقاله‌ها', skip: 'رفتن به محتوای اصلی',
     intro: 'یادداشت‌های استودیو دربارهٔ طراحی وب، تکنالوژی، محصولات دیجیتال و معرفی کارتان در انترنت.',
-    contents: 'در این مقاله', share: 'شریک ساختن مقاله', copy: 'کاپی پیوند', copied: 'پیوند کاپی شد', failed: 'پیوند کاپی نشد',
+    contents: 'در این مقاله', takeaways: 'نکات کلیدی', share: 'شریک ساختن مقاله', copy: 'کاپی پیوند', copied: 'پیوند کاپی شد', failed: 'پیوند کاپی نشد',
     contact: 'آغاز یک پروژه', credit: '© ۲۰۲۶ استودیوی دیجیتال نقش. کابل، افغانستان.',
     nav: 'راهنمای یادداشت‌ها', back: 'صفحهٔ نخست استودیو', archive: 'مقاله‌ها', facebook: 'فیسبوک', whatsapp: 'واتس‌اپ',
     title: 'یادداشت‌های نقش | طراحی وب، تکنالوژی و محصولات دیجیتال',
@@ -27,7 +27,7 @@ const ui = {
   ps: {
     studio: 'ډیجیټل سټوډیو', home: 'د نقش ډیجیټل سټوډیو کورپاڼه', blog: 'د نقش لیکنې', index: 'ټولې لیکنې', skip: 'اصلي منځپانګې ته ورتګ',
     intro: 'د وېب ډیزاین، ټکنالوژۍ، ډیجیټل محصولاتو او په انټرنېټ کې ستاسو د کار د پېژندنې په اړه د سټوډیو لیکنې.',
-    contents: 'په دې لیکنه کې', share: 'دا لیکنه شریکه کړئ', copy: 'لینک کاپي کړئ', copied: 'لینک کاپي شو', failed: 'لینک کاپي نه شو',
+    contents: 'په دې لیکنه کې', takeaways: 'مهم ټکي', share: 'دا لیکنه شریکه کړئ', copy: 'لینک کاپي کړئ', copied: 'لینک کاپي شو', failed: 'لینک کاپي نه شو',
     contact: 'پروژه پیل کړئ', credit: '© ۲۰۲۶ نقش ډیجیټل سټوډیو. کابل، افغانستان.',
     nav: 'د لیکنو لارښود', back: 'د سټوډیو کورپاڼه', archive: 'لیکنې', facebook: 'فېسبوک', whatsapp: 'واټس‌اپ',
     title: 'د نقش لیکنې | وېب ډیزاین، ټکنالوژي او ډیجیټل محصولات',
@@ -67,9 +67,9 @@ function registry(lang, root, t) {
 function story(post, lang, root, t) {
   const url = 'https://naqsh.dev/' + langPrefix(lang) + blogRoute(post.slug)
   return `<article><header class="story-head"><div>${byline(post)}<h1>${post.title}</h1><p class="deck">${post.excerpt}</p></div>
-    <figure>${cover(post, root)}</figure></header>
+    <figure>${cover(post, root)}${post.imageCaption ? `<figcaption>${post.imageCaption}</figcaption>` : ''}</figure></header>
     <div class="story-detail"><nav class="contents" aria-label="${t.contents}"><h2 class="kicker">${t.contents}</h2><ol>${post.content.map((block,i) => `<li><a href="#section-${i+1}">${block.heading}</a></li>`).join('')}</ol></nav>
-    <div class="reading">${post.content.map((block,i) => `<section id="section-${i+1}"><h2>${block.heading}</h2><p>${block.body}</p></section>`).join('')}
+    <div class="reading">${post.takeaways?.length ? `<aside class="takeaways" aria-labelledby="takeaways-title"><h2 id="takeaways-title">${t.takeaways}</h2><ul>${post.takeaways.map(item=>`<li>${item}</li>`).join('')}</ul></aside>` : ''}${post.content.map((block,i) => `<section id="section-${i+1}"><h2>${block.heading}</h2>${block.body.split('\n\n').map(paragraph=>`<p>${paragraph}</p>`).join('')}</section>`).join('')}
     <div class="share"><h2 class="kicker">${t.share}</h2><div>
       <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noreferrer">${t.facebook}</a>
       <a href="https://wa.me/?text=${encodeURIComponent(post.title+' — '+url)}" target="_blank" rel="noreferrer">${t.whatsapp}</a>

@@ -48,3 +48,7 @@ Browser review used Microsoft Edge at widths of 320, 390, 820 and 1440 pixels. T
 ## Final trilingual verification
 
 The release contains 24 studio pages. All 28 regression tests passed. Browser checks at 320, 390, 820 and 1440 pixels covered 96 page and viewport combinations, including contact draft preparation, editing, copying, mobile navigation, saved language and theme controls. The dark wordmark retains the original alpha channel and pink accent.
+
+### Editorial cover (December 30, 2026)
+
+`public/images/blog/custom-app-planning-editorial.jpg` is an original AI-generated conceptual illustration for Naqsh Insights, created with the built-in image generation tool and optimized to 1200×630 JPEG. The notebook, workflow sketch and laptop calendar are illustrative, not a photograph of Naqsh's premises or a customer's work. No third-party stock asset, screenshot, logo, or paid license is used. The previous SVG and PNG cover URLs remain available for prior shared links.

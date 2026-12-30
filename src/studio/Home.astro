@@ -1,5 +1,6 @@
 ---
 import Hero from '~/components/widgets/Hero.astro';
+import LatestArticle from './LatestArticle.astro';
 import Features from '~/components/widgets/Features.astro';
 import Content from '~/components/widgets/Content.astro';
 import SocialProof from '~/components/widgets/SocialProof.astro';
@@ -62,6 +63,7 @@ const highlight = t(['Building possibilities.', 'محصولات فردا.', 'د 
     },
   ]}
 />
+<LatestArticle lang={lang} />
 <Features
   tagline={t(['Services', 'خدمات', 'خدمتونه'])}
   title={t(['What we build', 'چه می‌سازیم؟', 'څه جوړوو؟'])}
