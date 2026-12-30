@@ -1,6 +1,6 @@
 ---
 import Projects from '~/components/widgets/Projects.astro';
-import { projects, localized, type Translation, type Locale } from './content';
+import { projects, productStatuses, localized, type Translation, type Locale } from './content';
 interface Props {
   lang: Locale;
   productsOnly?: boolean;
@@ -29,9 +29,12 @@ const items = projects
           ])
         : ''),
     image: { src: '~/assets/images/work/' + p.id + '.webp', alt: t(p.alt) },
-    tags: productsOnly ? [] : [t(kinds[p.kind])],
+    tags: [...(productsOnly ? [] : [t(kinds[p.kind])]), ...(p.status ? [t(productStatuses[p.status])] : [])],
     href: p.url,
-    linkText: t(['Visit website', 'دیدن وب‌سایت', 'وېبپاڼه وګورئ']),
+    linkText:
+      p.id === 'ai-studio'
+        ? t(['Explore research preview', 'دیدن نسخهٔ پژوهشی', 'څېړنیزه مخکتنه وګورئ'])
+        : t(['Visit website', 'دیدن وب‌سایت', 'وېبپاڼه وګورئ']),
   }));
 ---
 

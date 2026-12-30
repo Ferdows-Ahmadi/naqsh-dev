@@ -14,7 +14,6 @@ import {
   services,
   link,
   channels,
-  ai,
   type Translation,
   type Page,
   type Locale,
@@ -73,26 +72,7 @@ const interests = [
   )
 }
 {page === 'portfolio' && <ProjectList lang={lang} />}
-{
-  page === 'products' && (
-    <>
-      <ProjectList lang={lang} productsOnly />
-      <CallToAction
-        id="ai-studio"
-        tagline={t(['Research and development', 'پژوهش و توسعه', 'څېړنه او پراختیا'])}
-        title={t(ai.title)}
-        subtitle={t(ai.description)}
-        actions={[
-          {
-            text: t(['Visit Naqsh AI Studio', 'دیدن استودیوی هوش مصنوعی نقش', 'د نقش د مصنوعي ځیرکتیا سټوډیو وګورئ']),
-            href: 'https://ai.naqsh.dev/',
-            variant: 'primary',
-          },
-        ]}
-      />
-    </>
-  )
-}
+{page === 'products' && <ProjectList lang={lang} productsOnly />}
 {
   page === 'about' && (
     <>

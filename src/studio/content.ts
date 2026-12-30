@@ -44,9 +44,9 @@ export const descriptions: Record<Page, Translation> = {
     'راته ووایئ کوم کار اسانه کول غواړئ. موږ هم هغه برخه طرحه کوو چې خلک یې کاروي او هم هغه سیسټم جوړوو چې کار پرې پرمخ ځي.',
   ],
   products: [
-    'Our own products grew out of specific needs in sport, pharmacy and trade journaling. Each has a different place in someone’s working day.',
-    'محصولات نقش از نیازهای روزمره شکل گرفته‌اند؛ از گرفتن وقت میدان فوتسال و سفارش دوا تا ثبت و بررسی معاملات.',
-    'زموږ محصولات د لوبغالي د وخت نیولو، د درملو د پېرلو او د سوداګریزو معاملو د ثبتولو له اړتیاوو راټوکېدلي دي.',
+    'Explore Naqsh products for sport, pharmacy, trade journaling, retail, petroleum management and applied AI. Each listing shows its current stage of development or release.',
+    'محصولات نقش را در بخش‌های ورزش، دواخانه، ثبت معاملات، مدیریت فروشگاه، مدیریت مواد نفتی و هوش مصنوعی کاربردی بشناسید. مرحلهٔ توسعه یا عرضهٔ هر محصول مشخص شده است.',
+    'د ورزش، درملتون، معاملو ثبت، پلورنځي او نفتي موادو مدیریت، او عملي مصنوعي ځیرکتیا لپاره د نقش محصولات وګورئ. د هر محصول د پراختیا یا خپرېدو پړاو څرګند شوی دی.',
   ],
   portfolio: [
     'Explore the interfaces behind our studio products, client commissions and other selected projects.',
@@ -158,6 +158,13 @@ export const services: Service[] = [
     ],
   },
 ];
+export const productStatuses = {
+  development: ['In development', 'در حال توسعه', 'د پراختیا په حال کې'],
+  prelaunch: ['Preparing for launch', 'در حال آماده‌سازی برای عرضه', 'خپرېدو ته چمتو کېږي'],
+  awaitingPublication: ['Awaiting publication', 'در انتظار نشر', 'خپرېدو ته منتظر'],
+  researchPreview: ['Research preview', 'نسخهٔ پژوهشی', 'څېړنیزه مخکتنه'],
+} as const;
+
 export type Project = {
   id: string;
   name: Translation;
@@ -165,19 +172,29 @@ export type Project = {
   description: Translation;
   alt: Translation;
   url?: string;
+  status?: keyof typeof productStatuses;
 };
+export const ai = {
+  title: ['Naqsh AI Studio', 'استودیوی هوش مصنوعی نقش', 'د نقش د مصنوعي ځیرکتیا سټوډیو'] as Translation,
+  description: [
+    'A workspace in development for Afghan users to find AI tools in one place. The research version lets people try chat, translation and document workflows with prepared responses and a simulated AFN balance.',
+    'در نقش، محیط کاری تازه‌ای برای کاربران افغان می‌سازیم تا ابزارهای هوش مصنوعی را در یک‌جا بیابند. در نسخهٔ پژوهشی می‌توان مراحل گفتگو، ترجمه و بررسی اسناد را با پاسخ‌های از پیش آماده و اعتبار آزمایشی به افغانی امتحان کرد.',
+    'د افغان کاروونکو لپاره داسې کاري چاپېریال جوړوو چې د مصنوعي ځیرکتیا وسیلې په یوه ځای کې ومومي. په څېړنیزه نسخه کې د چټ، ژباړې او سندونو د کار لارې له مخکې چمتو شویو ځوابونو او په افغانیو د ازمایښتي اعتبار په مرسته ازمویل کېږي.',
+  ] as Translation,
+};
+
 export const projects: Project[] = [
   {
     id: 'futsal',
-    name: ['Futsal', 'فوتسال', 'فوټسال'],
+    name: ['Futsal / MAIDAN', 'فوتسال / میدان', 'فوټسال / میدان'],
     kind: 'product',
+    status: 'development',
     description: [
-      'Players find a venue and reserve court time in Dari. Venue teams manage the booking schedule.',
-      'بازیکنان می‌توانند به زبان دری جمنازیوم پیدا کنند و برای بازی وقت بگیرند. مسئولان جمنازیوم نیز برنامهٔ رزرو میدان را تنظیم می‌کنند.',
-      'لوبغاړي په دري ژبه لوبغالی موندلی او د لوبې وخت نیولی شي. د لوبغالي مسئولین د وختونو مهالوېش تنظیموي.',
+      'A Dari court-booking and venue-management platform. A revised version is in development, and the public site is not currently available.',
+      'پلتفرم رزرو میدان فوتسال و مدیریت جمنازیوم به زبان دری. نسخهٔ بازنگری‌شدهٔ آن در حال توسعه است و وب‌سایت عمومی فعلاً در دسترس نیست.',
+      'په دري ژبه د فوټسال لوبغالي د وخت نیولو او مدیریت پلاتفورم. نوې نسخه یې د پراختیا په حال کې ده او عامه وېبپاڼه اوس مهال د لاسرسي وړ نه ده.',
     ],
     alt: ['Futsal court booking interface', 'رابط رزرو میدان فوتسال', 'د فوټسال د لوبغالي د وخت نیولو پاڼه'],
-    url: 'https://futsal.naqsh.dev/',
   },
   {
     id: 'gold',
@@ -195,13 +212,13 @@ export const projects: Project[] = [
     id: 'darmalton',
     name: ['Darmalton', 'درملتون', 'درملتون'],
     kind: 'product',
+    status: 'prelaunch',
     description: [
       'An online pharmacy storefront for browsing medicines, submitting prescriptions and following an order.',
       'دواخانهٔ آنلاین برای جست‌وجوی دوا، فرستادن نسخهٔ داکتر و پیگیری سفارش.',
       'انلاین درملتون چې خلک پکې درمل لټوي، د ډاکټر نسخه لېږي او خپل فرمایش تعقیبوي.',
     ],
     alt: ['Darmalton pharmacy storefront', 'فروشگاه آنلاین درملتون', 'د درملتون انلاین پلورنځی'],
-    url: 'https://darmalton.com/',
   },
   {
     id: 'school',
@@ -218,28 +235,58 @@ export const projects: Project[] = [
     id: 'tickjot',
     name: ['TickJot', 'تیک‌جوت', 'ټېک‌جاټ'],
     kind: 'product',
+    status: 'awaitingPublication',
     description: [
       'A trading journal for recording trades and reviewing the decisions behind them.',
       'دفترچه‌ای دیجیتال برای ثبت معاملات و مرور دلایلی که پشت هر تصمیم بوده است.',
       'د سوداګریزو معاملو د ثبت دفتر چې کارن پکې خپلې معاملې او د هرې پرېکړې دلیل بیا کتلی شي.',
     ],
     alt: ['TickJot trading journal interface', 'رابط دفترچهٔ ثبت معاملات تیک‌جوت', 'د ټېک‌جاټ د معاملو دفتر'],
-    url: 'https://tickjot.com/',
   },
   {
     id: 'bazar',
     name: ['Bazar', 'بازار', 'بازار'],
-    kind: 'portfolio',
+    kind: 'product',
+    status: 'development',
     description: [
-      'A locally operated supermarket application for sales, stock, accounts and financial summaries.',
-      'برنامهٔ محلی مدیریت سوپرمارکیت برای ثبت فروش، بررسی موجودی، رسیدگی به حساب‌ها و مرور گزارش‌های مالی.',
-      'د سوپرمارکېټ لپاره محلي پروګرام چې پلور، موجودي، حسابونه او مالي لنډیزونه پکې تنظیمېږي.',
+      'A Dari retail management application being developed around sales, inventory, accounts and financial summaries.',
+      'برنامهٔ مدیریت فروشگاه به زبان دری که برای ثبت فروش، موجودی، حساب‌ها و گزارش‌های مالی در حال توسعه است.',
+      'په دري ژبه د پلورنځي د مدیریت پروګرام چې د پلور، موجودۍ، حسابونو او مالي لنډیزونو لپاره جوړېږي.',
     ],
     alt: [
       'Representative interface image of the Bazar dashboard',
       'تصویر بازسازی‌شده از نمای عمومی سیستم بازار',
       'د بازار د عمومي پاڼې بیا جوړ شوی انځور',
     ],
+  },
+  {
+    id: 'naftyar',
+    name: ['Naftyar', 'نفت‌یار', 'نفتیار'],
+    kind: 'product',
+    status: 'prelaunch',
+    description: [
+      'Business software for petroleum companies, covering transactions, stock records, accounts, receipts, payments and reports.',
+      'نرم‌افزار مدیریت شرکت‌های مواد نفتی برای ثبت معاملات، موجودی، حساب‌ها، دریافت‌ها، پرداخت‌ها و راپورها.',
+      'د نفتي موادو د شرکتونو د مدیریت سافټویر، د معاملو، موجودۍ، حسابونو، ترلاسه کونې، ورکړې او راپورونو لپاره.',
+    ],
+    alt: [
+      'Abstract petroleum storage and accounting illustration',
+      'تصویر مفهومی ذخیرهٔ مواد نفتی و حسابداری',
+      'د نفتي موادو د زېرمو او حسابدارۍ مفهومي انځور',
+    ],
+  },
+  {
+    id: 'ai-studio',
+    name: ai.title,
+    kind: 'product',
+    status: 'researchPreview',
+    description: ai.description,
+    alt: [
+      'Abstract AI workspace illustration',
+      'تصویر مفهومی محیط کاری هوش مصنوعی',
+      'د مصنوعي ځیرکتیا د کاري چاپېریال مفهومي انځور',
+    ],
+    url: 'https://ai.naqsh.dev/',
   },
   {
     id: 'zhandark',
@@ -281,11 +328,3 @@ export const projects: Project[] = [
     ],
   },
 ];
-export const ai = {
-  title: ['Naqsh AI Studio', 'استودیوی هوش مصنوعی نقش', 'د نقش د مصنوعي ځیرکتیا سټوډیو'] as Translation,
-  description: [
-    'A workspace in development for Afghan users to find AI tools in one place. The research version lets people try chat, translation and document workflows with prepared responses and a simulated AFN balance.',
-    'در نقش، محیط کاری تازه‌ای برای کاربران افغان می‌سازیم تا ابزارهای هوش مصنوعی را در یک‌جا بیابند. در نسخهٔ پژوهشی می‌توان مراحل گفتگو، ترجمه و بررسی اسناد را با پاسخ‌های از پیش آماده و اعتبار آزمایشی به افغانی امتحان کرد.',
-    'د افغان کاروونکو لپاره داسې کاري چاپېریال جوړوو چې د مصنوعي ځیرکتیا وسیلې په یوه ځای کې ومومي. په څېړنیزه نسخه کې د چټ، ژباړې او سندونو د کار لارې له مخکې چمتو شویو ځوابونو او په افغانیو د ازمایښتي اعتبار په مرسته ازمویل کېږي.',
-  ] as Translation,
-};

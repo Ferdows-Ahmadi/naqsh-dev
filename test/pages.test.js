@@ -6,7 +6,14 @@ import { test } from 'node:test';
 const root = path.resolve('dist');
 const site = new URL('https://naqsh.dev');
 const pages = ['', 'services/', 'products/', 'portfolio/', 'about/', 'team/', 'careers/', 'contact/'];
-const projects = ['futsal', 'gold', 'darmalton', 'school', 'tickjot', 'bazar', 'zhandark', 'kabul', 'daycare'];
+const products = ['futsal', 'darmalton', 'tickjot', 'bazar', 'naftyar', 'ai-studio'];
+const portfolioOnly = ['gold', 'school', 'zhandark', 'kabul', 'daycare'];
+const projects = [...products, ...portfolioOnly];
+const statuses = {
+  en: ['In development', 'Preparing for launch', 'Awaiting publication', 'Research preview'],
+  fa: ['در حال توسعه', 'در حال آماده‌سازی برای عرضه', 'در انتظار نشر', 'نسخهٔ پژوهشی'],
+  ps: ['د پراختیا په حال کې', 'خپرېدو ته چمتو کېږي', 'خپرېدو ته منتظر', 'څېړنیزه مخکتنه'],
+};
 
 function output(url) {
   const target = path.join(root, decodeURIComponent(url.pathname));
@@ -45,6 +52,17 @@ for (const lang of ['en', 'fa', 'ps']) {
       }
     });
   }
+  test(lang + ' product catalog distinguishes six verified products from selected and client work', () => {
+    const html = readFileSync(output(new URL(prefix + 'products/', site)), 'utf8');
+    for (const id of products) assert.ok(html.includes('id="' + id + '"'), id);
+    for (const id of portfolioOnly) assert.ok(!html.includes('id="' + id + '"'), id);
+    for (const status of statuses[lang]) assert.ok(html.includes(status), status);
+    for (const retired of ['https://futsal.naqsh.dev/', 'https://darmalton.com/', 'https://tickjot.com/'])
+      assert.ok(!html.includes(retired), retired);
+    assert.ok(html.includes('href="https://ai.naqsh.dev/"'));
+    assert.equal((html.match(/id="ai-studio"/g) || []).length, 1);
+    assert.ok(!html.includes('github.com/Ferdows-Ahmadi/'));
+  });
   test(lang + ' portfolio and contact use verified assets and channels', () => {
     const html = readFileSync(output(new URL(prefix + 'portfolio/', site)), 'utf8');
     for (const id of projects) assert.ok(html.includes('id="' + id + '"'), id);

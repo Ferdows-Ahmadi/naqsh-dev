@@ -6,13 +6,22 @@ import Content from '~/components/widgets/Content.astro';
 import SocialProof from '~/components/widgets/SocialProof.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import Note from '~/components/widgets/Note.astro';
-import { descriptions, localized, link, services, projects, type Translation, type Locale } from './content';
+import {
+  descriptions,
+  localized,
+  link,
+  services,
+  projects,
+  productStatuses,
+  type Translation,
+  type Locale,
+} from './content';
 interface Props {
   lang: Locale;
 }
 const { lang } = Astro.props;
 const t = (p: Translation) => localized(p, lang);
-const selected = projects.filter((p) => p.kind === 'product');
+const selected = projects.filter((p) => ['futsal', 'darmalton', 'tickjot'].includes(p.id));
 const heading = t(['Engineering ideas.', 'مفکوره‌های شما،', 'ستاسې نظرونه،']);
 const highlight = t(['Building possibilities.', 'محصولات فردا.', 'د سبا محصولات.']);
 ---
@@ -80,7 +89,7 @@ const highlight = t(['Building possibilities.', 'محصولات فردا.', 'د 
       tagline={index === 0 ? t(['Selected work', 'نمونه‌کارهای منتخب', 'غوره شوي کارونه']) : undefined}
       title={
         index === 0
-          ? t(['Products in everyday use', 'محصولاتی برای کارهای روزمره', 'د ورځنیو کارونو لپاره محصولات'])
+          ? t(['A selection of our products', 'منتخبی از محصولات نقش', 'زموږ د محصولاتو یوه بېلګه'])
           : undefined
       }
       callToAction={{
@@ -91,12 +100,23 @@ const highlight = t(['Building possibilities.', 'محصولات فردا.', 'د 
     >
       <Fragment slot="content">
         <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">{t(project.name)}</h3>
+        {project.status && <p class="mb-2 text-sm font-semibold text-primary">{t(productStatuses[project.status])}</p>}
         {t(project.description)}
       </Fragment>
       <div slot="bg" class="absolute inset-0 bg-blue-50 dark:bg-transparent" />
     </Content>
   ))
 }
+<CallToAction
+  title={t(['Explore all our products', 'دیدن همهٔ محصولات نقش', 'زموږ ټول محصولات وګورئ'])}
+  actions={[
+    {
+      text: t(['View product catalog', 'دیدن فهرست محصولات', 'د محصولاتو لېست وګورئ']),
+      href: link('products', lang),
+      variant: 'primary',
+    },
+  ]}
+/>
 <Note
   title={t(['Our approach', 'روش کار ما', 'زموږ کاري تګلاره'])}
   description={t([
