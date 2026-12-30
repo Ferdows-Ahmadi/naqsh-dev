@@ -52,6 +52,14 @@ for (const lang of ['en', 'fa', 'ps']) {
       }
     });
   }
+  test(lang + ' homepage links all six studio products without implying availability', () => {
+    const html = readFileSync(output(new URL(prefix, site)), 'utf8');
+    for (const id of products) assert.ok(html.includes('href="' + prefix + 'portfolio/#' + id + '"'), id);
+    for (const id of ['bazar', 'naftyar', 'ai-studio']) assert.ok(html.includes('id="' + id + '"'), id);
+    assert.ok(html.includes('href="' + prefix + 'products/"'));
+    for (const retired of ['https://futsal.naqsh.dev/', 'https://darmalton.com/', 'https://tickjot.com/'])
+      assert.ok(!html.includes(retired), retired);
+  });
   test(lang + ' product catalog distinguishes six verified products from selected and client work', () => {
     const html = readFileSync(output(new URL(prefix + 'products/', site)), 'utf8');
     for (const id of products) assert.ok(html.includes('id="' + id + '"'), id);

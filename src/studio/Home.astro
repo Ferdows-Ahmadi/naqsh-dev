@@ -6,6 +6,7 @@ import Content from '~/components/widgets/Content.astro';
 import SocialProof from '~/components/widgets/SocialProof.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import Note from '~/components/widgets/Note.astro';
+import ProjectList from './ProjectList.astro';
 import {
   descriptions,
   localized,
@@ -107,6 +108,13 @@ const highlight = t(['Building possibilities.', 'محصولات فردا.', 'د 
     </Content>
   ))
 }
+<ProjectList
+  lang={lang}
+  productsOnly
+  projectIds={['bazar', 'naftyar', 'ai-studio']}
+  linkToPortfolio
+  title={t(['More from the studio', 'محصولات دیگر نقش', 'د سټوډیو نور محصولات'])}
+/>
 <CallToAction
   title={t(['Explore all our products', 'دیدن همهٔ محصولات نقش', 'زموږ ټول محصولات وګورئ'])}
   actions={[

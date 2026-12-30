@@ -214,11 +214,15 @@ export const projects: Project[] = [
     kind: 'product',
     status: 'prelaunch',
     description: [
-      'An online pharmacy storefront for browsing medicines, submitting prescriptions and following an order.',
-      'دواخانهٔ آنلاین برای جست‌وجوی دوا، فرستادن نسخهٔ داکتر و پیگیری سفارش.',
-      'انلاین درملتون چې خلک پکې درمل لټوي، د ډاکټر نسخه لېږي او خپل فرمایش تعقیبوي.',
+      'An online pharmacy storefront for browsing medicines, submitting prescriptions and following an order. The images show the customer app before launch.',
+      'دواخانهٔ آنلاین برای جست‌وجوی دوا، فرستادن نسخهٔ داکتر و پیگیری سفارش. تصاویر، برنامهٔ مشتری را پیش از عرضه نشان می‌دهند.',
+      'انلاین درملتون چې خلک پکې درمل لټوي، د ډاکټر نسخه لېږي او خپل فرمایش تعقیبوي. انځورونه له خپرېدو مخکې د پېرودونکي اپ ښيي.',
     ],
-    alt: ['Darmalton pharmacy storefront', 'فروشگاه آنلاین درملتون', 'د درملتون انلاین پلورنځی'],
+    alt: [
+      'Pre-launch Darmalton customer app: actual home and medicine catalog interface captures',
+      'پیش‌نمایش درملتون پیش از عرضه: تصاویر واقعی صفحهٔ نخست و فهرست دواهای برنامهٔ مشتری',
+      'له خپرېدو مخکې د درملتون د پېرودونکي اپ مخکتنه: د کورپاڼې او درملو د لېست اصلي انځورونه',
+    ],
   },
   {
     id: 'school',
@@ -282,9 +286,9 @@ export const projects: Project[] = [
     status: 'researchPreview',
     description: ai.description,
     alt: [
-      'Abstract AI workspace illustration',
-      'تصویر مفهومی محیط کاری هوش مصنوعی',
-      'د مصنوعي ځیرکتیا د کاري چاپېریال مفهومي انځور',
+      'Actual public guest view of the Naqsh AI research workspace',
+      'نمای واقعی نسخهٔ پژوهشی فضای کاری هوش مصنوعی نقش برای مهمان',
+      'د نقش د مصنوعي ځیرکتیا د څېړنیز کاري چاپېریال اصلي عامه مخ د مېلمه لپاره',
     ],
     url: 'https://ai.naqsh.dev/',
   },

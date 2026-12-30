@@ -1,12 +1,14 @@
 ---
 import Projects from '~/components/widgets/Projects.astro';
-import { projects, productStatuses, localized, type Translation, type Locale } from './content';
+import { projects, productStatuses, localized, link, type Translation, type Locale } from './content';
 interface Props {
   lang: Locale;
   productsOnly?: boolean;
   title?: string;
+  projectIds?: readonly string[];
+  linkToPortfolio?: boolean;
 }
-const { lang, productsOnly = false, title } = Astro.props;
+const { lang, productsOnly = false, title, projectIds, linkToPortfolio = false } = Astro.props;
 const t = (values: Translation) => localized(values, lang);
 const kinds = {
   product: ['Studio product', 'محصول نقش', 'د نقش محصول'],
@@ -14,7 +16,7 @@ const kinds = {
   portfolio: ['Selected work', 'نمونه‌کار', 'غوره شوی کار'],
 } as const;
 const items = projects
-  .filter((p) => !productsOnly || p.kind === 'product')
+  .filter((p) => (!productsOnly || p.kind === 'product') && (!projectIds || projectIds.includes(p.id)))
   .map((p) => ({
     id: p.id,
     title: t(p.name),
@@ -30,9 +32,10 @@ const items = projects
         : ''),
     image: { src: '~/assets/images/work/' + p.id + '.webp', alt: t(p.alt) },
     tags: [...(productsOnly ? [] : [t(kinds[p.kind])]), ...(p.status ? [t(productStatuses[p.status])] : [])],
-    href: p.url,
-    linkText:
-      p.id === 'ai-studio'
+    href: linkToPortfolio ? link('portfolio', lang) + '#' + p.id : p.url,
+    linkText: linkToPortfolio
+      ? t(['Explore this product', 'دربارهٔ این محصول', 'د دې محصول په اړه'])
+      : p.id === 'ai-studio'
         ? t(['Explore research preview', 'دیدن نسخهٔ پژوهشی', 'څېړنیزه مخکتنه وګورئ'])
         : t(['Visit website', 'دیدن وب‌سایت', 'وېبپاڼه وګورئ']),
   }));
